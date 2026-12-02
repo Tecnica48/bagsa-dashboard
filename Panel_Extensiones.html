@@ -377,6 +377,13 @@
   .cal-dia h4{margin:0 0 6px;font-size:14px;color:var(--navy);}
   
 
+  /* Tilde verde: legajo con estado OK (solo proyectos con legajo y sin fecha de inicio) */
+  .cal-ev,.cal-item{position:relative;}
+  .ok-tick{position:absolute;top:3px;right:4px;width:15px;height:15px;border-radius:50%;background:#2e9e4f;color:#fff;font-style:normal;font-size:10px;font-weight:800;line-height:15px;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.25);}
+  .cal-ev .ok-tick{top:4px;}
+  .cal-ev:has(.ok-tick) b,.cal-item:has(.ok-tick) b{padding-right:18px;}
+  .pop-ok{color:#2e9e4f;}
+
   /* ===== Tarjeta emergente del calendario (pensada para sacarle captura) ===== */
   .pop-back{position:fixed;inset:0;background:rgba(10,30,45,.55);z-index:400;display:none;align-items:center;justify-content:center;padding:20px;}
   .pop-back.show{display:flex;animation:viewIn .18s ease-out;}
@@ -2632,7 +2639,7 @@ function calPopup(idx){
   if (dIni) campos.push(["Inicio de ejecución", fmt(dIni)]);
   if (dFin) campos.push(["Finalización", fmt(dFin)]);
   let el = String(g("estadoLegajo") || "").trim();
-  if (el) campos.push(["Estado del legajo", /^ok/i.test(el) ? "OK" : el]);
+  if (el) campos.push(["Estado del legajo", /^ok/i.test(el) ? "✓ OK" : el]);
   const pres = +g("presupuesto");
   if (pres > 0) campos.push(["Presupuesto", "$ " + fmtInt(pres)]);
   const largos = new Set(["Localidad"]);
@@ -2651,14 +2658,20 @@ function calTexto(idx){
   const r = DATA.rows[idx];
   return {cliente: F(r,"cliente")||"—", proyecto: F(r,"proyecto")||"—", empresa: F(r,"empresa")||"sin empresa", localidad: F(r,"localidad")||""};
 }
+/* Legajo con estado OK (ok / Ok / okey...) y todavía sin fecha de inicio */
+function legajoOk(idx){
+  const r = DATA.rows[idx];
+  return !!fechaFlex(F(r,"f_recepcion_legajo")) && !fechaFlex(F(r,"f_inicio_obra")) && /^ok/i.test(String(F(r,"estadoLegajo") || "").trim());
+}
+const TICK = '<i class="ok-tick" title="Legajo OK">✓</i>';
 function calChip(ev){
   const t = CAL_TIPOS[ev.ti], x = calTexto(ev.idx);
   const tip = t.nombre + " · " + x.cliente + " · " + x.proyecto + " · " + x.empresa + (x.localidad ? " · " + x.localidad : "");
-  return `<div class="cal-ev ${t.cls}" title="${escA(tip)}" onclick="event.stopPropagation();calPopup(${ev.idx})"><b>${esc(x.cliente)}</b><span>${esc(x.proyecto)}</span><span>${esc(x.empresa)}</span></div>`;
+  return `<div class="cal-ev ${t.cls}" title="${escA(tip)}" onclick="event.stopPropagation();calPopup(${ev.idx})">${legajoOk(ev.idx) ? TICK : ""}<b>${esc(x.cliente)}</b><span>${esc(x.proyecto)}</span><span>${esc(x.empresa)}</span></div>`;
 }
 function calItem(ev, linea3){
   const t = CAL_TIPOS[ev.ti], x = calTexto(ev.idx);
-  return `<div class="cal-item ${t.cls}" onclick="calPopup(${ev.idx})"><b>${esc(x.cliente)}</b><small>${esc(x.proyecto)} · ${esc(x.empresa)}${x.localidad ? " · " + esc(x.localidad) : ""}</small><small>${linea3}</small></div>`;
+  return `<div class="cal-item ${t.cls}" onclick="calPopup(${ev.idx})">${legajoOk(ev.idx) ? TICK : ""}<b>${esc(x.cliente)}</b><small>${esc(x.proyecto)} · ${esc(x.empresa)}${x.localidad ? " · " + esc(x.localidad) : ""}</small><small>${linea3}</small></div>`;
 }
 function calHoy(anim = true){ const h = new Date(); calAnio = h.getFullYear(); calMes = h.getMonth(); calSel = null; calAnimar = anim; calRender(); }
 function calMover(n){
@@ -2694,7 +2707,8 @@ function calRender(){
   gridEl.classList.toggle("cal-anim", calAnimar); calAnimar = false;
   gridEl.innerHTML = html;
   document.getElementById("cal-legend").innerHTML = CAL_TIPOS.map((t, i) =>
-    `<span><span class="cal-dot ${t.cls}"></span>${t.nombre} (${cuenta[i]})</span>`).join("");
+    `<span><span class="cal-dot ${t.cls}"></span>${t.nombre} (${cuenta[i]})</span>`).join("") +
+    `<span><i class="ok-tick" style="position:static;display:inline-block;vertical-align:-3px;margin-right:4px;">✓</i>Legajo OK</span>`;
 
   const box = document.getElementById("cal-dia");
   if (calSel && calEventos[calSel]){
