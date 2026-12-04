@@ -1073,6 +1073,7 @@ function cargarDatos(){
       .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .catch(err => { throw new Error('No se pudieron cargar los datos (' + err.message + ').<br>Probá recargar la página en unos minutos.'); });
   }
+  if (window.EXTENSIONES_DATA) return Promise.resolve(window.EXTENSIONES_DATA);   // versión autónoma: datos ya incrustados
   return new Promise((resolve, reject) => {
     const falta = () => reject(new Error('No se pudieron cargar los datos.<br>Falta el archivo <b>_sistema/data/extensiones.js</b> al lado de este HTML.<br>' +
       'Ejecutá <b>actualizar_extensiones.bat</b> para generarlo, o copiá la carpeta <b>_sistema</b> completa al lado del panel.'));
