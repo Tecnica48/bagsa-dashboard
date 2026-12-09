@@ -150,14 +150,14 @@
   .disc .peso{color:var(--text-muted);font-size:12px;}
 
   /* Circuito de cobro */
-  .pend{display:grid;grid-template-columns:1.3fr 1fr 1.4fr 1fr;gap:10px 18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--grid);}
-  .pend:last-child{border-bottom:none;}
+  div.pend{display:grid;grid-template-columns:1.3fr 1fr 1.4fr 1fr;gap:10px 18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--grid);}
+  div.pend:last-child{border-bottom:none;}
   .pend .nom{font-weight:700;}
   .pend .monto{font-size:18px;font-weight:700;color:var(--navy);}
   .pend .fecha{text-align:right;}
   .pend .fecha b{display:block;font-size:16px;color:var(--text);}
   .pend .fecha span{font-size:12px;color:var(--text-muted);}
-  @media (max-width:700px){.pend{grid-template-columns:1fr 1fr;} .pend .fecha{text-align:left;}}
+  @media (max-width:700px){div.pend{grid-template-columns:1fr 1fr;} .pend .fecha{text-align:left;}}
   .etapas{display:flex;align-items:center;gap:0;}
   .etapas .e{width:12px;height:12px;border-radius:50%;background:var(--grid);border:2px solid var(--border);flex:0 0 auto;}
   .etapas .e.hecha{background:var(--teal);border-color:var(--teal);}
@@ -292,7 +292,7 @@
     .solo-print.sub{font-size:13px;font-weight:700;color:var(--navy2);margin:14px 0 6px;}
     .linea svg text{font-size:15px;}
     thead{display:table-header-group;}
-    #avance,#valores,#proyeccion{break-before:page;}
+    #redets,#curvas,#avance{break-before:page;}
     #g-escalera svg,#g-cobro svg{max-width:520px;margin:0 auto;}
     td,th{padding:3px 6px;}
     .desc-item{max-width:none;}
@@ -715,90 +715,53 @@ function render(d){
     <p class="solo-print emision">Informe emitido el ${new Date().toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit",year:"numeric"})}.</p>
     ${obraHeadHTML(d)}
     <div class="linea" id="linea"></div>
-    <div class="kpis kpis-dos">${kpis(d)}</div>
-    ${destacados(d)}
+    ${tarjetas(d)}
     <dialog class="ix-dlg" id="dlg-cuenta"></dialog>
 
-    <section id="avance">
-      <h2>Avance</h2>
-      <p class="bajada">El porcentaje certificado pondera cada ítem por su monto. Las cantidades muestran el avance físico real de cada ítem.</p>
-      <div class="panel" data-pdf="curva">
-        <h3>Curva de avance</h3>
+    <section id="comprobantes" data-pdf="comprobantes">
+      <h2>Certificados y ajustes</h2>
+      <p class="bajada">Cada certificado, ajuste y anticipo con su monto neto y la fecha en que se pagó.</p>
+      <div class="panel"><div class="tabla-wrap"><table class="tabla-res" id="t-comp"></table></div></div>
+    </section>
+
+    <section id="redets" data-pdf="redets">
+      <h2>Redeterminaciones</h2>
+      <p class="bajada">Del RESUMEN DE RESUMENES: monto, coeficiente de anticipo y estado de cada redeterminación.</p>
+      ${panelRedets(d)}
+    </section>
+
+    <section id="curvas" data-pdf="curvas">
+      <h2>Curvas comparativas</h2>
+      <p class="bajada">Lo ejecutado contra el plan de trabajo${d.curva.planNombre ? ` (${esc(planNombre(d))})` : ""}, en porcentaje del contrato a precios de contrato.</p>
+      <div class="panel">
+        <h3>Avance acumulado</h3>
         <p class="nota">${notaPlanes(d)}</p>
         <div class="chart ancho" id="g-curva"></div>
         <div class="leyenda">
           <span><i style="border-color:${C.teal}"></i>Real certificado</span>
+          ${(d.curva.plan || []).length ? `<span><i class="dash" style="border-color:${C.plan}"></i>Plan de trabajo</span>` : ""}
         </div>
-        ${hayOrig(d) ? `<details class="no-print"><summary>Ver mes a mes</summary><div class="tabla-wrap"><table id="t-planes"></table></div></details>` : ""}
       </div>
-      ${d.globales.length ? `<div class="panel" data-pdf="estaciones"><h3>Estaciones</h3>
-        <p class="nota">Ítems globales medidos por disciplina, según la metodología de medición del certificado ${k.ultimoCert}.</p>
-        <div class="globales">${d.globales.map(globalHTML).join("")}</div></div>` : ""}
+      <div class="panel">
+        <h3>Avance mensual</h3>
+        <p class="nota">Porcentaje certificado cada mes contra el previsto en el plan para ese mes.</p>
+        <div class="chart ancho" id="g-mensual"></div>
+        <div class="leyenda">
+          <span><i class="box" style="background:${C.navy}"></i>Real certificado</span>
+          ${(d.curva.plan || []).length ? `<span><i class="box" style="background:${C.plan}"></i>Plan de trabajo</span>` : ""}
+        </div>
+      </div>
+    </section>
+
+    <section id="avance">
+      <h2>Avance físico</h2>
+      <p class="bajada">La infraestructura principal instalada contra la del contrato, y el avance de cada ítem del presupuesto.</p>
+      ${infraHTML(d)}
       <div class="panel" data-pdf="items">
         <h3>Avance por ítem</h3>
         <p class="nota">Cantidades acumuladas al certificado ${k.ultimoCert}. El saldo está valuado a precios de la última redeterminación, sin IVA.</p>
         <label class="filtro"><input type="checkbox" id="solo-pend"> Mostrar solo ítems con saldo</label>
         <div class="tabla-wrap"><table id="t-items"></table></div>
-      </div>
-    </section>
-
-    <section id="valores" data-pdf="valores">
-      <h2>Valores</h2>
-      <p class="bajada">Cómo cambió el monto del contrato con cada redeterminación y cuánto se certificó cada mes.</p>
-      ${resumenEco(d)}
-      ${panelRedets(d)}
-      <div class="dos">
-        <div class="panel">
-          <h3>Monto del contrato</h3>
-          <p class="nota">De ${fmtM(o.montoContrato)} a ${fmtM(o.montoVigente)} con la Redet. ${ROM[o.redetVigente]||o.redetVigente}. Cada escalón es el mes de salto de la redeterminación.</p>
-          <div class="chart" id="g-escalera"></div>
-        </div>
-        <div class="panel">
-          <h3>Certificado y cobrado</h3>
-          <p class="nota">Neto certificado acumulado (con anticipos y ajustes) y lo efectivamente pagado. La distancia entre las dos líneas es lo que está en trámite.</p>
-          <div class="chart" id="g-cobro"></div>
-          <div class="leyenda">
-            <span><i style="border-color:${C.navy}"></i>Neto certificado</span>
-            <span><i style="border-color:${C.teal}"></i>Pagado</span>
-          </div>
-        </div>
-      </div>
-      <div class="panel">
-        <h3>Certificación mensual</h3>
-        <p class="nota">Monto de cada certificado a precios de contrato, más la diferencia por redeterminación.</p>
-        <div class="chart ancho" id="g-mensual"></div>
-        <div class="leyenda">
-          <span><i class="box" style="background:${C.navy}"></i>A precios de contrato</span>
-          <span><i class="box" style="background:${C.teal}"></i>Diferencia por redeterminación</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="proyeccion">
-      <h2>Proyección y cobros</h2>
-      <p class="bajada">Lo que falta ejecutar, cuándo terminaría la obra y qué pagos están en camino.</p>
-      <div class="dos" data-pdf="proyeccion">
-        <div class="panel">
-          <h3>Dónde está el saldo</h3>
-          <p class="nota">Ítems con más monto pendiente, a precios vigentes sin IVA. Total con IVA: ${fmtM(p.saldoObraConIva)}.</p>
-          <div class="chart" id="g-saldo"></div>
-        </div>
-        <div class="panel">
-          <h3>Pagos en trámite</h3>
-          <p class="nota">Fecha estimada con los días que tardó esta obra, en la mediana, desde cada etapa hasta el pago.</p>
-          <div id="pendientes"></div>
-        </div>
-      </div>
-      <div class="panel" data-pdf="historial">
-        <h3>Historial de certificados y pagos</h3>
-        <p class="nota">Circuito de cada comprobante: acta de medición, envío al contratista, factura, Tesorería y pago.</p>
-        <details><summary>Ver los ${d.tramites.length} comprobantes</summary>
-          <h4 class="solo-print sub">Certificados, ajustes y anticipos</h4>
-          <div class="tabla-wrap"><table id="t-tramites"></table></div>
-        </details>
-        ${d.otrosPagos.length ? `<details><summary>Otros pagos de la obra (${d.otrosPagos.length})</summary>
-          <h4 class="solo-print sub">Otros pagos de la obra</h4>
-          <div class="tabla-wrap"><table id="t-otros"></table></div></details>` : ""}
       </div>
     </section>
 
@@ -825,16 +788,10 @@ function render(d){
   `;
 
   lineaObra(d);
+  tablaComprobantes(d);
   curva(d);
+  mensualPlan(d);
   itemsTabla(d);
-  tablaPlanes(d);
-  escalera(d);
-  cobro(d);
-  mensual(d);
-  saldo(d);
-  pendientes(d);
-  tramitesTabla(d);
-  if(d.otrosPagos.length) otrosTabla(d);
   iniciarVistas(d);
 }
 
@@ -888,16 +845,19 @@ function panelRedets(d){
     <td>${est(f)}</td></tr>`).join("");
   const dol = R.dolar || {};
   const dolTxt = dol.variacion ? `<p class="nota">Incremento por redeterminaciones: <b>${fmtPct(dol.incrementoObra)}</b>. Variación del dólar en el mismo período: <b>${fmtPct(dol.variacion - 1)}</b> (${fmtNum(dol.valorDesde, 1)} el ${fmtFecha(dol.desde)} → ${fmtNum(dol.valorHasta, 1)} el ${fmtFecha(dol.hasta)}).</p>` : "";
-  const g = R.general || {}, ic = g.infraContrato || [], ii = g.infraInstalada || [];
-  const infra = ic.length && ic.length === ii.length ? `<h3 style="margin-top:22px">Infraestructura principal</h3>
-    <div class="tabla-wrap"><table class="tabla-res"><thead><tr><th>Según contrato</th><th class="n">Contrato</th><th class="n">Instalado</th><th class="n">Avance</th></tr></thead><tbody>${
-      ic.map((x, i) => { const y = ii[i], esPct = /% DE AVANCE/i.test(y.item), av = esPct ? y.valor : (x.valor ? y.valor / x.valor : null);
-        return `<tr><td>${esc(x.item)}</td><td class="n">${fmtNum(x.valor, x.valor % 1 ? 2 : 0)}</td><td class="n">${esPct ? "—" : fmtNum(y.valor, y.valor % 1 ? 2 : 0)}</td><td class="n"><b>${fmtPct(av)}</b></td></tr>`; }).join("")}</tbody></table></div>` : "";
-  return `<div class="panel" id="res-redets"><h3>Redeterminaciones</h3>
-    <p class="nota">Del RESUMEN DE RESUMENES. Suman al monto vigente solo las aprobadas, por el coeficiente de anticipo: 1 menos el anticipo ya certificado al mes de salto.</p>
+  const infra = "";
+  return `<div class="panel" id="res-redets">
     <div class="tabla-wrap"><table class="tabla-res redets"><thead><tr><th>Redet.</th><th>Salto</th><th class="n">Variación</th><th class="n">Monto</th><th class="n">Coef.</th><th class="n">Suma</th><th>Entrada a Legales</th><th>Estado</th></tr></thead><tbody>${filas}
       <tr class="tot"><td colspan="5">Contrato ${fmtPesos(c.contrato)} + redeterminaciones aprobadas</td><td class="n"><b>${fmtPesos(c.sumaAprob)}</b></td><td colspan="2">Monto vigente <b>${fmtPesos(c.vigente)}</b></td></tr></tbody></table></div>
-    ${dolTxt}${infra}</div>`;
+    <p class="nota" style="margin-top:10px">Suman al monto vigente solo las aprobadas, por el coeficiente de anticipo: 1 menos el anticipo ya certificado al mes de salto.</p>${dolTxt}</div>`;
+}
+
+function infraHTML(d){
+  const R = d.resumenes || {}, g = R.general || {}, ic = g.infraContrato || [], ii = g.infraInstalada || [];
+  return ic.length && ic.length === ii.length ? `<div class="panel" data-pdf="infra"><h3>Infraestructura principal</h3>
+    <div class="tabla-wrap"><table class="tabla-res"><thead><tr><th>Según contrato</th><th class="n">Contrato</th><th class="n">Instalado</th><th class="n">Avance</th></tr></thead><tbody>${
+      ic.map((x, i) => { const y = ii[i], esPct = /% DE AVANCE/i.test(y.item), av = esPct ? y.valor : (x.valor ? y.valor / x.valor : null);
+        return `<tr><td>${esc(x.item)}</td><td class="n">${fmtNum(x.valor, x.valor % 1 ? 2 : 0)}</td><td class="n">${esPct ? "—" : fmtNum(y.valor, y.valor % 1 ? 2 : 0)}</td><td class="n"><b>${fmtPct(av)}</b></td></tr>`; }).join("")}</tbody></table></div></div>` : "";
 }
 
 /* ---------------- cuenta de cada indicador: qué suma y qué resta ---------------- */
@@ -984,6 +944,57 @@ function abrirCuenta(d, k){
   gid("dlg-cuenta").showModal();
 }
 
+/* ---------------- tarjetas de arriba: monto vigente, abonado y falta abonar ---------------- */
+function tarjetas(d){
+  const dest = destacados(d), o = d.obra, c = d._resCalc;
+  const inc = o.montoContrato ? o.montoVigente / o.montoContrato - 1 : null;
+  const ctl = c && c.excel != null ? (Math.abs(c.excel - c.vigente) <= 2 ? '<span class="ctl ok">✓ coincide con la planilla</span>'
+    : '<span class="ctl dif">Difiere de la planilla · ver por qué en la cuenta</span>') : "";
+  const vig = `<button type="button" class="dest azul" data-cuenta="vigente"><div class="l">Monto vigente</div><div class="v">${fmtM(o.montoVigente)}</div>
+    <div class="s">${fmtPesos(o.montoVigente)}</div><div class="s2">Contrato original ${fmtM(o.montoContrato)}, <b>+${fmtPct(inc)}</b> por ${o.redetVigente} ${o.redetVigente === 1 ? "redeterminación aprobada" : "redeterminaciones aprobadas"}</div>${ctl}<span class="ver">Ver cuenta ›</span></button>`;
+  return dest.replace('<div class="destacados">', '<div class="destacados">' + vig);
+}
+
+/* ---------------- tabla de certificados, ajustes y anticipos con su fecha de pago ---------------- */
+function tablaComprobantes(d){
+  const certN = {}; d.certificados.forEach(c => certN[c.n] = c);
+  const filas = d.tramites.map(t => ({t, mes:t.tipo === "certificado" && certN[t.n] ? certN[t.n].mes : null}));
+  d.certificados.forEach(c => { if(!d.tramites.some(t => t.tipo === "certificado" && t.n === c.n))
+    filas.push({t:{nombre:`Certificado Nº ${c.n}`, tipo:"certificado", n:c.n, monto:c.neto, fechaCert:c.fecha, pago:null}, mes:c.mes}); });
+  filas.sort((a, b) => (a.t.fechaCert || "9").localeCompare(b.t.fechaCert || "9"));
+  const pag = filas.filter(f => f.t.pago).reduce((s, f) => s + (f.t.monto || 0), 0);
+  const tot = filas.reduce((s, f) => s + (f.t.monto || 0), 0);
+  const tipo = {certificado:"Certificado", ajuste:"Ajuste", anticipo:"Anticipo"};
+  document.getElementById("t-comp").innerHTML = `<thead><tr><th>Comprobante</th><th>Tipo</th><th>Trabajos de</th><th>Emitido</th><th class="n">Monto neto</th><th>Fecha de pago</th></tr></thead><tbody>${
+    filas.map(({t, mes}) => `<tr${t.pago ? "" : ' class="pend"'}><td><b>${esc(t.nombre)}</b></td><td>${tipo[t.tipo] || ""}</td><td>${mes ? fmtMes(mes + "-01") : "—"}</td>
+      <td>${fmtFecha(t.fechaCert)}</td><td class="n">${fmtPesos(t.monto)}</td><td>${t.pago ? fmtFecha(t.pago) : '<span class="ctl dif">Pendiente</span>'}</td></tr>`).join("")}
+    <tr class="tot"><td colspan="4">Total · pagado ${fmtPesos(pag)} · pendiente ${fmtPesos(tot - pag)}</td><td class="n"><b>${fmtPesos(tot)}</b></td><td></td></tr></tbody>`;
+}
+
+/* ---------------- avance mensual: real contra plan ---------------- */
+function mensualPlan(d){
+  const real = d.curva.real || [], plan = d.curva.plan || [];
+  const meses = [...new Set([...real.map(r => r.mes), ...plan.map(r => r.mes)])].sort();
+  if(!meses.length) return;
+  const rm = {}, pm = {}; real.forEach(r => rm[r.mes] = (rm[r.mes] || 0) + (r.pct || 0)); plan.forEach(r => pm[r.mes] = r.pct || 0);
+  const W = 1000, H = 280, L = 48, R = 10, T = 14, B = 40;
+  const vmax = Math.max(.05, ...meses.map(m => Math.max(rm[m] || 0, pm[m] || 0))) * 1.1;
+  const bw = (W - L - R) / meses.length, Y = v => T + (1 - v / vmax) * (H - T - B);
+  const s = svg(W, H);
+  for(let i = 0; i <= 4; i++){ const v = vmax * i / 4;
+    el(s, "line", {x1:L, x2:W-R, y1:Y(v), y2:Y(v), stroke:C.grid});
+    el(s, "text", {x:L-8, y:Y(v)+4, "text-anchor":"end", "font-size":12, fill:C.muted}, fmtNum(v*100, 0)+" %"); }
+  const hayPlan = plan.length > 0, w = bw * (hayPlan ? .36 : .6);
+  meses.forEach((m, i) => {
+    const x0 = L + i*bw + bw*(hayPlan ? .12 : .2);
+    const g = tip(el(s, "g"), `${fmtMes(m+"-01")}: real ${fmtPct(rm[m] || 0)}${hayPlan ? `, plan ${fmtPct(pm[m] || 0)}` : ""}`);
+    if(hayPlan) el(g, "rect", {x:x0, y:Y(pm[m] || 0), width:w, height:Y(0)-Y(pm[m] || 0), fill:C.plan, rx:2});
+    if(rm[m] != null) el(g, "rect", {x:x0 + (hayPlan ? w + 2 : 0), y:Y(rm[m]), width:w, height:Y(0)-Y(rm[m]), fill:C.navy, rx:2});
+    if(meses.length <= 24 || i % 2 === 0) el(s, "text", {x:L + i*bw + bw/2, y:H-14, "text-anchor":"middle", "font-size":11, fill:C.muted}, fmtMes(m+"-01"));
+  });
+  document.getElementById("g-mensual").appendChild(s);
+}
+
 /* ---------------- indicadores destacados: los que se marcan con color en la planilla ---------------- */
 function motivoDif(d, panel, excel, tipo){
   // Por qué el panel y la planilla no dan lo mismo: los dos números, la diferencia, la causa y qué hacer
@@ -1019,8 +1030,7 @@ function destacados(d){
   };
   const t = (cls, tit, v, sub, k, excel) => v == null ? "" : `<button type="button" class="dest ${cls}" data-cuenta="${k}"><div class="l">${tit}</div><div class="v">${fmtM(v)}</div>
     <div class="s">${fmtPesos(v)}</div><div class="s2">${sub}</div>${ctl(k, v, excel)}<span class="ver">Ver cuenta ›</span></button>`;
-  const filas = t("azul", "Abonado a la fecha, descontados anticipos", ab.a, "Neto de certificados y ajustes, a precios de la última redeterminación", "azul", ab.ca)
-    + t("rosa", "Abonado a la fecha, con anticipos financieros", af.a, "Lo que se pagó o está en camino, anticipos incluidos", "rosa", af.ca)
+  const filas = t("rosa", "Abonado a la fecha, con anticipos financieros", af.a, "Lo que se pagó o está en camino, anticipos incluidos", "rosa", af.ca)
     + t("violeta", "Falta abonar", af.f, "Saldo a pagar de la obra, a precios de la última redeterminación", "violeta", af.cf);
   return filas ? `<div class="destacados">${filas}</div>` : "";
 }
@@ -1159,7 +1169,7 @@ function curva(d){
   const meses = [...real.map(r => r.mes), ...plan.map(r => r.mes), ...orig.map(r => r.mes)];
   if(p.finPlanVigente) meses.push(p.finPlanVigente.slice(0,7));
   const i0 = Math.min(...meses.map(m => mesIdx(m+"-01"))), i1 = Math.max(...meses.map(m => mesIdx(m+"-01")));
-  const W = 1000, H = 330, L = 48, R = 16, T = 14, B = 34;
+  const W = 1000, H = 330, L = 48, R = 56, T = 14, B = 34;
   const X = i => L + (i - i0) / Math.max(1, i1 - i0) * (W - L - R);
   const Y = v => T + (1 - v) * (H - T - B);
   const s = svg(W, H);
@@ -1419,7 +1429,8 @@ function planFin(d){
 function hayOrig(d){ const c = d.curva || {}; return !!(c.plan && c.planOriginal && c.planOriginal.length); }
 function finOrig(d){ const c = d.curva || {}; return c.planOriginalFin ? c.planOriginalFin + "-01" : null; }
 function notaPlanes(d){
-  return "Avance acumulado certificado, con cada certificado ubicado en su mes de ejecución.";
+  return (d.curva.plan || []).length ? `Avance acumulado certificado, con cada certificado en su mes de ejecución, contra el ${planNombre(d)} de la hoja P.T.Propuesta % del certificado.`
+    : "Avance acumulado certificado, con cada certificado ubicado en su mes de ejecución. El certificado no trae plan de trabajo.";
 }
 function cierrePlanes(d){
   return "";
@@ -1446,7 +1457,7 @@ function tablaPlanes(d){
 function navHTML(d){
   return `
     <nav class="secciones" aria-label="Secciones">
-      <a href="${ARCHIVO}">Todas las obras</a><a href="#avance" data-ir="avance">Avance</a><a href="#valores" data-ir="valores">Valores</a><a href="#proyeccion" data-ir="proyeccion">Proyección y cobros</a>
+      <a href="${ARCHIVO}">Todas las obras</a><a href="#comprobantes" data-ir="comprobantes">Certificados y ajustes</a><a href="#redets" data-ir="redets">Redeterminaciones</a><a href="#curvas" data-ir="curvas">Curvas</a><a href="#avance" data-ir="avance">Avance físico</a>
       <div class="nav-acc">
         <button type="button" class="nav-btn" data-vista="consulta" aria-pressed="false">Consulta individual</button>
         <button type="button" class="nav-btn" data-vista="def" aria-pressed="false">Definiciones</button>
@@ -1519,7 +1530,7 @@ function aplicarHash(){
   if(!h) return;
   if(h === "definiciones"){ mostrar("def"); return; }
   if(h === "consulta"){ mostrar("consulta"); return; }
-  if(["avance","valores","proyeccion"].includes(h)){ mostrar("panel"); const s = document.getElementById(h); if(s) s.scrollIntoView(); return; }
+  if(["comprobantes","redets","curvas","avance"].includes(h)){ mostrar("panel"); const s = document.getElementById(h); if(s) s.scrollIntoView(); return; }
   if(ENT[h]){ mostrar("consulta"); seleccionar(h, {hash:false, scroll:false}); }
 }
 
@@ -1829,13 +1840,12 @@ function dialogoPDF(){
   const op = (v, t, s, ch = true) => `<label class="pdf-op"><input type="checkbox" value="${v}"${ch ? " checked" : ""}><span>${t}${s ? `<small>${s}</small>` : ""}</span></label>`;
   return `<dialog id="dlg-pdf">
     <h3>Exportar a PDF</h3>
-    <p class="nota">El resumen con el avance, los indicadores y la línea de obra siempre se incluye. Elegí qué más mostrar.</p>
-    ${op("curva", "Curva de avance", "Real contra los planes de trabajo, con las proyecciones y la tabla mes a mes.")}
-    ${op("estaciones", "Estaciones", "Avance por disciplina de los ítems globales.")}
+    <p class="nota">La línea de obra y las tarjetas de arriba siempre se incluyen. Elegí qué más mostrar.</p>
+    ${op("comprobantes", "Certificados y ajustes", "Cada comprobante con su monto y fecha de pago.")}
+    ${op("redets", "Redeterminaciones", "Monto, coeficiente y estado de cada una.")}
+    ${op("curvas", "Curvas comparativas", "Avance acumulado y mensual contra el plan de trabajo.")}
+    ${op("infra", "Infraestructura principal", "Contrato contra instalado.")}
     ${op("items", "Avance por ítem", "Tabla completa con cantidades y saldo.")}
-    ${op("valores", "Valores", "Redeterminaciones, certificado y cobrado, certificación mensual.")}
-    ${op("proyeccion", "Saldo y pagos en trámite", "Dónde está el saldo y qué pagos están en camino.")}
-    ${op("historial", "Historial de comprobantes", "Circuito de cada certificado, ajuste y anticipo, y otros pagos de la obra.")}
     <p class="nota" style="margin-top:12px">Se abre la ventana de impresión del navegador: elegí «Guardar como PDF», tamaño A4.</p>
     <div class="dlg-acc"><button type="button" class="btn" id="pdf-cancelar">Cancelar</button><button type="button" class="btn prim" id="pdf-generar">Generar PDF</button></div>
   </dialog>`;
