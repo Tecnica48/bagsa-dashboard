@@ -1,6 +1,6 @@
 {
- "generatedAt": "27/11/2026",
- "generatedTime": "14:04",
+ "generatedAt": "09/12/2026",
+ "generatedTime": "13:54",
  "reglas": {
   "antiguoDias": 120,
   "demoraFactor": 1.5
@@ -7888,11 +7888,11 @@
    "monto": 58394000.0,
    "acta": "2026-11-06",
    "envio": "2026-11-10",
-   "entrada": null,
-   "tesoreria": null,
+   "entrada": "2026-11-26",
+   "tesoreria": "2026-11-26",
    "pago": null,
-   "factura": null,
-   "poliza": null,
+   "factura": "FA 0001-00000900 por $ 58.394.000,00 IVA incluido. –",
+   "poliza": "Póliza de seguro de caución de N. º 120.819 en garantía de sustitución de fondo de reparo correspondiente al 5% del Monto de Contrato original",
    "obs": "Certifico items que no requieren validacion del personal consultado con Agus- no va a ver validacion del personal."
   },
   {
@@ -7910,7 +7910,7 @@
    "acta": "2026-11-06",
    "envio": "2026-11-10",
    "entrada": "2026-11-18",
-   "tesoreria": null,
+   "tesoreria": "2026-11-20",
    "pago": null,
    "factura": "FA A 00002-00000764 por $ 100.872.676,50 IVA incluido. –",
    "poliza": "Póliza de seguro de caución de TUTELAR n.º 183.143 en garantía de sustitución de fondo de reparo. –",
