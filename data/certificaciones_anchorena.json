@@ -1,6 +1,6 @@
 {
  "generatedAt": "09/12/2026",
- "generatedTime": "13:11",
+ "generatedTime": "13:54",
  "obra": {
   "clave": "anchorena",
   "nombre": "Juan Anchorena-Urquiza",
@@ -22,8 +22,8 @@
   "certificadoPreciosVigentes": 516860495.65,
   "certificadoPreciosContrato": 466662086.43,
   "netoCertificado": 1226309229.5,
-  "pagado": 0,
-  "porCobrar": 0,
+  "pagado": 1226309229.5,
+  "porCobrar": 144512484.83,
   "anticipoDescontado": 1009019367.37,
   "anticipoAprobado": 1009019367.37
  },
@@ -838,7 +838,88 @@
    "total": 0.0
   }
  ],
- "tramites": [],
+ "tramites": [
+  {
+   "nombre": "Anticipo 20 %",
+   "tipo": "anticipo",
+   "n": null,
+   "redet": null,
+   "tema": "Anticipo Financiero 20%",
+   "monto": 599763846.0,
+   "fechaCert": "2026-06-25",
+   "acta": null,
+   "envio": "2026-06-25",
+   "entrada": "2026-07-07",
+   "tesoreria": "2026-07-07",
+   "pago": "2026-07-29",
+   "estado": "Pagado",
+   "pagoEstimado": null,
+   "diasCertAPago": 34,
+   "factura": "FA 0002-00000750 por $ 599.763.846,00 IVA incluido. –",
+   "poliza": "Nota de solicitud del Anticipo Financiero",
+   "obs": "En el sobre presento \"contratacion obligatoria de tareas profesionales\" ademas del certificado y las polizas presentadas."
+  },
+  {
+   "nombre": "Certificado Nº 1",
+   "tipo": "certificado",
+   "n": 1,
+   "redet": 0,
+   "tema": "Certificado Nº 1 sin redet",
+   "monto": 326663460.5,
+   "fechaCert": "2026-08-06",
+   "acta": "2026-08-05",
+   "envio": "2026-08-06",
+   "entrada": "2026-08-12",
+   "tesoreria": "2026-08-13",
+   "pago": "2026-09-16",
+   "estado": "Pagado",
+   "pagoEstimado": null,
+   "diasCertAPago": 41,
+   "factura": "FA 0002-00000755 por $ 326.663.460,49 IVA incluido. –",
+   "poliza": "Póliza de seguro de caución de TUTELAR n.º 163.992 en garantía de sustitución de fondo de reparo. –",
+   "obs": "12-8 Contrastista envia la documentacion , se remite la documentacion a RRHH Bagsa / 12-8 validacion del personal."
+  },
+  {
+   "nombre": "Anticipo 10 %",
+   "tipo": "anticipo",
+   "n": null,
+   "redet": null,
+   "tema": "Anticipo Financiero 10%",
+   "monto": 299881923.0,
+   "fechaCert": "2026-10-20",
+   "acta": null,
+   "envio": "2026-10-20",
+   "entrada": "2026-10-22",
+   "tesoreria": "2026-10-22",
+   "pago": "2026-11-13",
+   "estado": "Pagado",
+   "pagoEstimado": null,
+   "diasCertAPago": 24,
+   "factura": "FA 00002-00000762 por $ 299.881.923,00 IVA incluido. –",
+   "poliza": "Nota de solicitud del Anticipo Financiero",
+   "obs": "Poliza de AF Nº 157.155 por un monto 899.645.769,00(30% MC), en la presentacion de AF10 % se va adjuntar la misma."
+  },
+  {
+   "nombre": "Ajuste por Redet. I",
+   "tipo": "ajuste",
+   "n": null,
+   "redet": 1,
+   "tema": "AJUSTE I por Redet. I",
+   "monto": 144512484.83,
+   "fechaCert": null,
+   "acta": null,
+   "envio": "2026-10-28",
+   "entrada": "2026-11-04",
+   "tesoreria": "2026-11-04",
+   "pago": null,
+   "estado": "En Tesorería",
+   "pagoEstimado": "2026-11-26",
+   "diasCertAPago": null,
+   "factura": "FA A 0002-00000763 por $ 144.512.484,84 IVA incluido. - (Por ajuste de obra ejecutada)",
+   "poliza": "Póliza de seguro de caución de TUTELAR n.º 180.828 en garantía de sustitución de fondo de reparo",
+   "obs": null
+  }
+ ],
  "otrosPagos": [],
  "proyeccion": {
   "saldoPct": 0.844385,
@@ -850,10 +931,15 @@
   "finContractual": "2027-10-09",
   "saldoObraConIva": 2846537395.59,
   "saldoObraAPagar": 1992576176.91,
-  "diasMedianosAPago": {}
+  "diasMedianosAPago": {
+   "envio": 34,
+   "entrada": 22,
+   "tesoreria": 22,
+   "certificado": 34
+  }
  },
  "avisos": [
-  "Cert. 1 está en el Resumen General pero no en la TABLA MASTER.",
+  "TABLA MASTER fila 368: 'AJUSTE I por Redet. I' no figura en el Resumen Ajuste.",
   "El monto actualizado de la última redeterminación en la TABLA MASTER no coincide con el 'monto de contrato más importes redeterminados' del Resumen General."
  ]
 }
