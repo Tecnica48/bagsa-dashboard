@@ -55,6 +55,11 @@
     display:flex; gap:6px; flex-wrap:wrap; border-bottom:1px solid var(--border);
   }
   nav.secciones a{font-size:13.5px;text-decoration:none;color:var(--text-muted);padding:6px 12px;border-radius:999px;}
+  nav.secciones a.nav-cons{margin-left:6px;border:1px solid var(--blue-bright);color:var(--blue-bright);font-weight:700;background:#fff;}
+  nav.secciones a.nav-cons::before{content:"⌕ ";}
+  nav.secciones a.nav-cons:hover{background:#e6f3fb;color:var(--navy);}
+  nav.secciones a.nav-cons[aria-pressed="true"]{background:var(--blue-bright);border-color:var(--blue-bright);color:#fff;}
+  a.nav-btn{text-decoration:none;display:inline-block;}
   nav.secciones a:hover{background:var(--teal-soft);color:var(--navy);}
   nav.secciones .act{margin-left:auto;font-size:12px;color:var(--text-muted);align-self:center;}
 
@@ -523,6 +528,8 @@
   details.ix-desp > summary::before{content:"›";font-size:22px;color:#008ed7;display:inline-block;transition:transform .18s ease;width:14px;}
   details.ix-desp[open] > summary::before{transform:rotate(90deg);}
   details.ix-desp > summary h2{margin:0;}
+  details.sec-desp > summary{margin-bottom:6px;}
+  @media print{ details.sec-desp > summary::before{display:none;} }
   details.ix-desp > summary .resumen{font-size:13.5px;color:var(--text-muted);}
   details.ix-desp[open] > summary .resumen{display:none;}
   details.ix-desp > summary + *{margin-top:10px;}
@@ -601,6 +608,9 @@
   .cab-centro h1{font-weight:400;font-size:clamp(24px,4vw,32px);}
   .cab-centro p{font-size:14px;}
   .cab-der .volver{display:inline-flex;align-items:center;background:var(--teal);color:#fff;border-radius:8px;padding:7px 14px;font-size:12.5px;margin-top:8px;transition:background .15s;}
+  .cab-der .volver-obras{display:inline-flex;align-items:center;background:var(--navy);color:#fff;border-radius:8px;padding:7px 14px;font-size:12.5px;font-weight:700;margin:8px 0 0 6px;text-decoration:none;white-space:nowrap;transition:background .15s;}
+  .cab-der .volver-obras:hover{background:var(--bright);}
+  @media print{ .cab-der .volver-obras{display:none;} }
   .cab-der .volver:hover{background:var(--navy);text-decoration:none;}
   @media (max-width:600px){ header img{height:64px;} .brand-text .area{font-size:14px;} }
   @media print{ header img{height:50px;} }
@@ -696,6 +706,8 @@ function setCabecera(tit, sub, d, extra, nombreJSON){
   const v = document.querySelector("#cab-der .volver");
   document.getElementById("cab-der").innerHTML = `Datos al <b>${esc(d.generatedAt)}</b><br>${esc(d.generatedTime || "")} h · datos: ${esc(FUENTE[nombreJSON] || "")}${extra ? "<br>" + extra : ""}<br>`;
   document.getElementById("cab-der").appendChild(v);
+  if(obra){ const t = document.createElement("a"); t.className = "volver-obras"; t.href = ARCHIVO; t.textContent = "← Todas las obras";
+    document.getElementById("cab-der").appendChild(t); }
 }
 
 function render(d){
@@ -718,20 +730,17 @@ function render(d){
     ${tarjetas(d)}
     <dialog class="ix-dlg" id="dlg-cuenta"></dialog>
 
-    <section id="comprobantes" data-pdf="comprobantes">
-      <h2>Certificados y ajustes</h2>
+    <section id="comprobantes" data-pdf="comprobantes"><details class="ix-desp sec-desp" open><summary><h2>Certificados y ajustes</h2></summary>
       <p class="bajada">Cada certificado, ajuste y anticipo con su monto neto y la fecha en que se pagó.</p>
       <div class="panel"><div class="tabla-wrap"><table class="tabla-res" id="t-comp"></table></div></div>
-    </section>
+    </details></section>
 
-    <section id="redets" data-pdf="redets">
-      <h2>Redeterminaciones</h2>
+    <section id="redets" data-pdf="redets"><details class="ix-desp sec-desp" open><summary><h2>Redeterminaciones</h2></summary>
       <p class="bajada">Del RESUMEN DE RESUMENES: monto, coeficiente de anticipo y estado de cada redeterminación.</p>
       ${panelRedets(d)}
-    </section>
+    </details></section>
 
-    <section id="curvas" data-pdf="curvas">
-      <h2>Curvas comparativas</h2>
+    <section id="curvas" data-pdf="curvas"><details class="ix-desp sec-desp" open><summary><h2>Curvas comparativas</h2></summary>
       <p class="bajada">Lo ejecutado contra el plan de trabajo${d.curva.planNombre ? ` (${esc(planNombre(d))})` : ""}, en porcentaje del contrato a precios de contrato.</p>
       <div class="panel">
         <h3>Avance acumulado</h3>
@@ -751,19 +760,21 @@ function render(d){
           ${(d.curva.plan || []).length ? `<span><i class="box" style="background:${C.plan}"></i>Plan de trabajo</span>` : ""}
         </div>
       </div>
-    </section>
+    </details></section>
 
-    <section id="avance">
-      <h2>Avance físico</h2>
+    <section id="avance"><details class="ix-desp sec-desp" open><summary><h2>Avance físico</h2></summary>
       <p class="bajada">La infraestructura principal instalada contra la del contrato, y el avance de cada ítem del presupuesto.</p>
       ${infraHTML(d)}
+      ${(d.globales || []).length ? `<div class="panel" data-pdf="estaciones"><h3>Estaciones</h3>
+        <p class="nota">Ítems globales medidos por disciplina. El porcentaje grande es el avance total del ítem.</p>
+        <div class="globales">${d.globales.map(globalHTML).join("")}</div></div>` : ""}
       <div class="panel" data-pdf="items">
         <h3>Avance por ítem</h3>
         <p class="nota">Cantidades acumuladas al certificado ${k.ultimoCert}. El saldo está valuado a precios de la última redeterminación, sin IVA.</p>
         <label class="filtro"><input type="checkbox" id="solo-pend"> Mostrar solo ítems con saldo</label>
         <div class="tabla-wrap"><table id="t-items"></table></div>
       </div>
-    </section>
+    </details></section>
 
     ${d.avisos.length ? `<details class="panel no-print" style="margin-top:32px"><summary>Control de datos (${d.avisos.length})</summary>
       <p class="nota">Diferencias detectadas entre el Excel de certificación y el seguimiento. No afectan los valores del panel.</p>
@@ -836,7 +847,7 @@ function panelRedets(d){
   const R = d.resumenes, hoy = new Date().toISOString().slice(0, 10);
   const est = f => f.aprobada ? `<span class="ctl ok">Aprobada ${fmtFecha(f.aprobacion)}</span>`
     : `<span class="ctl dif">En trámite${f.vencimiento ? ` · vence ${fmtFecha(f.vencimiento)}${f.vencimiento < hoy ? " (vencida)" : ""}` : ""}</span>`;
-  const filas = c.filas.map(f => `<tr${f.aprobada ? "" : ' class="pend"'}><td><b>${RU(f.n)}</b><small>${esc(f.periodo || "")}</small></td>
+  const filas = [...c.filas].sort((a, b) => b.n - a.n).map(f => `<tr${f.aprobada ? "" : ' class="pend"'}><td><b>${RU(f.n)}</b><small>${esc(f.periodo || "")}</small></td>
     <td>${fmtMes(f.mesSalto)}</td><td class="n">${fmtPct(f.variacion)}</td>
     <td class="n">${fmtPesos(f.montoUsado)}${f.montoReducida && f.montoTotal ? `<small>total ${fmtM(f.montoTotal)}</small>` : ""}</td>
     <td class="n">${fmtNum(f.coef, 2)}${f.coefDistinto ? `<small class="ctl dif">resumen ${fmtNum(f.coefResumen, 2)}</small>` : ""}</td>
@@ -853,11 +864,22 @@ function panelRedets(d){
 }
 
 function infraHTML(d){
+  // Cañerías como tarjetas, igual que las estaciones. Las estaciones (% DE AVANCE) ya están en su propio bloque.
   const R = d.resumenes || {}, g = R.general || {}, ic = g.infraContrato || [], ii = g.infraInstalada || [];
-  return ic.length && ic.length === ii.length ? `<div class="panel" data-pdf="infra"><h3>Infraestructura principal</h3>
-    <div class="tabla-wrap"><table class="tabla-res"><thead><tr><th>Según contrato</th><th class="n">Contrato</th><th class="n">Instalado</th><th class="n">Avance</th></tr></thead><tbody>${
-      ic.map((x, i) => { const y = ii[i], esPct = /% DE AVANCE/i.test(y.item), av = esPct ? y.valor : (x.valor ? y.valor / x.valor : null);
-        return `<tr><td>${esc(x.item)}</td><td class="n">${fmtNum(x.valor, x.valor % 1 ? 2 : 0)}</td><td class="n">${esPct ? "—" : fmtNum(y.valor, y.valor % 1 ? 2 : 0)}</td><td class="n"><b>${fmtPct(av)}</b></td></tr>`; }).join("")}</tbody></table></div></div>` : "";
+  if(!ic.length || ic.length !== ii.length) return "";
+  const hayEst = (d.globales || []).length > 0;
+  const filas = ic.map((x, i) => ({x, y:ii[i]})).filter(({y}) => !(hayEst && /% DE AVANCE/i.test(y.item)));
+  if(!filas.length) return "";
+  const num = v => fmtNum(v, v % 1 ? 2 : 0);
+  return `<div class="panel" data-pdf="infra"><h3>Infraestructura principal</h3>
+    <p class="nota">Lo instalado contra lo previsto en el contrato.</p>
+    <div class="globales">${filas.map(({x, y}) => {
+      const esPct = /% DE AVANCE/i.test(y.item), av = esPct ? y.valor : (x.valor ? y.valor / x.valor : null);
+      const u = (/\(([^)]+)\)\s*$/.exec(x.item) || [])[1] || "", nom = x.item.replace(/\s*\([^)]*\)\s*$/, "");
+      const cls = av > 1.0001 ? "excede" : (av >= .9999 ? "completo" : "");
+      return `<div class="global"><div class="tot">${fmtPct(av)}</div><h4>${esc(nom)}</h4>
+        <div class="barra ${cls}"><span style="width:${Math.min(100, (av || 0) * 100)}%"></span></div>
+        <p class="nota" style="margin:8px 0 0">${esPct ? "Avance informado en el Resumen General" : `<b>${num(y.valor)} ${esc(u)}</b> instalados de ${num(x.valor)} ${esc(u)}`}</p></div>`; }).join("")}</div></div>`;
 }
 
 /* ---------------- cuenta de cada indicador: qué suma y qué resta ---------------- */
@@ -961,7 +983,7 @@ function tablaComprobantes(d){
   const filas = d.tramites.map(t => ({t, mes:t.tipo === "certificado" && certN[t.n] ? certN[t.n].mes : null}));
   d.certificados.forEach(c => { if(!d.tramites.some(t => t.tipo === "certificado" && t.n === c.n))
     filas.push({t:{nombre:`Certificado Nº ${c.n}`, tipo:"certificado", n:c.n, monto:c.neto, fechaCert:c.fecha, pago:null}, mes:c.mes}); });
-  filas.sort((a, b) => (a.t.fechaCert || "9").localeCompare(b.t.fechaCert || "9"));
+  filas.sort((a, b) => (b.t.fechaCert || "9").localeCompare(a.t.fechaCert || "9"));
   const pag = filas.filter(f => f.t.pago).reduce((s, f) => s + (f.t.monto || 0), 0);
   const tot = filas.reduce((s, f) => s + (f.t.monto || 0), 0);
   const tipo = {certificado:"Certificado", ajuste:"Ajuste", anticipo:"Anticipo"};
@@ -1457,9 +1479,8 @@ function tablaPlanes(d){
 function navHTML(d){
   return `
     <nav class="secciones" aria-label="Secciones">
-      <a href="${ARCHIVO}">Todas las obras</a><a href="#comprobantes" data-ir="comprobantes">Certificados y ajustes</a><a href="#redets" data-ir="redets">Redeterminaciones</a><a href="#curvas" data-ir="curvas">Curvas</a><a href="#avance" data-ir="avance">Avance físico</a>
+      <a href="#comprobantes" data-ir="comprobantes">Certificados y ajustes</a><a href="#redets" data-ir="redets">Redeterminaciones</a><a href="#curvas" data-ir="curvas">Curvas</a><a href="#avance" data-ir="avance">Avance físico</a><a href="#consulta" class="nav-cons" data-vista="consulta" aria-pressed="false">Consulta individual</a>
       <div class="nav-acc">
-        <button type="button" class="nav-btn" data-vista="consulta" aria-pressed="false">Consulta individual</button>
         <button type="button" class="nav-btn" data-vista="def" aria-pressed="false">Definiciones</button>
         <button type="button" class="nav-btn pdf" id="btn-pdf">Exportar PDF</button>
       </div>
@@ -1483,7 +1504,7 @@ function obraHeadHTML(d){
 /* ---------------- vistas ---------------- */
 function mostrar(v){
   for(const x of ["panel","consulta","def"]){ const e = document.getElementById("vista-" + x); if(e) e.hidden = (x !== v); }
-  document.querySelectorAll(".nav-btn[data-vista]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.vista === v)));
+  document.querySelectorAll("[data-vista]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.vista === v)));
 }
 
 function iniciarVistas(d){
@@ -1494,9 +1515,9 @@ function iniciarVistas(d){
   document.querySelectorAll("nav.secciones [data-ir]").forEach(a => a.addEventListener("click", e => {
     e.preventDefault(); mostrar("panel");
     history.replaceState(null, "", "#" + a.dataset.ir);
-    document.getElementById(a.dataset.ir).scrollIntoView();
+    abrirSec(a.dataset.ir); document.getElementById(a.dataset.ir).scrollIntoView();
   }));
-  document.querySelectorAll(".nav-btn[data-vista]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("nav.secciones [data-vista]").forEach(b => b.addEventListener("click", e => { e.preventDefault();
     const activo = b.getAttribute("aria-pressed") === "true";
     if(activo){ mostrar("panel"); history.replaceState(null, "", location.pathname + location.search); }
     else {
@@ -1525,12 +1546,13 @@ function iniciarVistas(d){
   aplicarHash();
 }
 
+function abrirSec(id){ const x = document.querySelector("#" + id + " > details"); if(x) x.open = true; }
 function aplicarHash(){
   const h = decodeURIComponent(location.hash.slice(1));
   if(!h) return;
   if(h === "definiciones"){ mostrar("def"); return; }
   if(h === "consulta"){ mostrar("consulta"); return; }
-  if(["comprobantes","redets","curvas","avance"].includes(h)){ mostrar("panel"); const s = document.getElementById(h); if(s) s.scrollIntoView(); return; }
+  if(["comprobantes","redets","curvas","avance"].includes(h)){ mostrar("panel"); abrirSec(h); const s = document.getElementById(h); if(s) s.scrollIntoView(); return; }
   if(ENT[h]){ mostrar("consulta"); seleccionar(h, {hash:false, scroll:false}); }
 }
 
@@ -1845,6 +1867,7 @@ function dialogoPDF(){
     ${op("redets", "Redeterminaciones", "Monto, coeficiente y estado de cada una.")}
     ${op("curvas", "Curvas comparativas", "Avance acumulado y mensual contra el plan de trabajo.")}
     ${op("infra", "Infraestructura principal", "Contrato contra instalado.")}
+    ${op("estaciones", "Estaciones", "Avance por disciplina de cada estación.")}
     ${op("items", "Avance por ítem", "Tabla completa con cantidades y saldo.")}
     <p class="nota" style="margin-top:12px">Se abre la ventana de impresión del navegador: elegí «Guardar como PDF», tamaño A4.</p>
     <div class="dlg-acc"><button type="button" class="btn" id="pdf-cancelar">Cancelar</button><button type="button" class="btn prim" id="pdf-generar">Generar PDF</button></div>
@@ -1862,6 +1885,7 @@ function generarPDF(){
     const hijos = sec.querySelectorAll("[data-pdf]");
     if(hijos.length && [...hijos].every(h => h.classList.contains("pdf-oculto"))){ sec.classList.add("pdf-oculto"); tocados.push(sec); }
   });
+  document.querySelectorAll("#vista-panel section > details").forEach(x => { abiertos.push([x, x.open]); x.open = true; });
   if(marcados.has("historial")) document.querySelectorAll('[data-pdf="historial"] details').forEach(x => { abiertos.push([x, x.open]); x.open = true; });
   const tituloPrevio = document.title;
   document.title = `Certificaciones ${D.obra.nombre} - datos al ${String(D.generatedAt).replace(/\//g, "-")}`;
