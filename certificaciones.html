@@ -2063,8 +2063,8 @@ function renderIndice(d){
         </div>
       </div>
     </details>
-    <section id="calendario">
-      <div class="sec-cab"><h2>Calendario</h2><p class="bajada">En curso: lo que falta pagar · Historial: todo lo del mes.</p></div>
+    <details class="ix-desp" id="calendario" open style="margin-top:44px">
+      <summary><h2>Calendario</h2></summary><p class="bajada">En curso: lo que falta pagar · Historial: todo lo del mes.</p>
       <div class="ix-main">
         <div class="panel">
           <div class="cal-bar">
@@ -2095,7 +2095,7 @@ function renderIndice(d){
         </div>
         <div class="panel mover" id="mover"></div>
       </div>
-    </section>
+    </details>
 
     <div class="dos-col">
     <button type="button" class="panel ix-boton" data-abrir="dlg-como"><b>Cómo se calcula</b><span>Etapas, días hasta el pago, demoras y fechas estimadas</span><i>Ver ›</i></button>
@@ -2126,7 +2126,7 @@ function renderIndice(d){
   };
   iniciarProy();
   document.querySelectorAll('nav.secciones a[href^="#"]').forEach(l => l.addEventListener("click", () => {
-    const t = document.querySelector(l.getAttribute("href")); if(t && t.tagName === "DETAILS") t.open = true; }));
+    const t = document.querySelector(l.getAttribute("href")); const dt = t && t.closest("details"); if(dt) dt.open = true; }));
   gid("ix-kpis").onclick = e => { const b = e.target.closest("[data-kpi]"); if(b) abrirKpiIx(b.dataset.kpi); };
   gid("ix-rev").onclick = e => { const b = e.target.closest("[data-id]"); if(b){ gid("dlg-datos").close(); abrirFichaIx(b.dataset.id); } };
   gid("mover").onclick = e => { const b = e.target.closest("[data-id]"); if(b) abrirFichaIx(b.dataset.id); };
