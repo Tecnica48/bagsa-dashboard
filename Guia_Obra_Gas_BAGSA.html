@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guía de obra de gas – BAGSA</title>
+<style>
+:root{
+  --navy:#0C5895; --cyan:#00AEC3; --ink:#0D2A44; --text:#1C3347; --muted:#56708A;
+  --paper:#F3F6F9; --surface:#FFFFFF; --line:#D4DEE7; --soft:#E8F1F7;
+  --p70:#0C5895; --p25:#2F80BC; --p15:#00AEC3; --p0:#86D3DE;
+  --crit:#B54418; --crit-bg:#FBEFE9; --note-bg:#EAF2F9; --prac-bg:#E3F6F8; --mech-bg:#F1F4F7;
+  --focus:#00AEC3; --on-navy:#FFFFFF; --mark:#CDEFF4;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#E6EEF5; --text:#D3DEE8; --muted:#93A9BD;
+    --paper:#0E1A26; --surface:#15232F; --line:#2A3C4C; --soft:#1B2D3C;
+    --navy:#5AA3DE; --p70:#3B8AD0; --p25:#5BA7DE; --p15:#22C3D6; --p0:#8EDCE6;
+    --crit:#F08A5D; --crit-bg:#2C1C16; --note-bg:#172A3A; --prac-bg:#122C31; --mech-bg:#1A2733; --on-navy:#0B1824; --mark:#1F5560;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh}
+main:focus{outline:none}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{font-family:Calibri,Carlito,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.55;color:var(--text);background:var(--paper);-webkit-text-size-adjust:100%}
+a{color:var(--navy)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:3px}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:10px 18px;background:var(--surface);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;background:#fff;border-radius:6px;padding:3px 8px;text-decoration:none}
+.logo img{height:38px;width:auto;display:block}
+.brandtxt{line-height:1.15}
+.brandtxt b{display:block;color:var(--ink);font-size:18px}
+.brandtxt span{color:var(--muted);font-size:14px}
+.search{margin-left:auto;position:relative;flex:0 1 340px}
+.search input{width:100%;padding:8px 12px 8px 34px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--text);font:inherit;font-size:16px}
+.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted)}
+.tbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:15px;white-space:nowrap}
+.tbtn:hover{border-color:var(--navy);color:var(--navy)}
+.tbtn.primary{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.tbtn.primary:hover{filter:brightness(1.08);color:var(--on-navy)}
+.menu-toggle{display:none}
+
+/* ---------- layout ---------- */
+.shell{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:calc(100% - 61px)}
+nav.side{border-right:1px solid var(--line);background:var(--surface);padding:14px 10px 40px;position:sticky;top:61px;height:calc(100vh - 61px);overflow-y:auto}
+.side .home{display:block;padding:7px 10px;border-radius:6px;text-decoration:none;color:var(--ink);font-weight:700}
+.side details{margin-top:6px}
+.side summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:6px;font-weight:700;color:var(--ink)}
+.side summary::-webkit-details-marker{display:none}
+.side summary .let{flex:none;width:22px;height:22px;border-radius:5px;background:var(--soft);color:var(--navy);display:grid;place-items:center;font-size:14px}
+.side summary .car{margin-left:auto;transition:transform .15s}
+.side details[open] summary .car{transform:rotate(90deg)}
+.side ul{list-style:none;margin:2px 0 6px;padding:0 0 0 22px;border-left:2px solid var(--soft);margin-left:20px}
+.side li a{display:block;padding:5px 10px;border-radius:6px;text-decoration:none;color:var(--text);font-size:15.5px;line-height:1.3}
+.side li a:hover, .side .home:hover, .side summary:hover{background:var(--soft)}
+.side li a.on{background:var(--navy);color:var(--on-navy)}
+.side .home.on{background:var(--navy);color:var(--on-navy)}
+.side .foot{margin:22px 10px 0;font-size:13.5px;color:var(--muted)}
+
+main{min-width:0}
+.view{padding:28px 36px 80px}
+
+/* ---------- home ---------- */
+.hero h1{font-size:40px;line-height:1.08;margin:0 0 8px;color:var(--ink);letter-spacing:-.01em;max-width:18ch}
+.hero p.lead{font-size:19px;color:var(--muted);margin:0 0 18px;max-width:62ch}
+.syn-wrap{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 10px 6px;overflow-x:auto;position:relative}
+.syn-wrap svg{display:block;min-width:960px;width:100%;height:auto}
+.syn-legend{display:flex;flex-wrap:wrap;gap:16px;padding:6px 10px 8px;font-size:14px;color:var(--muted)}
+.syn-legend i{display:inline-block;width:22px;height:6px;border-radius:3px;vertical-align:middle;margin-right:6px}
+.node{cursor:pointer}
+.node:focus{outline:none}
+.node:focus .nb, .node:hover .nb{stroke:var(--cyan);stroke-width:3}
+.node:hover .nl, .node:focus .nl{fill:var(--navy);text-decoration:underline}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);padding:9px 12px;border-radius:8px;font-size:14px;line-height:1.35;max-width:260px;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .12s;z-index:5}
+.tip b{display:block;font-size:15px;margin-bottom:2px}
+.tip.on{opacity:1}
+
+.sect-h{font-size:24px;color:var(--ink);margin:38px 0 12px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.step{display:block;text-decoration:none;color:var(--text);padding:14px 14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
+.step:nth-child(5n){border-right:0}
+.step:nth-child(n+6){border-bottom:0}
+.step .n{font-size:30px;font-weight:700;color:var(--cyan);line-height:1}
+.step b{display:block;color:var(--ink);margin:4px 0 2px;line-height:1.2}
+.step span{font-size:14.5px;color:var(--muted);line-height:1.3;display:block}
+.step:hover{background:var(--soft)}
+.idx{columns:3 240px;column-gap:28px}
+.idx section{break-inside:avoid;margin:0 0 18px}
+.idx h3{margin:0 0 4px;font-size:18px;color:var(--ink)}
+.idx a{display:block;text-decoration:none;color:var(--text);padding:2px 0;font-size:15.5px}
+.idx a:hover{color:var(--navy);text-decoration:underline}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:8px}
+.howto div{border-top:3px solid var(--cyan);padding-top:8px}
+.howto b{color:var(--ink)}
+.howto p{margin:4px 0 0;color:var(--muted);font-size:15.5px}
+
+/* ---------- topic ---------- */
+.topic{display:grid;grid-template-columns:minmax(0,760px) 230px;gap:44px}
+.crumb{font-size:14.5px;color:var(--muted);margin-bottom:6px}
+.crumb a{color:var(--muted)}
+.topic h1{font-size:34px;line-height:1.12;margin:0 0 10px;color:var(--ink)}
+.topic .lead{font-size:19px;color:var(--muted);margin:0 0 18px}
+.chain{display:flex;align-items:center;gap:0;margin:0 0 22px;flex-wrap:wrap}
+.chain a{font-size:13px;text-decoration:none;color:var(--muted);padding:3px 8px;border:1px solid var(--line);margin-right:-1px;background:var(--surface);white-space:nowrap}
+.chain a:first-child{border-radius:6px 0 0 6px}
+.chain a:last-child{border-radius:0 6px 6px 0}
+.chain a.on{color:var(--on-navy);border-color:transparent;font-weight:700}
+.chain a:hover{color:var(--navy)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+
+.md h2{font-size:24px;line-height:1.2;color:var(--ink);margin:34px 0 10px;padding-top:6px}
+.md h3{font-size:19.5px;color:var(--ink);margin:24px 0 6px}
+.md h4{font-size:17px;color:var(--ink);margin:18px 0 4px}
+.md p{margin:0 0 12px}
+.md ul,.md ol{margin:0 0 14px;padding-left:24px}
+.md li{margin:3px 0}
+.md li ul{margin:4px 0 4px}
+.md strong{color:var(--ink)}
+.tbl{overflow-x:auto;margin:6px 0 18px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.md table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.4}
+.md th{text-align:left;background:var(--soft);color:var(--ink);font-weight:700;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.md td{padding:7px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.md tr:last-child td{border-bottom:0}
+.call{border-radius:10px;padding:12px 16px 4px;margin:16px 0 18px;border-left:5px solid var(--navy);background:var(--note-bg)}
+.call .ct{font-weight:700;color:var(--ink);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.call .ct svg{width:18px;height:18px;flex:none}
+.call.critico{border-left-color:var(--crit);background:var(--crit-bg)}
+.call.critico .ct{color:var(--crit)}
+.call.practica{border-left-color:var(--cyan);background:var(--prac-bg)}
+.call.mechita{border-left-color:var(--p25);background:var(--mech-bg)}
+.call .tbl{background:var(--surface)}
+.term{border:0;background:none;padding:0;cursor:help;color:inherit;font:inherit;border-bottom:1.5px dotted var(--cyan);line-height:1.2}
+.term:hover{color:var(--navy)}
+.norma{border:1px solid var(--line);background:var(--surface);padding:0 6px;border-radius:5px;cursor:pointer;font:inherit;font-size:.92em;color:var(--navy);font-weight:700;line-height:1.5;white-space:nowrap}
+.norma:hover{border-color:var(--navy);background:var(--soft)}
+.norma.x{cursor:default;color:var(--text);font-weight:400}
+
+.rail{position:sticky;top:85px;align-self:start;font-size:15px}
+.rail h4{margin:0 0 6px;font-size:15px;color:var(--ink)}
+.rail .toc a{display:block;color:var(--muted);text-decoration:none;padding:3px 0 3px 10px;border-left:2px solid var(--line);line-height:1.3}
+.rail .toc a:hover{color:var(--navy);border-left-color:var(--navy)}
+.rail .nlist{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:44px;border-top:1px solid var(--line);padding-top:16px}
+.pager a{text-decoration:none;color:var(--text);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.pager a:hover{border-color:var(--navy)}
+.pager small{display:block;color:var(--muted)}
+.pager .nx{text-align:right;grid-column:2}
+
+/* bars */
+.bars{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:6px 0;margin:8px 0 22px}
+.bar{display:grid;grid-template-columns:44px minmax(0,1fr) 150px 64px;gap:10px;align-items:center;padding:5px 14px;text-decoration:none;color:var(--text);font-size:15px}
+.bar:hover{background:var(--soft)}
+.bar .it{color:var(--muted)}
+.bar .tr{height:10px;background:var(--soft);border-radius:5px;position:relative;overflow:hidden}
+.bar .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--navy);border-radius:5px}
+.bar .tr i.over{background:var(--cyan)}
+.bar .pc{text-align:right;font-variant-numeric:tabular-nums}
+.bar .w{font-size:13px;color:var(--muted)}
+.bar-h{display:grid;grid-template-columns:44px minmax(0,1fr) 150px 64px;gap:10px;padding:4px 14px 6px;font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line)}
+
+/* search */
+.res a{display:block;text-decoration:none;color:var(--text);padding:12px 0;border-bottom:1px solid var(--line)}
+.res b{color:var(--ink);font-size:18px}
+.res small{color:var(--muted);display:block}
+.res p{margin:4px 0 0;font-size:15.5px}
+mark{background:var(--mark);color:inherit;padding:0 1px;border-radius:2px}
+
+/* glossary & normas */
+.filter{width:100%;max-width:420px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;margin:0 0 14px}
+.gl dt{font-weight:700;color:var(--ink);margin-top:14px}
+.gl dd{margin:2px 0 0}
+.gl .in{font-size:14px;color:var(--muted)}
+.letters{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+.letters a{font-size:14px;padding:2px 8px;border:1px solid var(--line);border-radius:5px;text-decoration:none;color:var(--navy)}
+
+/* dialog */
+dialog{border:0;border-radius:14px;padding:0;max-width:520px;width:calc(100% - 32px);background:var(--surface);color:var(--text);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(9,25,40,.45)}
+.dlg-h{display:flex;align-items:start;gap:12px;padding:16px 18px 6px}
+.dlg-h small{display:block;color:var(--muted);font-size:14px}
+.dlg-h h3{margin:0;font-size:22px;color:var(--ink);line-height:1.2}
+.dlg-x{margin-left:auto;border:0;background:var(--soft);border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:20px;line-height:1}
+.dlg-b{padding:4px 18px 18px}
+.dlg-b p{margin:6px 0}
+.dlg-b .rel{margin-top:12px;font-size:15px}
+.dlg-b .rel a{display:inline-block;margin:4px 8px 0 0}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;opacity:0;transition:.2s;z-index:50;font-size:15px}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:1180px){
+  .topic{grid-template-columns:minmax(0,1fr)}
+  .rail{display:none}
+}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  nav.side{position:fixed;left:0;top:61px;bottom:0;width:300px;height:auto;transform:translateX(-102%);transition:transform .2s;z-index:30;box-shadow:8px 0 30px rgba(0,0,0,.2)}
+  body.nav-open nav.side{transform:none}
+  .menu-toggle{display:inline-flex}
+  .brandtxt span{display:none}
+  .view{padding:20px 16px 60px}
+  .hero h1{font-size:31px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
+  .howto{grid-template-columns:1fr}
+  .bar,.bar-h{grid-template-columns:38px minmax(0,1fr) 70px 54px}
+  .hide-sm{display:none}
+}
+@media (max-width:560px){
+  .brandtxt{display:none}
+  .top{gap:10px;padding:10px 12px}
+  .search{flex:1 1 auto;margin-left:0}
+  .dl-long{display:none}
+}
+.syn-hint{display:none;font-size:14px;color:var(--muted);margin:8px 2px 0}
+@media (max-width:1100px){.syn-hint{display:block}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+@media print{
+  .top,nav.side,.rail,.tools,.pager,.menu-toggle{display:none!important}
+  .shell{display:block}
+  body{background:#fff;color:#000;font-size:11pt}
+  .view{padding:0}
+  .topic{display:block}
+  .call,.tbl{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="tbtn menu-toggle" id="menuBtn" aria-label="Abrir índice" aria-expanded="false">☰</button>
+  <a class="logo" href="#inicio" aria-label="Inicio"><img src="data:image/png;base64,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" alt="BAGSA – Buenos Aires Gas S.A."></a>
+  <div class="brandtxt"><b>Guía de obra de gas</b><span>Del troncal al artefacto: marco normativo y práctica</span></div>
+  <label class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" placeholder="Buscar: tintas, MAPO, PAE…" aria-label="Buscar en la guía" autocomplete="off">
+  </label>
+  <button class="tbtn primary" id="dlBtn" title="Descargar toda la guía como Markdown (para NotebookLM)"><span class="dl-long">Descargar&nbsp;</span>.md</button>
+</header>
+
+<div class="shell">
+  <nav class="side" id="side" aria-label="Índice de la guía"></nav>
+  <main id="main" tabindex="-1"><div class="view" id="view"></div></main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <div class="dlg-h"><div><small id="dlgK"></small><h3 id="dlgT"></h3></div><button class="dlg-x" id="dlgX" aria-label="Cerrar">×</button></div>
+  <div class="dlg-b" id="dlgB"></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+window.GUIA = window.GUIA || { chapters: [] };
+GUIA.chapters.push({
+id: "A", title: "Panorama de la obra", topics: [
+
+{ id: "cadena", title: "La cadena del gas y quién es quién",
+summary: "Del gasoducto troncal al artefacto del usuario: qué tramo opera cada actor y quién aprueba qué en una obra downstream.",
+md: `
+## El recorrido físico
+
+El gas natural llega desde las cuencas por los **gasoductos troncales** de las transportistas (en el caso de Mechita, los sistemas Neuba II de 30" y Neuba III Loop de 36" de TGS). Para abastecer una localidad nueva se ejecuta una cadena de instalaciones que, en el sentido del flujo, es:
+
+1. **[Hot tap](#t-hottap)**: perforación en carga del troncal para derivar gas sin interrumpir el servicio.
+2. **[Gasoducto de interconexión](#t-interconexion)**: tramo corto de acero hasta la estación de medición.
+3. **[EMED](#t-emed)**: separación, filtrado y medición fiscal del gas que la transportista entrega.
+4. **[ERP de alta](#t-erp-alta)**: primera reducción de presión (70 → 25 kg/cm²), calentamiento y odorización.
+5. **[Ramal de alimentación](#t-ramal)**: cañería de acero que lleva el gas hasta la localidad, con sus [cruces especiales](#t-cruces).
+6. **[ERP de baja](#t-erp-baja)**: segunda reducción (25 → 1,5 kg/cm²) a la entrada del pueblo.
+7. **[Red de distribución](#t-red)**: malla de polietileno por veredas y calles.
+8. **[Servicios domiciliarios](#t-servicios)**: derivación desde la red hasta el nicho de cada casa.
+9. **[Instalación interna](#t-interna)**: regulador, medidor y cañería dentro del inmueble.
+
+## Los actores
+
+| Actor | Rol en la obra |
+|---|---|
+| **[[ENARGAS]]** | Ente regulador nacional. Emite las normas NAG que fijan los mínimos técnicos y de seguridad. |
+| **Secretaría de Energía** | Autoridad de política energética; sus resoluciones también son de aplicación (ETG Obra en General, art. 1). |
+| **[[Transportista]]** (TGS) | Opera el troncal. Ejecuta la soldadura y perforación del hot tap y fija requisitos de la EMED. |
+| **[[DLR]]** | Distribuidora licenciataria de la región. Aprueba la ingeniería y participa de la habilitación. |
+| **BAGSA** | [[Subdistribuidora]] y **comitente** de la obra. Aprueba el proyecto, inspecciona, certifica y luego opera el servicio. |
+| **Contratista** | Proyecta la ingeniería de detalle, provee materiales y ejecuta (en Mechita: VTS Construcciones S.R.L.). |
+| **[[Inspección de obra]]** | Representa al comitente en campo: aprueba, ordena ensayos, mide y firma actas. |
+| **[[Representante técnico]]** | Profesional matriculado del contratista; firma y sella toda presentación. |
+| **Colegio de Ingenieros PBA** | Visa la ingeniería (trámite y costo a cargo del contratista). |
+| **Organismos permisionarios** | Vialidad Nacional y Provincial, ferrocarril, Dirección Provincial de Hidráulica, municipio, prestadoras de servicios. |
+
+> [!nota] Aprobación en dos niveles
+> Cada documento técnico se presenta a BAGSA en 6 copias. BAGSA lo traslada a su área interna y, cuando corresponde, a la Distribuidora Licenciataria de la Región. La aprobación de ambos no libera al contratista de su responsabilidad por errores (ETG Obra en General, 3.2).
+
+> [!nota] Fuera de alcance en esta versión
+> Seguridad e higiene (legajo técnico, <<NAG-165>>) y gestión ambiental (<<NAG-153>>) se mencionan solo cuando son requisito de otro tema.
+`},
+
+{ id: "presiones", title: "Presiones, MAPO y clases de trazado",
+summary: "Los niveles de presión de la obra, qué significa MAPO, cómo se clasifica el trazado y por qué todo eso define espesores y pruebas.",
+md: `
+## Los escalones de presión de Mechita
+
+| Tramo | Presión | Material | Dato de diseño |
+|---|---|---|---|
+| Troncal TGS | ~70 kg/cm² | Acero 30" / 36" | Instalación existente |
+| Interconexión + EMED | 70 kg/cm² | Acero 2" SCH80 | Apto para [[MAPO]] futura 77,4 kg/cm² |
+| ERP 70/25 → Ramal B-C | 25 kg/cm² | Acero API 5L X42 Ø3" | ERP apta MAPO futura 77,4 en la entrada |
+| ERP 25/1,5 → Red | 1,5 bar | PE SDR 11, DN 50–180 | ERP apta MAPO futura 35 kg/cm² en la entrada |
+| Servicio domiciliario | 1,5 bar | PE DN 25 | Hasta el regulador del nicho |
+| Instalación interna | baja presión | Según <<NAG-200>> | Valor típico aguas abajo del regulador: del orden de 20 mbar |
+
+1 kg/cm² ≈ 0,98 bar. Los pliegos usan ambas unidades casi como equivalentes; en cálculos conviene ser explícito sobre si la presión es **manométrica** o **absoluta**.
+
+## MAPO
+
+La **Máxima Presión Admisible de Operación** es la presión máxima a la que una instalación puede operar según su diseño, sus materiales y la prueba que superó. Gobierna tres cosas:
+
+- **Espesor** de la cañería (ver [cálculos](#t-calculos)).
+- **Presión de prueba**: en acero, la prueba de resistencia se hace normalmente a 1,5 × MAPO (ETG Ramales 2.17.3). Estudios y Proyectos puede pedir más si se prevé recategorizar la línea.
+- **Serie** de bridas y válvulas (ANSI 150, 300 o 600) y criterio de radiografiado en estaciones.
+
+Diseñar para una "MAPO futura" (77,4 y 35 kg/cm² en Mechita) deja la instalación lista para un aumento de presión sin rehacer cañerías ni pruebas.
+
+## Clases de trazado
+
+<<NAG-100>> clasifica cada tramo de una cañería de acero según la densidad de ocupación a su alrededor. Se evalúa una franja de 400 m de ancho (200 m a cada lado del eje) a lo largo de 1.600 m.
+
+| Clase | Criterio (resumen) | Factor de diseño F |
+|---|---|---|
+| 1 | 10 o menos edificios para ocupación humana | 0,72 |
+| 2 | Más de 10 y menos de 46 edificios | 0,60 |
+| 3 | 46 o más edificios, o lugares de reunión cercanos | 0,50 |
+| 4 | Predominan edificios de 4 o más pisos | 0,40 |
+
+> [!nota] Verificar en la edición vigente
+> La tabla resume el criterio de <<NAG-100>>; para proyectar se usa siempre el texto de la edición vigente.
+
+La clase de trazado no solo cambia el espesor. También cambia la **señalización**: la malla de advertencia es obligatoria en clases 3 y 4, y los mojones con CMP pasan de cada 1 km (clases 1–2) a cada 300 m (clases 3–4) (ETG Ramales 2.11 y 2.14).
+
+> [!critico] Puntos críticos
+> No revalidar la clase de trazado cuando aparecen loteos nuevos sobre la traza. Omitir cruces o paralelismos con líneas de media y alta tensión, que exigen estudio de inducción.
+`},
+
+{ id: "tipologias", title: "Gasoducto, ramal y red: cómo se distinguen",
+summary: "Tres palabras que se usan a veces como sinónimos y que en el pliego tienen especificaciones distintas.",
+md: `
+## Definiciones de trabajo
+
+- **Gasoducto troncal**: línea de transporte de gran diámetro y alta presión que opera una transportista (TGS, TGN). La obra no lo construye; solo se conecta a él.
+- **Gasoducto de interconexión**: tramo corto que vincula el troncal con la estación de medición (en Mechita, 50 m en 2", tramo A-B).
+- **Ramal (o gasoducto de alimentación)**: cañería de acero que lleva gas a una o varias localidades desde una estación reductora. Es lo que regula la ETG **Ramales y Gasoductos**.
+- **Red de distribución**: malla urbana, hoy casi siempre de polietileno, a media presión. La regula la ETG **Red de Distribución**.
+- **Servicio**: derivación individual desde la red hasta un usuario.
+
+## Por qué importa la diferencia
+
+| Aspecto | Ramal de acero | Red de PE |
+|---|---|---|
+| Norma de material | API 5L / <<NAG-100>> | <<NAG-140>> |
+| Unión | Soldadura eléctrica, <<API 1104>> | Electrofusión / termofusión |
+| Control de uniones | Radiografía ≥ 25 % + cruces 100 % | Inspección visual y ensayo destructivo a criterio |
+| Corrosión | Revestimiento tricapa + protección catódica | No corresponde (material no metálico) |
+| Prueba | Hidráulica 1,5 × MAPO, 8 h + hermeticidad 24 h | Neumática a 6 bar |
+| Tapada | 1,00 m (salvo permisionario) | Según <<NAG-140>> tabla 10; 1 m en banquinas |
+| Planos | Planialtimetría con progresivas | Plano general, radios de bloqueo, plano por cuadra |
+
+> [!practica] En obra
+> El certificado de Mechita separa también los rubros: ítem 6 (interconexión, global), ítem 7 (ramal, por metro) e ítem 1 (red, por metro lineal y diámetro). La forma de certificar sigue la naturaleza de cada tramo.
+`},
+
+{ id: "etapas", title: "Etapas de una obra, de punta a punta",
+summary: "La secuencia completa, desde la licitación hasta la recepción definitiva, con lo que se entrega y lo que se exige en cada paso.",
+md: `
+## Secuencia
+
+| # | Etapa | Qué se produce | Dónde profundizar |
+|---|---|---|---|
+| 1 | Licitación y adjudicación | Oferta según pliego, cotización discriminada, datos técnicos garantizados | [Pliego](#t-pliego) |
+| 2 | Contrato e inicio | Contrato, anticipo financiero, libros de obra, cartel, condiciones de inicio | [Inicio](#t-contrato) |
+| 3 | Ingeniería | Proyecto constructivo, memorias, planos, procedimientos | [Proyecto](#t-proyecto), [Aprobación](#t-aprobacion) |
+| 4 | Permisos | Gestiones ante Vialidad, ferrocarril, Hidráulica, municipio, propietarios | [Permisos](#t-permisos) |
+| 5 | Materiales | Certificados de calidad, inspección en fábrica, acopio | [Materiales](#t-materiales) |
+| 6 | Construcción | Ejecución por sector: hot tap, estaciones, ramal, red, servicios | Capítulo D |
+| 7 | Ensayos y pruebas | END, PAE, pruebas de resistencia y hermeticidad | [END](#t-end), [Pruebas](#t-pruebas) |
+| 8 | Habilitación | Purgado, presurización, odorización, puesta en gas | [Habilitación](#t-habilitacion) |
+| 9 | Recepción provisoria | Conforme a obra, manuales, capacitación, actas de restitución | [Conforme a obra](#t-cao), [Recepción](#t-recepcion) |
+| 10 | Garantía y recepción definitiva | Seguimiento de protección catódica, reparación de defectos | [Recepción](#t-recepcion) |
+
+## Lo que corre en paralelo todo el tiempo
+
+- **Medición y certificación mensual**: cada mes se labra un acta de medición y se emite un certificado ([ver](#t-certificacion)).
+- **Redeterminación de precios**: se aplica cuando se verifican las condiciones del régimen ([ver](#t-redeterminacion)).
+- **Control documental**: cada presentación entra al circuito de aprobación con su codificación y revisión ([ver](#t-codificacion)).
+- **Croquis diarios** de la red: deben presentarse dentro de las 48 h hábiles; sin croquis corregido no se certifica la cañería (ETG Red 3.14).
+
+> [!critico] La regla que más demora obras
+> No se puede iniciar ningún trabajo en obra o taller sin planos aprobados para construcción (ETG Red 5.1). Y los permisos deben estar antes de autorizar el comienzo (ETG Obra en General 5.1).
+
+## Mechita en la línea de tiempo
+
+- Contrato: 30/12/2024. Plazo: 570 días.
+- Certificado N° 1 (enero 2025): solo cartel de obra, 2,58 % de avance.
+- Certificado N° 20 (septiembre 2026): 92,10 % acumulado del contrato original.
+`}
+]});
+
+GUIA.chapters.push({
+id: "B", title: "Marco legal y contractual", topics: [
+
+{ id: "pliego", title: "El pliego de bases y condiciones",
+summary: "Qué documentos forman el pliego, qué regula cada uno y cómo se combinan las especificaciones generales con las particulares.",
+md: `
+## Índice del pliego de Mechita
+
+| Parte | Para qué sirve |
+|---|---|
+| Memoria descriptiva | Alcance físico estimado: tramos, estaciones, longitudes, plazo |
+| Disposiciones legales generales | Régimen común de contratación, garantías, penalidades |
+| Disposiciones legales particulares | Reglas propias de esta obra |
+| Formularios que integran la documentación | Modelos de presentación de la oferta |
+| ETG – De la obra en general | Reglas comunes: proyecto, documentación, ensayos, trámites, obrador, inicio, recepción |
+| ETG – Red de distribución | Polietileno: materiales, zanjeo, uniones, pruebas, veredas |
+| ETG – Ramales y gasoductos | Acero: soldadura, radiografía, revestimiento, protección catódica, pruebas |
+| ETG – Estaciones reductoras y/o de medición | Equipos, regulación, medición, civil, eléctrica, control |
+| ETP – Especificaciones técnicas particulares | Lo propio de Mechita; ajusta o reemplaza a las ETG |
+| Seguridad e higiene | Requisitos de H&S (fuera de alcance de esta guía) |
+| Datos técnicos garantizados | Lo que el oferente garantiza de sus equipos y materiales |
+| Cronograma de obra | Plan de trabajos de referencia |
+| Planos | Planos generales y planos tipo de BAGSA |
+| Cartel de obra | Diseño exigido (en Mechita, 6,00 × 4,00 m, 2 unidades) |
+| Metodología de medición | Cómo se mide y certifica cada ítem |
+| Redeterminación de precios | Régimen de actualización de precios |
+| Formularios de cotización discriminada | Apertura de precios por ítem |
+
+## Cómo se leen juntas ETG y ETP
+
+Las ETG son textos tipo que BAGSA reutiliza en todas sus obras. Muchas cláusulas dicen "salvo indicación en las Especificaciones Técnicas Particulares": la ETP de la obra concreta manda en lo particular. Ejemplos en las ETG de Mechita:
+
+- El proyecto completo es del contratista "salvo que expresamente se indique algo en contrario en las ETP" (ETG Obra en General 2.1).
+- La tapada del ramal es 1,00 m "salvo distinta indicación" en las ETP (ETG Ramales 1.1).
+- El tipo de odorizador, la cabina y el isocontenedor se definen en las ETP (ETG Estaciones 2.21).
+
+## Normas de aplicación (ETG Obra en General, art. 1)
+
+1. Normas, resoluciones y procedimientos del **ENARGAS** y de la **Secretaría de Energía**, y lo que corresponda a la distribuidora y subdistribuidora de la zona.
+2. Las normas incluidas en el propio pliego.
+3. Reglamentos de entes nacionales, provinciales, municipales y prestatarias de servicios públicos.
+4. Siempre la **última versión vigente** o la que la haya reemplazado.
+
+> [!practica] Para consultar rápido
+> Las normas se citan en esta guía con un marcador que abre su ficha. El listado completo está en el [catálogo de normas](#t-normas).
+
+> [!critico] La enumeración no es taxativa
+> El pliego aclara que la lista de trabajos no excluye cualquier otra tarea necesaria para terminar correctamente la obra (ETG Obra en General 2.1 a). Lo que falte en la planilla de cotización se considera incluido.
+`},
+
+{ id: "contrato", title: "Contrato, inicio de obra y comunicaciones",
+summary: "Lo que el contratista debe tener resuelto antes de mover una pala, y cómo se comunica formalmente con la inspección.",
+md: `
+## Condiciones exigidas para iniciar (ETG Obra en General, art. 15)
+
+**Ingeniería**
+- Partes correspondientes del proyecto constructivo terminadas y **aprobadas** o **aprobadas con observaciones**.
+- Ingeniería aprobada por la distribuidora local y **visada por el Colegio de Ingenieros**.
+- Procedimiento de dibujo aprobado.
+
+**Profesionales y personal**
+- Contrato profesional del representante técnico visado por su colegio, y su matrícula.
+- Nómina del personal con jerarquía, especialidad y horario.
+- Soldadores calificados, con habilitación de una distribuidora de gas y su matrícula.
+
+**Permisos, seguros y administración**
+- Permisos correspondientes disponibles.
+- Seguros exigidos, inscripción del personal en la ART y notificación a la ART de la fecha de inicio.
+- Constancia de inscripción con capacidad adecuada.
+- Plan de trabajo detallado.
+- Apertura de los libros de órdenes de servicio y notas de pedido.
+
+**Materiales y equipos**
+- Certificados de fabricación de los materiales a instalar.
+- Máquinas y equipos disponibles (no se retiran sin autorización de la inspección).
+
+## Libros de obra (art. 16)
+
+Toda consulta es por escrito. Se abren por triplicado, foliados y rubricados por la inspección:
+
+| Libro | Dirección |
+|---|---|
+| **[[Nota de pedido]]** | Contratista → Inspección |
+| **[[Orden de servicio]]** | Inspección → Contratista |
+| Comunicaciones BAGSA–Distribuidora | Entre comitente y DLR |
+
+## Otras obligaciones de arranque
+
+- **Cartel de obra**: dentro de los 10 días de firmado el contrato (art. 17). En Mechita fue lo primero que se certificó.
+- **Obrador** con cerco perimetral de al menos 2 m, sanitarios y vigilancia, en lugar autorizado por el municipio (art. 13).
+- **Oficina, movilidad y elementos para la inspección**: ítem 14 de Mechita.
+- **Fotografías** de las secuencias de trabajo según indique la inspección (art. 19).
+
+> [!critico] Firma y sello
+> Ninguna presentación se revisa si no tiene fecha, firma y sello del representante técnico. El sello debe indicar empresa, título y nombre completo, matrícula profesional, matrícula de instalador y la leyenda "Representante Técnico" (ETG Obra en General 3.2).
+`},
+
+{ id: "certificacion", title: "Medición y certificación mensual",
+summary: "Cómo se convierte el avance físico en un certificado de pago: acta de medición, carátula, anticipo, fondo de reparo y honorarios.",
+md: `
+## Del campo al pago
+
+1. **Medición en obra**: inspector y jefe de obra recorren lo ejecutado en el mes.
+2. **[[Acta de medición]]**: cantidades por ítem (anterior, del período, acumulado), firmada por ambos.
+3. **Planilla del certificado**: aplica precios unitarios a las cantidades del período.
+4. **Carátula**: importes, retenciones, neto a pagar y balance de la obra. Firman representante técnico, representante legal y comitente.
+
+## Tipos de ítem
+
+| Tipo | Cómo se mide | Ejemplo Mechita |
+|---|---|---|
+| Unitario por longitud | Metros instalados, con croquis aprobado | Cañería PE DN 50: 12.160 ml |
+| Unitario por unidad | Cantidad de unidades terminadas | Válvulas, servicios, cruces |
+| Global | Porcentaje de avance según desglose acordado | EMED, ERP, interconexión |
+
+Los ítems globales de estaciones se miden con un **desglose ponderado**:
+
+| Ítem | Civil | Mecánica | Eléctrica |
+|---|---|---|---|
+| 8 – EMED | 15 % | 70 % | 15 % |
+| 9 – ERP 70/25 | 15 % | 70 % | 15 % |
+| 10 – ERP 25/1,5 | 25 % | 60 % | 15 % |
+
+A su vez cada componente se abre: en la EMED, la civil se reparte en plateas 30 %, caminos 55 %, alambrados 15 %; la mecánica en tanque de choque 8 %, separador 10 %, puente de medición 51 %, montaje 6 % y tanque PRFV 25 %. En la ERP 70/25 la mecánica se reparte en calentador 15 %, odorizador 10 %, puente de regulación 50 % y montaje 25 %.
+
+> [!mechita] Certificado N° 20, ítem 8 (EMED)
+> Civil al 96,25 % aporta 14,44 %; mecánica al 93,62 % aporta 65,53 %; eléctrica al 40 % aporta 6 %. Total del ítem: **85,97 %**.
+
+## La carátula, renglón por renglón
+
+| Concepto | Qué es |
+|---|---|
+| Importe con precios de contrato | Lo certificado valuado a precios originales |
+| Importe con redeterminación | Lo mismo valuado con precios redeterminados |
+| Diferencia | Efecto de la [redeterminación](#t-redeterminacion) |
+| Retención por [[Anticipo financiero]] | Recupero proporcional del anticipo (30 % en Mechita) |
+| [[Fondo de reparo]] | 5 %; en Mechita se sustituyó por [[Póliza de caución]], por eso no se descuenta |
+| Neto a pagar | Importe menos retenciones efectivas |
+
+La planilla agrega dos renglones: **honorarios por representación técnica** (en Mechita, $96 M sobre $4.031 M de ítems, ≈ 2,38 % que se certifica en proporción al avance) e **IVA 21 %**.
+
+> [!mechita] Certificado N° 20 (septiembre 2026)
+> Con precios de contrato: $88.749.084,74. Con redeterminación VII: $128.200.497,74. Retención de anticipo 30 %: $38.460.149,32. Fondo de reparo 5 % ($6.410.024,89) cubierto por póliza. **Neto a pagar: $89.740.348,42.**
+
+> [!critico] Lo que no se certifica
+> Cañería de red sin croquis en limpio corregido por la inspección (ETG Red 3.14). Canteros con césped: se restituyen pero no se certifican como vereda (ETG Red 3.8). Cantidades que superan el cómputo de contrato (en Mechita, PE DN 63 llegó al 111 %) requieren tratamiento contractual de [[Demasías]].
+`},
+
+{ id: "redeterminacion", title: "Redeterminación de precios",
+summary: "Por qué cambian los precios de un contrato en curso y cómo se refleja en los certificados.",
+md: `
+## Idea central
+
+En contratos largos con inflación, los precios de la oferta pierden representatividad. La **redeterminación** recalcula los precios del faltante de obra cuando la variación de los índices de costo supera el umbral que fija el régimen aplicable. El pliego trae una sección propia ("Redeterminación de precios") que define el régimen, la estructura de costos de cada ítem y los índices de referencia.
+
+## Cómo aparece en los certificados
+
+- Cada redeterminación aprobada suma un importe al monto del contrato y genera **nuevos precios unitarios**.
+- El certificado se calcula dos veces: a precios de contrato y a precios redeterminados. La diferencia se muestra en la carátula.
+- El avance porcentual del contrato se sigue informando **sobre el monto original**.
+
+> [!mechita] Siete redeterminaciones
+> | Redeterminación | Importe |
+> |---|---|
+> | I | $285.283.640,47 |
+> | II | $276.033.296,81 |
+> | III | $306.433.512,24 |
+> | IV | $385.828.623,42 |
+> | V | $102.298.521,65 |
+> | VI | $88.907.571,92 |
+> | VII | $40.282.391,42 |
+> | **Monto original** | **$4.993.791.121,00** |
+> | **Nuevo monto redeterminado** | **$6.478.858.678,94** (≈ +29,7 %) |
+
+Ejemplo de efecto en un precio: la cañería PE DN 50 pasó de $30.000 a $47.400,72 por metro con la redeterminación VII.
+
+> [!critico] Puntos de atención
+> Certificar con la redeterminación vigente al período correcto. Mantener la trazabilidad entre acta, certificado a precio de contrato y certificado redeterminado: los tres deben cerrar con las mismas cantidades.
+`},
+
+{ id: "permisos", title: "Permisos, cruces y servidumbres",
+summary: "Las gestiones ante terceros que el contratista debe obtener a su cargo, con los plazos que fija el pliego.",
+md: `
+## Qué gestiona el contratista
+
+Todas las autorizaciones ante reparticiones nacionales, provinciales, municipales y particulares, con sus costos, incluidas certificaciones de firma ante escribano y la documentación técnica que pidan (ETG Obra en General, art. 5).
+
+| Permiso | Ante quién |
+|---|---|
+| Apertura de vía pública, cierres de tránsito | Municipio |
+| Cruce o paralelismo con rutas nacionales | Vialidad Nacional |
+| Cruce o paralelismo con rutas provinciales | Dirección de Vialidad PBA |
+| Cruce de vías | Administración ferroviaria |
+| Cruce de cursos de agua | Dirección Provincial de Hidráulica / autoridad del agua |
+| Interferencias con servicios | Prestadoras (agua, energía, telecomunicaciones) |
+| Permisos de paso en campos | Propietarios y arrendatarios |
+| Obrador y zonas de acopio | Municipio o propietario |
+| Perforaciones para dispersores de protección catódica | Autoridad competente |
+
+## Plazos del pliego
+
+- La ingeniería de detalle se presenta dentro de los plazos del pliego.
+- Desde la devolución de la ingeniería aprobada, el contratista tiene **15 días hábiles** para iniciar los trámites ante organismos.
+- Dentro de los **10 días hábiles** siguientes entrega a la inspección copia de lo gestionado.
+- Si un organismo demora más de lo previsto en el plan, solo se contempla ampliación de plazo para esa parte puntual de la obra.
+
+## Servidumbres (ETG Ramales, art. 4)
+
+- Pago a propietarios y arrendatarios de los daños causados por la obra.
+- Planos de **mensura de servidumbre de gasoducto** (afectación directa e indirecta), conforme a la Dirección de Geodesia PBA, registrados en Catastro y anotados en el Registro de la Propiedad. Se visan previamente en BAGSA y los originales se le entregan.
+- Las estaciones también llevan plano de servidumbre de afectación total de la planta (ETG Estaciones 16.8).
+
+## Pista y alambrados
+
+- No se limpia ni nivela la pista sin todos los permisos de paso.
+- En campos, la pista tiene el ancho indispensable; se abren accesos y se garantiza acceso permanente a todo el conducto.
+- Los alambrados se refuerzan y engrapan antes de cortarse; se colocan tranqueras provisorias y luego definitivas.
+
+> [!critico] Sin permiso no hay obra
+> La inspección exige los permisos antes de autorizar los trabajos. Un sondeo o un zanjeo en jurisdicción ajena sin autorización expone a paralización y daños a cargo del contratista.
+`},
+
+{ id: "recepcion", title: "Terminación, recepciones y garantía",
+summary: "Qué tiene que estar cumplido para la recepción provisoria y qué sigue durante el período de garantía.",
+md: `
+## Antes de la recepción provisoria (ETG Obra en General, art. 23)
+
+- Trabajos completos, conectados a la tubería principal y habilitados.
+- Retiro de instalaciones provisorias, equipos y obrador.
+- Limpieza general y retiro de sobrantes.
+- **Actas de conformidad** por la restitución de veredas y pavimentos, firmadas por los entes que las requieran.
+- [Planos conforme a obra](#t-cao) entregados.
+
+**30 días antes** de la recepción provisoria se entregan: catálogo de repuestos, instrucciones de operación e instrucciones de mantenimiento (art. 3.1). Desde la recepción, esa documentación pasa a ser propiedad del comitente.
+
+**Capacitación**: el contratista instruye al personal que designe el comitente en operación, puesta en marcha, paradas, emergencias y mantenimiento, incluidas válvulas de bloqueo, equipos de protección catódica y medición (art. 12).
+
+Con la aprobación de la inspección técnica de la distribuidora y la inspección de obra se labra el **acta de recepción provisoria**.
+
+## Durante la garantía
+
+- La red probada queda **presurizada a presión de operación** hasta la recepción, para detectar cualquier daño (ETG Red 3.12.2).
+- Protección catódica: mediciones de control **cada 2 meses** durante la garantía; toda anomalía la repara el contratista (ETG Ramales 2.15.21).
+- Antes de la recepción definitiva: planillas de relevamiento de potenciales, funcionamiento de rectificadores y planos conforme a obra de protección catódica con memoria técnica (ETG Obra en General 3.3).
+
+## Recepción definitiva
+
+Cumplido el plazo de garantía fijado en las disposiciones legales y sin observaciones pendientes, se labra el acta de recepción definitiva y se liberan las garantías (fondo de reparo o póliza que lo sustituya).
+
+> [!mechita] Ítem 15
+> Los planos conforme a obra son un ítem propio del contrato ($3,5 M a precio original). En el certificado N° 20 figuran sin avance: se certifican al final.
+`}
+]});
+
+GUIA.chapters.push({
+id: "C", title: "Ingeniería y documentación", topics: [
+
+{ id: "proyecto", title: "Proyecto constructivo e ingeniería de detalle",
+summary: "Qué tiene que contener el proyecto que presenta el contratista, sector por sector, y con qué formato.",
+md: `
+## Responsabilidad
+
+El contratista elabora la totalidad del proyecto salvo indicación contraria en las ETP: planos propios más la ingeniería de detalle, sujetos a aprobación (ETG Obra en General 2.1). Incluye relevamiento topográfico, información de instalaciones subterráneas, estudio de subsuelo y los sondeos necesarios para definir la traza. Las interferencias que aparezcan **no generan adicionales ni ampliación de plazo**.
+
+## Partes del proyecto
+
+| Parte | Contenido |
+|---|---|
+| Memoria descriptiva | Visión técnica amplia de la obra |
+| Planos generales | Plantas, cortes, vistas, ubicación de instalaciones y estaciones |
+| Planos complementarios y de detalle | Conjuntos, detalles, planillas de materiales, cálculos de verificación |
+
+## Contenido mínimo por sector
+
+**Ramal (ETG Ramales 1.2.1)**: memoria de cálculo; planialtimetría con progresivas; cañería (diámetro, material, espesor, revestimiento, parcheo); tapada; distancias de seguridad; presiones de operación y prueba; listado de materiales; clases de trazado; válvulas de bloqueo; detalle de empalme; puntos conflictivos e interferencias; curvas; cruces especiales; procedimientos de prueba, curvado, soldadura, radiografiado, tintas penetrantes, reparación de soldaduras y habilitación; proyecto de protección catódica con resistividad y pH.
+
+**Estaciones (ETG Estaciones 16)**: planos de obra civil, mecánica, eléctrica, protección catódica y control de proceso; memorias descriptivas y de cálculo; mapa de soldaduras y procedimientos; planos de equipos (tanque de choque, separador, filtro, calentador, odorizador).
+
+**Red (ETG Red 5.1)**: registro de todas las interferencias; estudio de subsuelo; **un corte transversal por cuadra**; distancias acotadas a línea municipal y puntos fijos; listados de materiales; relevamiento de veredas y pavimentos para confirmar cantidades a reparar; listado de documentación a emitir con plazos.
+
+## Formato
+
+- Sistema métrico decimal, idioma castellano.
+- Formatos y dimensiones según normas IRAM; carátula y numeración con la codificación convenida con BAGSA ([ver codificación](#t-codificacion)).
+- AutoCAD versión 2007 o superior; se entrega el archivo DWG.
+- Seis juegos de copias impresas de cada presentación.
+
+## Escalas (ETG Obra en General 2.4)
+
+| Escala | Uso |
+|---|---|
+| 1:5.000 / 1:1.000 | Redes de distribución general / radios de bloqueo |
+| 1:10.000 / 1:25.000 | Traza preliminar de gasoductos y ramales |
+| 1:5.000 / 1:2.500 / 1:1.000 | Traza definitiva de gasoductos y ramales |
+| 1:50 / 1:100 | Altimetría de gasoductos y ramales |
+| 1:100 / 1:50 | Estaciones reductoras aéreas, subterráneas y en cabina |
+| 1:20 | Detalles constructivos |
+| 1:25 / 1:20 / 1:10 | Estaciones: obra civil, mecánica y detalles (ETG Estaciones 16.1) |
+
+> [!practica] Revisión de un proyecto
+> Un buen control cruza tres cosas: que cada plano tenga su memoria de cálculo, que los listados de materiales coincidan con el cómputo de la planilla de cotización, y que cada cruce especial tenga plano, memoria y permiso en trámite.
+`},
+
+{ id: "aprobacion", title: "Circuito de presentación y aprobación",
+summary: "Los estados que puede recibir una presentación y qué permite cada uno.",
+md: `
+## Qué cuenta como "presentación"
+
+Planos de proyecto, cálculos de diseño, planos conforme a obra, listas, gráficos, catálogos, hojas de datos, muestras y cualquier elemento que las especificaciones pidan aprobar (ETG Obra en General 3.2).
+
+## Estados de devolución
+
+| Estado | Significado | ¿Permite avanzar? |
+|---|---|---|
+| **Aprobado** | Cumple el proyecto y el contrato, sin correcciones | Sí: prefabricar o encargar |
+| **Aprobado con observaciones** | Cumple con salvedades | Sí, incorporando las observaciones; no exige reenvío salvo pedido |
+| **No aprobado** | Requiere corrección | No |
+| **Rechazado** | No cumple el pliego y no amerita observaciones | No: nueva presentación completa |
+
+Todo trabajo se ejecuta según presentaciones **aprobadas** o **aprobadas con observaciones**. Toda corrección marcada se considera modificación necesaria para cumplir el proyecto.
+
+## Flujo
+
+1. El contratista emite el documento con su código y revisión, firmado y sellado por el representante técnico.
+2. Presenta 6 copias a BAGSA.
+3. BAGSA revisa en su área interna y, si corresponde, lo traslada a la DLR.
+4. Devuelve con el estado. Si no está aprobado, el contratista emite una nueva revisión.
+5. Lo aprobado se archiva y una carpeta completa queda **en obra** para consulta.
+
+> [!critico] Demoras imputables
+> Las presentaciones sin firma y sello se devuelven y la demora corre por cuenta del contratista. La aprobación no transfiere responsabilidad: el contratista sigue respondiendo por la exactitud de datos y dimensiones.
+
+> [!practica] Control documental
+> Llevar un registro por documento con: código, revisión, fecha de emisión, fecha de devolución, estado y observaciones abiertas. Es la base para medir el avance de la ingeniería y para el listado que la ETG Red pide presentar al inicio con plazos de emisión.
+`},
+
+{ id: "codificacion", title: "Listado y codificación de documentos",
+summary: "Cómo se arma el código de cada documento de ingeniería y qué documentos componen cada sector, según el listado de Mechita.",
+md: `
+## Estructura del código
+
+En el listado de documentos de Mechita (obra 046) cada documento lleva un código del tipo:
+
+**BG-046-PL-P-4** → Plano de hot tap troncal 30"
+
+| Campo | Ejemplo | Significado |
+|---|---|---|
+| Comitente | BG | BAGSA |
+| Obra | 046 | Número de obra |
+| Tipo | PL | Clase de documento |
+| Disciplina | P | Especialidad |
+| Número | 4 | Correlativo dentro de tipo y disciplina |
+| Revisión | _A | Revisión vigente (A, B, C…) |
+
+**Tipos de documento**
+
+| Código | Tipo |
+|---|---|
+| LD | Listado de documentos / cronogramas |
+| IN | Informe o ingeniería de estudio (p. ej., estudio de suelos) |
+| LY | Layout |
+| PL | Plano |
+| MC | Memoria de cálculo o descriptiva |
+| HD | Hoja de datos |
+| DC | Diagrama (unifilar, conexionado, arquitectura) |
+| EP | Especificación (técnica o de procedimiento de soldadura) |
+| LI | Listado (cables, instrumentos, cargas, señales) |
+| PR | Procedimiento |
+| IE | Plan de inspección y ensayos |
+| PI | P&ID |
+| WP | Mapa de soldaduras (welding map) |
+| US | Planilla de uniones soldadas |
+| RG | Registro (calificación de soldadores, PQR) |
+
+**Disciplinas**
+
+| Código | Disciplina |
+|---|---|
+| Z | General / procesos |
+| C | Civil |
+| P | Cañerías |
+| M | Mecánica |
+| E | Electricidad (incluye protección catódica) |
+| I | Instrumentación |
+| W | Ensayos no destructivos |
+| Q | Calidad: pruebas hidráulicas, tratamiento superficial, PIE |
+| S | Soldadura |
+
+## Qué documentos tiene cada sector
+
+**EMED + hot tap + interconexión (≈ 111 documentos)**: estudio de suelos; layout civil, cercos, portones, tinglado, cartelería; memorias de plateas y tinglado; plano mecánico de la estación; tanque de choque; conexión a gasoducto TGS; hot tap troncal 30" y loop 36"; planialtimetría de la conexión; hojas de datos y memorias de montura de circundación total y refuerzo de derivación; clasificación de áreas peligrosas; tableros, PAT y descargas, iluminación, protección catódica, unifilares; especificación de rectificador/cargador; listados de cables y cargas; procedimientos de gammagrafía y partículas magnéticas; hojas de datos de instrumentos, válvulas actuadas, puente de medición, medidor, RTU; diagramas de conexionado, circuito neumático y arquitectura de comunicaciones; implantación general; skid y soportes; filtro FM, separador, tanque de choque, tanque PRFV; memoria de protección anticorrosiva; certificados de calidad; procedimientos de prueba hidráulica y tratamiento superficial; planes de inspección y ensayos; P&ID; WPS; welding maps; planillas de uniones soldadas; registros de calificación API 1104 y ASME IX.
+
+**ERP 70/25**: implantación, layout, recinto y cerco, recinto del calentador, plateas; piping, skid, filtros FM, válvulas de entrada y salida, calentador, sistema de combustión, bastidor, odorizador y cabina, alimentación desde EMED; memorias mecánicas (piping, filtros, bastidor, **térmica del calentador**, válvulas de alivio); hojas de datos de reguladoras, calentador y filtros; eléctrica, sistema de control y protección catódica; gabinete Alarmcom; procedimientos de PH, pintura, gammagrafía, **tintas penetrantes** y partículas; soldadura.
+
+**ERP 25/1,5**: piping, skid, filtros FM, válvulas en cámara, odorizador; memorias de piping, filtro, alivio y **placa orificio**; cabina de mampostería, plateas, cámara de válvulas; eléctrica, control, PC; instrumentación; soldadura; procedimientos.
+
+**Ramal**: listado; válvula de bloqueo intermedia; válvula de derivación en cámara; planialtimetría por progresivas; conexión a ERP; plano llave; recinto de válvulas; PC; soldadura (welding maps y planillas de uniones del ramal y de la válvula); procedimientos; y por cada cruce especial (vía, 3 cursos de agua, ruta): plano, memoria descriptiva y memoria de cálculo.
+
+**Red de PE**: listado; plano llave; proyecto constructivo con interferencias.
+
+> [!practica] Para qué sirve el código
+> Permite saber de un vistazo qué falta: por ejemplo, si existe un PL-P de un equipo pero no su MC-M y su HD-M, la ingeniería de ese equipo está incompleta.
+`},
+
+{ id: "calculos", title: "Cálculos que sostienen el proyecto",
+summary: "Las verificaciones básicas que aparecen en las memorias de cálculo: espesor, velocidad, caída de temperatura y regulación.",
+md: `
+## Espesor de pared (acero)
+
+La fórmula de diseño de <<NAG-100>> para cañerías de acero relaciona presión, tensión y espesor:
+
+**P = (2 · S · t / D) · F · E · T**
+
+| Símbolo | Significado |
+|---|---|
+| P | Presión de diseño |
+| S | Tensión de fluencia mínima especificada del acero (SMYS) |
+| t | Espesor nominal de pared |
+| D | Diámetro exterior |
+| F | Factor de diseño según [clase de trazado](#t-presiones) |
+| E | Factor de junta longitudinal |
+| T | Factor de temperatura |
+
+> [!mechita] Verificación ilustrativa
+> Ramal Ø3" (D = 88,9 mm), API 5L X42 (S ≈ 290 MPa), t = 3,96 mm: 2·S·t/D ≈ 25,8 MPa ≈ 258 bar. Aun con F = 0,40 (clase 4) y E = T = 1, P ≈ 103 bar, muy por encima de los 25 kg/cm² de operación y de la MAPO futura. En diámetros chicos el espesor suele quedar definido por mínimos de manipuleo y montaje más que por presión. Cálculo orientativo: el de proyecto es el de la memoria aprobada.
+
+Otros criterios del pliego: en estaciones, SCH40 para series 150 y 300 y SCH80 para uniones roscadas; en válvulas de línea aéreas, el tramo de elevación se calcula con factor de diseño 0,5 como mínimo.
+
+## Velocidad del gas en estaciones (ETG Estaciones, art. 4)
+
+**V = 353 · Q / (P · D²)**
+
+V en m/s; Q caudal máximo de diseño en Sm³/h; P presión absoluta mínima del tramo; D diámetro interior en mm.
+
+- Máximo **25 m/s** en todos los tramos.
+- Máximo **40 m/s** en el by-pass provisorio.
+- Se exceptúa el paquete de regulación y seguridad (VSB, monitora, reguladora y reducciones), que se dimensiona con los métodos del fabricante.
+
+> [!mechita] Ejemplo
+> 2" SCH80 (DI ≈ 49,2 mm), 2.500 Sm³/h, 71 bar absolutos: V ≈ 5,1 m/s. Holgado respecto de 25 m/s.
+
+## Caída de temperatura en la regulación
+
+Al expandirse, el gas se enfría ([[Efecto Joule-Thomson]]). Como orden de magnitud, alrededor de medio grado por cada bar de caída: pasar de 70 a 25 kg/cm² puede bajar la temperatura unos 20 °C. Eso arriesga congelamiento de reguladores y formación de hidratos; por eso la ERP de alta lleva **calentador indirecto** con memoria de cálculo térmica.
+
+## Selección de reguladores (ETG Estaciones, art. 7)
+
+- Cálculo con coeficientes del fabricante (Cg, Cv) en régimen crítico y subcrítico.
+- Verificar tamaño y actuador, flasheo, **ruido** a 1 m y efecto de las reducciones.
+- Apertura máxima admisible: **85 %** con caudal máximo y presión mínima de entrada.
+- Clase de regulación RG 2,5 y presión de cierre SD 10 según <<DIN 3380>>; precisión de disparo de la VSB AG 10 según <<DIN 3381>>.
+
+## Otras memorias habituales
+
+- Hidráulica de la red de PE (caídas de presión por tramo para el caudal de diseño).
+- Plateas, bases y tinglados; estudio de suelos.
+- Montura y refuerzo de derivación del hot tap.
+- Protección catódica: masa de ánodos para vida útil (≥ 15 años en plantas), tensión de ensayo del detector de fallas.
+- Puesta a tierra, iluminación, secciones de cables.
+- Válvulas de alivio y placa orificio del odorizador.
+- Gunitado o lastre en cruces de agua.
+`},
+
+{ id: "cao", title: "Planos conforme a obra",
+summary: "Qué tiene que registrar la documentación final de cada sector y en qué formato se entrega.",
+md: `
+## Requisitos comunes (ETG Obra en General 3.3)
+
+Se entregan antes de la recepción provisoria, integrados con las instalaciones existentes. Registran ubicación respecto de puntos fijos o líneas existentes, detalles constructivos, materiales y equipos, y la ubicación de elementos de protección catódica y puesta a tierra.
+
+Por cada plano:
+- Un original en poliéster de 90 g/m² indeformable y una copia transparente.
+- Seis copias dobladas y encarpetadas.
+- Toda la documentación también en dos CD.
+
+## Red de distribución (ETG Red 3.14)
+
+- Plano general con trazado, válvulas y profundidades, referido a línea municipal y puntos fijos.
+- Planos por [[Radio de bloqueo]].
+- Planos por cuadra.
+- Detalles de válvulas, cruces especiales, conexión a la ERP y singularidades.
+- Especificación de materiales y localización de servicios.
+- Copia de los **croquis de certificación** que sirvieron de base.
+
+## Ramal (ETG Ramales 1.2.2)
+
+- Croquis de ubicación con norte, calles, rutas y accidentes geográficos.
+- **Planialtimetría** con rótulo inferior derecho; en zona urbana, cortes transversales cada ~100 m; en ruta o camino rural, cuadro con tapadas, progresivas y puntos observados.
+- [[Progresiva]] cada 100 m en zona rural y en cada inicio y fin de cuadra en zona urbana.
+- Posición de carteles, mojones, CMP, cruces encamisados, curvas, empalmes, interferencias y líneas eléctricas.
+- Planos de detalle de cruces con progresiva, profundidad, venteos, CMP y sellado del caño camisa.
+- **Planchetas A4** cuadra por cuadra donde hay manzanero definido.
+- Georreferenciados.
+
+## Estaciones (ETG Estaciones 16)
+
+- Planos de obra civil, mecánica, eléctrica, protección catódica y control de proceso.
+- Revisión final del **mapa de soldaduras** con numeración única de cada unión.
+- Ocho fotografías desde distintos ángulos.
+
+> [!critico] El conforme a obra se arma durante la obra
+> Si los croquis diarios no se presentan dentro de las 48 h, no solo se demora el conforme a obra: tampoco se certifica la cañería.
+`}
+]});
+
+GUIA.chapters.push({
+id: "D", title: "Sectores, en el sentido del gas", topics: [
+
+{ id: "hottap", title: "Hot tap: la conexión en carga al troncal",
+summary: "Cómo se deriva gas de un gasoducto en operación sin cortarlo, quién hace cada parte y qué se verifica antes de soldar.",
+sector: "A",
+md: `
+## Qué es
+
+Un [[Hot tap]] es una derivación ejecutada **con la cañería en servicio**: se suelda un accesorio sobre el caño presurizado, se monta una válvula y, a través de ella, una máquina perfora la pared del troncal. El gas nunca deja de circular.
+
+> [!mechita] En Mechita
+> Dos hot taps de DN 2": uno sobre el **Neuba II de Ø30"** y otro sobre el **Neuba III Loop de Ø36"**, ambos de TGS, en inmediaciones de un camino vecinal de la localidad de Pla.
+
+## Reparto de tareas (ETG Ramales 2.18)
+
+| Contratista | Operador del gasoducto (TGS) |
+|---|---|
+| Excavación, preparación del caño, provisión de materiales | Soldadura de la pieza de empalme sobre la cañería activa |
+| Ensayos de la pieza y de las uniones soldadas | Perforación de la cañería |
+| Presentación del niple, montaje de bridas y válvula de sacrificio o te tipo Williamson | |
+| Revestimiento del empalme, tapado y compactación del pozo | |
+
+## Antes de soldar
+
+- **Excavación terminada al menos un día antes**: mínimo 3 m × 4 m, con al menos 60 cm libres bajo el caño, escaleras de escape a 45° de 0,80 m de ancho cuando supere 0,60 m de profundidad. Un lado libre si hace falta camión grúa.
+- **Inspección visual** del caño y **medición de espesores** donde se montará el equipo; si las condiciones son inseguras o desconocidas, se cambia el lugar.
+- Sin soldaduras transversales a menos de **2 diámetros** a cada lado del punto de derivación.
+- Retiro del revestimiento y limpieza de la zona.
+- Accesorios aceptados por el operador de la línea.
+
+## Accesorio y refuerzo
+
+- Preferentemente **niple + válvula esférica de paso total** de extremos bridados; te tipo Williamson solo si no hace falta dejar válvula en la derivación. Si la te no permite la tapada de proyecto, se usa válvula de sacrificio sin adicional.
+- Junta monolítica donde haga falta aislamiento eléctrico.
+- Refuerzo de **envolvente total** si la derivación es ≥ 50 % del diámetro del colector; **localizado** si es menor. Espesor estándar para series 150 y 300, extra pesado para 600.
+- En Mechita el listado incluye hojas de datos y memorias de **montura de circundación total** y de **refuerzo de derivación** para cada troncal.
+
+## Documentos típicos
+
+Plano de conexión a gasoducto, plano de hot tap por troncal, hojas de datos y memorias de montura y refuerzo, welding map y planilla de uniones soldadas del hot tap, procedimientos de END.
+
+> [!critico] Puntos críticos
+> Soldar sobre espesor no verificado (riesgo de perforación por calor o fisuras). Interferir con soldaduras circunferenciales existentes. No coordinar con la transportista fecha, procedimiento y personal: la soldadura y la perforación son suyas.
+
+Referencias de práctica: <<API 1104>> (incluye criterios para soldadura en servicio) y <<API RP 2201>> como guía general de hot tapping.
+`},
+
+{ id: "interconexion", title: "Gasoducto de interconexión (tramo A-B)",
+summary: "El tramo corto de acero entre el hot tap y la estación de medición.",
+sector: "A",
+md: `
+## Datos de Mechita
+
+- Longitud estimada: **50 m**.
+- Diámetro: **2"** DN.
+- Material: acero **ASTM A53 Gr B, SCH80** (espesor 5,54 mm).
+- Presión: la del troncal (70 kg/cm²), apto para MAPO futura 77,4 kg/cm².
+- Vincula los dos hot taps con la EMED, lindera a la ERP 70/25.
+
+## Cómo se construye
+
+Aplica lo mismo que a un ramal de acero, a escala reducida: replanteo, zanjeo, soldadura con procedimiento calificado, END, revestimiento tricapa y parcheo, protección catódica, prueba hidráulica y habilitación. Ver [soldadura](#t-soldadura), [END](#t-end), [revestimiento](#t-revestimiento), [protección catódica](#t-pc) y [pruebas](#t-pruebas).
+
+Particularidades:
+- Las soldaduras del tie-in final que no pueden someterse a prueba hidráulica se **radiografían al 100 %** (ETG Ramales 2.8.8).
+- Lleva **junta monolítica** en el ingreso a la estación (ETG Ramales 2.15.5).
+- Documentos propios: planialtimetría de la conexión, welding map y planilla de uniones soldadas de cañerías e interconexión.
+
+> [!mechita] Certificación
+> Ítem 6, global, $260 M a precio original (6,45 % del contrato). Al certificado N° 20: 80 % acumulado (10 % en el período). La prueba del gasoducto de interconexión es un ítem aparte (11 a) y figura sin avance.
+`},
+
+{ id: "emed", title: "EMED: estación de separación y medición",
+summary: "Dónde se limpia y se mide el gas que entrega la transportista. Componentes, obra civil y cómo se certifica.",
+sector: "B",
+md: `
+## Función
+
+La [[EMED]] es el punto de **transferencia de custodia**: mide el volumen que la transportista entrega a la distribuidora, por eso se rige también por requisitos de TGS. Antes de medir, el gas se separa de líquidos y sólidos.
+
+> [!mechita] Datos
+> 70 kg/cm², 2.500 m³/h, apta para MAPO futura 77,4 kg/cm². Plano de referencia BAG-GT-046-PL-PR/EMED-ERP 70-25/23 e I-GIO-PMXXX-20177C028-PL-001 (TGS).
+
+## Componentes, en el sentido del flujo
+
+1. **Válvulas de entrada** (en Mechita, válvula actuada XNV-5001 con tanque de potencia para su accionamiento).
+2. **[[Tanque de choque]]** y recolector de líquidos.
+3. **[[Separador de polvo y líquidos]]**: etapa de cartuchos filtrantes y etapa de chicanas de acero inoxidable; colector inferior con purga manual.
+4. **[[Filtro FM]]**: retiene partículas ≥ 5 µm; manómetro diferencial con aguja de arrastre; pérdida de carga ≤ 150 mbar con filtro limpio.
+5. **Puente de medición**: válvula de bloqueo de paso total, filtro FM, tramo recto con o sin enderezador de vena, **medidor** y **[[Unidad correctora]]**, placa limitadora de caudal, válvula de salida. By-pass con dos válvulas separadas por tramo recto. Carretel para reemplazar el medidor cuando se retira.
+6. **Válvulas de salida** hacia la ERP.
+7. Tanque de PRFV, RTU, tablero y sistema de iluminación requerido por TGS.
+
+Norma básica de medición: <<AGA 7>> (medidores de turbina).
+
+## Obra civil
+
+- Estudio de suelos y relevamiento planialtimétrico; compactación al 95 % Proctor modificado.
+- Plateas de 0,12 m sobre base de suelo-cemento de 0,20 m, malla SIMA de 6 mm 15 × 15, H17, pendiente 1 %, juntas cada 3 m.
+- Acceso vehicular: base de suelo-cemento 0,15 m y rasante H30 de 0,15 m.
+- Tinglado de medición de ~3 × 3 m, altura libre 2,80 m.
+- Cerco perimetral, portón de 3 m y puerta de 1,10 m con apertura hacia afuera, más cerco de campo de 7 hilos a 2 m.
+- Cartelería de seguridad.
+
+## Pruebas y END
+
+- Radiografía 100 % en series 300 y 600 ([END](#t-end)).
+- Prueba hidráulica de resistencia 1,5 × presión máxima por 8 h y hermeticidad al 90 % por 24 h ([pruebas](#t-pruebas)).
+
+> [!mechita] Certificación del ítem 8
+> Global, $350 M a precio original (8,68 %). Desglose: civil 15 % (plateas 30, caminos 55, alambrados 15), mecánica 70 % (tanque de choque 8, separador 10, puente de medición 51, montaje 6, tanque PRFV 25), eléctrica 15 %. Al certificado N° 20: **85,97 %**, con la eléctrica al 40 % como frente más atrasado.
+`},
+
+{ id: "erp-alta", title: "ERP 70/25 y odorización",
+summary: "La primera reducción de presión: calentamiento, filtrado, ramas de regulación con sus seguridades y odorización del gas.",
+sector: "B",
+md: `
+## Función
+
+Baja la presión de 70 a 25 kg/cm² para alimentar el ramal, compensa el enfriamiento con un calentador y **odoriza** el gas para que cualquier fuga sea perceptible.
+
+> [!mechita] Datos
+> 70/25 kg/cm², 2.500 m³/h, apta para MAPO futura 77,4 kg/cm². Lindera a la EMED.
+
+## Tren de equipos
+
+1. **Válvula de entrada** y filtros FM.
+2. **[[Calentador indirecto]]** (<<API 12K>>): el gas circula por un serpentín sumergido en baño de agua calentado por un tubo de fuego. Pérdida de carga máxima 1,75 bar; eficiencia ≥ 75 %; CO ≤ 0,1 %; llama estable con vientos de 70 km/h; serpentín probado a 105 bar. Se aloja en recinto de mampostería sin techo de 2,50 m de alto.
+3. **Ramas de regulación**. Cada una con:
+   - Reguladora principal (**activa**): ante rotura de diafragma, **abre**.
+   - Reguladora **[[Monitora]]**: ante rotura de diafragma, **cierra**; toma el control si la activa falla abierta.
+   - **[[VSB]]**, integrada a la monitora, de reposición manual, toma aguas abajo de la principal, precisión ± 5 %.
+   - **[[Válvula de alivio]]** de pequeña capacidad (10 %).
+   - Filtro propio por rama.
+4. **Rama de arranque** con regulador, seguridad por bloqueo independiente y seguridad por venteo.
+5. **Odorizador** y su cabina.
+6. Válvula de salida con junta monolítica hacia el ramal.
+
+## Odorización (ETG Estaciones 2.21)
+
+| Tipo | Cómo funciona |
+|---|---|
+| Inyección automática | Dos bombas dosificadoras (una de reserva), cada una apta para el caudal máximo a máxima presión, hasta 20 mg/m³; cabezal de doble diafragma; caudalímetro de lo inyectado |
+| Por arrastre | Según lineamientos de la distribuidora; requiere diferencial de presión |
+| Por goteo (mini-odorizer) | Requiere diferencial de presión mediante placa orificio de acero inoxidable diseñada por BAGSA |
+
+Partes en contacto con odorante: acero inoxidable. Trasvase desde el contenedor sin riesgo de escape. Las ETP definen si hace falta cabina o pileta para isocontenedor.
+
+## Electricidad y control
+
+- Clasificación de áreas según <<NAG-148>> 2.3; luminarias antiexplosivas (APE) LED.
+- Puesta a tierra ≤ 5 Ω con jabalinas hasta 9 m, sistemas dinámico y estático separados.
+- Sistema de control de proceso (Alarmcom): sensor PT-100 en el calentador, transmisores de presión HART 4-20 mA en entrada y salida, barreras de seguridad intrínseca, alarmas por SMS, voz y correo. Ver [electricidad e instrumentación](#t-electrica).
+
+> [!mechita] Certificación del ítem 9
+> Global, $275 M (6,82 %). Civil 15 %, mecánica 70 % (calentador 15, odorizador 10, puente de regulación 50, montaje 25), eléctrica 15 %. Al certificado N° 20: **87,24 %**.
+
+> [!critico] Puntos críticos
+> Calentador subdimensionado (congelamiento aguas abajo). Seteos de monitora y VSB mal escalonados respecto de la activa. Pintar las juntas aislantes. Odorizador sin el diferencial de presión que necesita para funcionar.
+`},
+
+{ id: "ramal", title: "Ramal de alimentación (tramo B-C)",
+summary: "La cañería de acero de alta presión que lleva el gas hasta la localidad: de la pista a la habilitación.",
+sector: "C",
+md: `
+## Datos de Mechita
+
+- Desde la ERP 70/25 (lindera a la EMED) hasta la ERP 25/1,5 en Mechita.
+- **19.500 m** estimados, **Ø3"**, acero **API 5L X42**, espesor 3,96 mm.
+- Revestimiento integral <<NAG-108>> grupo G subgrupo G4 (tricapa), espesor mínimo del sistema 1,8 mm, previo granallado <<SSPC SP10>>.
+- Presión de operación 25 kg/cm².
+- Cruces: una vía, tres cursos de agua y una ruta ([ver cruces](#t-cruces)).
+
+## Secuencia constructiva
+
+| Paso | Requisito clave (ETG Ramales) |
+|---|---|
+| Permisos de paso | Sin todos los permisos no se limpia la pista (2.3) |
+| Replanteo | Puntos, líneas y niveles referenciados (2.2) |
+| Pista | Ancho indispensable en campos; accesos permanentes (2.3) |
+| Sondeos | Resultados disponibles 2 días antes de excavar (2.6) |
+| Zanjeo | Tapada mínima 1,00 m; tolerancia ± 10 % en ancho y profundidad; fondo con capacidad < 0,5 kg/cm² se mejora (2.5, 2.6.1) |
+| Desfile y apoyo | Caño sobre tacos con almohadillas; apoyo tipo tijera cada 5 apoyos (2.7.5) |
+| Alineación | Costura longitudinal arriba, dentro de ±15° del eje vertical, alternando lados (2.7.1) |
+| Curvado | Preferir accesorios de radio largo; curvado en frío con procedimiento aprobado; ovalización ≤ 2,5 %; 1,5 m rectos en cada extremo (2.7.2) |
+| Soldadura | WPS aprobado por ente certificador; soldadores calificados con marca individual (2.8) |
+| END | Radiografía ≥ 25 % de uniones y 100 % en cruces; tintas penetrantes en soldaduras que no son a tope (2.8) |
+| Parcheo | Mantas termocontraíbles NAG-108 H1 sobre imprimación epoxi; nunca cintas en frío (2.9) |
+| Detector de fallas | 100 % del revestimiento antes de bajar (2.10, 2.15.15) |
+| Bajada | Fondo inspeccionado; sin dañar revestimiento (2.10) |
+| Malla de advertencia | 0,30 m de ancho a mitad de tapada en clases 3 y 4 o si lo pide el permisionario (2.11) |
+| Tapada | Compactación manual en zona de caño y hasta 0,20 m por encima; luego mecánica; tierra fértil al final (2.12) |
+| Mojones y CMP | Kilométricos con CMP cada 1 km en clases 1–2 y aéreo cada 5 km; CMP cada 300 m en clases 3–4 (2.14) |
+| Protección catódica | Dentro de los 60 días de enterrado (2.15) |
+| Válvulas de bloqueo | Ubicación según <<NAG-100>> sección 179; paso total (2.16) |
+| Pruebas | Hidráulica <<NAG-124>>: resistencia 8 h a 1,5 × MAPO, hermeticidad 24 h al 90 % (2.17) |
+| Secado | Aire deshidratado; no metanol (2.17.5) |
+| Habilitación | Purgado con gas, presurización paulatina (2.19) |
+
+## Zonas de relleno
+
+- **Zona de caño**: de 10 cm bajo el caño a 15 cm sobre él. Asiento uniforme sin dañar revestimiento.
+- **Zona de zanja**: de 15 cm sobre el caño a 45 cm bajo la superficie terminada.
+- **Relleno final**: los últimos 45 cm.
+
+## Válvulas de bloqueo de línea
+
+- Mismo diámetro que la cañería, paso total, con certificado de fabricación y pruebas.
+- Aéreas: salida en "cuello de cisne", base de hormigón con deslizamiento, cerco olímpico con candado, piso de losetas o contrapiso de 10 cm, carteles de prohibición y denominación con progresiva; aisladas eléctricamente, con PAT y descargadores.
+- Subterráneas: cámara con espacio para by-pass.
+
+> [!mechita] Certificación del ítem 7
+> $95.300 por metro a precio original, 19.500 m: $1.858 M, **46,10 % del contrato** (el ítem de mayor peso). Al certificado N° 20: 19.306,88 m (99,01 %). La prueba del ramal (ítem 11 b) va por 97,30 %.
+`},
+
+{ id: "cruces", title: "Cruces especiales: vías, rutas y cursos de agua",
+summary: "Los puntos donde la traza atraviesa jurisdicciones ajenas: proyecto, permiso, encamisado y protección.",
+sector: "C",
+md: `
+## Principios
+
+- Todos los cruces son **subterráneos** salvo indicación de las ETP.
+- Se construyen con planos aprobados por BAGSA, la DLR y el ente permisionario, con sus exigencias y pautas ambientales.
+- No se interrumpe el tránsito; se combinan zanja a cielo abierto y **perforación horizontal**.
+- No se inicia sin aprobación de la inspección y permiso del organismo.
+- Las uniones en cruces se **radiografían al 100 %**.
+- Se prueban a la misma presión que los tramos adyacentes.
+
+## Encamisado
+
+- [[Caño camisa]] con revestimiento extruido tricapa (<<NAG-108>> G4, <<DIN 30670>>).
+- Protección catódica **independiente** del conducto: ánodo de magnesio AZ63 de 4 kg (<<IRAM 689>>), conductores <<IRAM 2214>> tipo A, mojón kilométrico con CMP de **4 puntos** para cruce de acero o **2 puntos** para cruce de PE.
+- Venteos con material aislante hasta superar el dado de hormigón.
+- Dos indicadores de señalización por cruce (ETG Ramales 2.15.22).
+
+**Rutas provinciales**: pueden ejecutarse **sin caño camisa** haciendo las verificaciones de <<NAG-100>> Apéndice G-15 y con conformidad de la Dirección de Vialidad PBA; el contratista tramita la aprobación de esa alternativa.
+
+## Cursos de agua y zonas inundables
+
+- El proyecto analiza estabilidad: profundidad, configuración y evolución del lecho, tipo de terreno.
+- Muchas veces se exige **[[Gunitado]]** con su cálculo, o lastre para evitar flotación.
+- Cruces sobre puentes según especificación de BAGSA y la DLR.
+
+## Cruces en la red de PE
+
+Calles por **perforación** (mecha o punzado); cielo abierto solo como excepción autorizada. El caño conductor en cruces de rutas o vías es PE 80 SDR 11 dentro de caño camisa con su ánodo.
+
+## Documentos por cruce
+
+Plano constructivo (progresiva, longitudes, profundidad, venteos, CMP, sellado del caño camisa, materiales), memoria descriptiva y memoria de cálculo.
+
+> [!mechita] Ítem 5
+> Red: cruce de ruta (sin avance). Ramal: cruce de vía 95 %, tres cursos de agua 96,67 % (2,90 de 3), cruce de ruta 95 %.
+
+> [!critico] Puntos críticos
+> Empezar sin permiso escrito. Dejar el caño camisa sin su ánodo o en contacto eléctrico con el conductor. Subestimar la socavación del lecho.
+`},
+
+{ id: "erp-baja", title: "ERP 25/1,5 en recinto techado",
+summary: "La estación de entrada al pueblo, que baja la presión del ramal a la de la red de polietileno.",
+sector: "D",
+md: `
+## Datos de Mechita
+
+- 25/1,5 kg/cm², **1.500 m³/h**, apta para MAPO futura 35 kg/cm².
+- En **recinto techado** (cabina de mampostería) en la localidad.
+- Plano de referencia BAG-GT-046-PL-ERP 25-1.5/23.
+
+## Componentes
+
+- Válvulas de entrada y salida **en cámara**.
+- Filtros FM.
+- Ramas de regulación con activa, monitora, VSB y alivio (mismo esquema que la [ERP de alta](#t-erp-alta)).
+- Odorizador; el listado incluye memoria de cálculo de **placa orificio**, coherente con un odorizador que necesita diferencial de presión.
+- Iluminación con dos artefactos APE LED; puesta a tierra; sistema de control con transmisores de presión (rango 0–20 bar a la entrada, 0–5 bar a la salida).
+
+## Particularidades
+
+- La salida hacia la red de PE **no lleva junta monolítica** si conecta directamente a polietileno; si la vinculación es en acero de 100 m o más, lleva CMP en su extremo (ETG Estaciones 15.3).
+- Dos regímenes de prueba: el lado de 25 kg/cm² con **prueba hidráulica**; el lado de 1,5 bar (menos de 4 bar) con **prueba neumática a 6 bar durante 2 h** con solución jabonosa ([pruebas](#t-pruebas)).
+- Radiografía: 100 % en series 300 y 600; 20 % en serie 150.
+
+## Alojamientos posibles (ETG Estaciones 12.1)
+
+| Tipo | Descripción |
+|---|---|
+| A | Predio con cerco perimetral de mampostería, sin techo |
+| B | Cámara subterránea en vía pública o terreno exclusivo |
+| C | Cabina techada en terreno exclusivo con cerco de mampostería o tejido olímpico |
+
+Todas llevan además cerco de campo de 7 hilos a 2 m de las paredes.
+
+> [!mechita] Certificación del ítem 10
+> Global, $180 M (4,47 %). Civil 25 % (plateas, veredas y bases 30; muros y alambrados 50; cámaras 20), mecánica 60 %, eléctrica 15 %. Al certificado N° 20: **93,70 %**.
+`},
+
+{ id: "red", title: "Red de distribución de polietileno",
+summary: "La malla urbana de PE: materiales, zanjeo, uniones por fusión, válvulas, pruebas y croquis.",
+sector: "E",
+md: `
+## Datos de Mechita
+
+- **20.650 m** estimados, presión de diseño **1,5 bar**, PE **SDR 11** según <<NAG-140>>.
+- Diámetros: DN 50 (12.160 m), 63 (4.260 m), 90 (2.160 m), 125 (1.100 m), 180 (970 m).
+- Dos válvulas de bloqueo (DN 90 y DN 125).
+- ~2.000 m de contrapiso y ~2.000 m de vereda de mosaico a reconstruir.
+
+## Materiales y acopio (ETG Red 1)
+
+- Caños, accesorios, válvulas y mallas provistos por el contratista con **certificado de calidad** del fabricante y aprobación ENARGAS.
+- Marca de accesorios declarada en la oferta; solo cambia con autorización.
+- Accesorios en envoltura individual, bajo techo.
+- Bobinas en pallets de hasta 2 m; tramos rectos sin cruzar, hasta 12 niveles (DN < 125) u 8 niveles (mayores).
+- Protección UV con fundas negras a la intemperie; lejos del calor, grasas y aceites.
+- Marcas de más del **10 % del espesor**: se corta y reemplaza el tramo.
+- Izaje con fajas de algodón o cuero; nunca cadenas ni eslingas que dañen. Cuidado especial por debajo de 4 °C.
+
+## Zanjeo e instalación (ETG Red 3)
+
+- Tapada según <<NAG-140>> tabla 10; **1 m** en banquinas y calles vecinales sin vereda definida.
+- Plazos de rotura, zanjeo e instalación según <<NAG-140>> tabla 9; incumplirlos habilita a paralizar.
+- Separación **> 0,30 m** de obstáculos permanentes; con líneas eléctricas de más de 1 kV, pantalla o 0,50 m.
+- Fondo con tosca o piedra: manto de 0,15 a 0,20 m de tierra tamizada.
+- Bordes de zanja libres 0,60 m al bajar el caño.
+- Instalación en **zigzag** horizontal para absorber dilatación.
+- **Losa de hormigón armado** en entradas de vehículos ≥ 3.500 kg.
+
+## Uniones (ETG Red 1.1.3 y 3.11)
+
+| Diámetro | Método |
+|---|---|
+| ≤ 125 mm | [[Electrofusión]] exclusivamente |
+| > 125 mm | [[Termofusión a tope]] con máquina semiautomática (o electrofusión) |
+
+- Equipos aptos para 5–40 °C, alimentados a 220 V con termomagnética bipolar 25 A y diferencial 30 mA / 20 ms.
+- Una fusión desechada se rehace a **≥ 250 mm**; separación mínima entre electrofusiones **4 × DN**.
+- Accesorio descartado: entalladura de al menos 50 % del espesor para que no se reutilice.
+- La inspección puede pedir ensayo destructivo.
+
+## Válvulas (ETG Red 3.10)
+
+Esféricas de PE <<NAG-140>>, unidas con cuplas de electrofusión, fijadas a base de hormigón (plano tipo BAG-GT-PT-R002/04), con **extensor** y caja de operación (BAG-GT-PT-R003/04). Nunca válvulas de acero en su reemplazo.
+
+## Advertencia y tapado
+
+- **Malla** amarilla con la leyenda "GAS" en rojo (letras ≥ 50 mm cada 100 mm): 150 mm de ancho hasta DN 75, 300 mm para mayores.
+- Media tapada hasta 0,20 m sobre el caño con compactación manual; luego hasta 10 cm del nivel; capas de 0,30 m si la tapada supera 0,90 m.
+- Sobrenivel de 10 cm durante **6 días** antes de reparar vereda o pavimento.
+
+## Pruebas (ETG Red 3.12)
+
+| Prueba | Condición |
+|---|---|
+| Fuga por tramos | Neumática a 6 bar; hasta 1.000 m (DN ≤ 90) o 500 m (mayores) |
+| Hermeticidad final | 6 bar; 2 h de estabilización; luego 6 h (≤ 500 m), 24 h (501–10.000 m) o 48 h (> 10.000 m) |
+| Instrumental | Manómetros aprobados y registradores continuos de presión y temperatura |
+| Después | Cada zona de bloqueo queda presurizada a presión de operación hasta la recepción |
+
+## Seguridad en vía pública
+
+Planos de señalamiento BAG-GT-PT-A001/04 a A007/04, rejillas en accesos, balizamiento eléctrico de 24 V; no se admiten balizas de fuego.
+
+> [!mechita] Avance al certificado N° 20
+> DN 50: 90,72 %. DN 63: **111,02 %** (supera el cómputo). DN 90: 92,62 %. DN 125: 92,76 %. DN 180: 87,56 %. Válvulas: 100 %. Veredas y contrapisos: sin certificar. Prueba de red (ítem 11 c): 10.000 m (48,43 %).
+
+> [!critico] Puntos críticos
+> Fusiones sin trazabilidad del equipo y operador. Croquis diarios fuera de las 48 h. Pruebas sin registrador continuo. Malla de advertencia omitida o mal ubicada.
+`},
+
+{ id: "veredas", title: "Roturas y reparación de veredas y pavimentos",
+summary: "Plazos, dosajes y criterios de aprobación para restituir lo que la obra rompe.",
+sector: "E",
+md: `
+## Antes de romper
+
+- Servicios subterráneos localizados con sondeos.
+- Libre circulación asegurada, especialmente en garajes y bocacalles.
+- Escombro de vereda **separado** de la tierra de zanjeo.
+- Relevamiento previo de veredas y pavimentos presentado con el proyecto para fijar cantidades.
+
+## Veredas (ETG Red 3.8)
+
+| Etapa | Requisito |
+|---|---|
+| Contrapiso | Entre **6 y 10 días** después de tapar; 10 cm de espesor |
+| Dosaje contrapiso | ¼ cemento : 1 cal hidráulica : 4 arena gruesa : 6 cascote (o alternativa con polvo de ladrillo) |
+| Alisado | 2 cm, 1 cemento portland : 3 arena, sin imperfecciones |
+| Mosaicos | **2 días** después del contrapiso; iguales en calidad, forma, color y dibujo; estacionamiento ≥ 20 días |
+| Mezcla de asiento | ⅛ cemento : 1 cal : 4 arena mediana (o alternativa) |
+| Juntas | Lechada de cemento puro; juntas de dilatación reconstruidas igual |
+| Desniveles | Planos inclinados; escalones solo si la inspección lo considera imprescindible |
+
+Canteros con césped se restituyen pero **no se certifican** como vereda.
+
+## Pavimentos (ETG Red 3.9)
+
+- Plazo: **≤ 3 días** desde instalada la cañería; **≤ 2 días** en cruces a cielo abierto.
+- Según normas municipales; corte vertical de bordes; superficie única sin resaltos.
+- Compactación con pisones vibratorios o de percusión en capas de ~30 cm; sin compactación suficiente no se autoriza el cierre.
+- Calidad de materiales: arena silícea con ≤ 4 % de arcilla; piedra granítica o cuarcítica con compresión ≥ 500 kg/cm² y desgaste < 40 %; bitumen de penetración 70–100; juntas premoldeadas que recuperen ≥ 90 % tras compresión.
+
+> [!mechita] Ítem 2
+> Contrapiso con alisado: 2.000 ml a $10.000. Vereda de mosaico: 2.000 ml a $16.000. Ambos sin certificar al N° 20.
+
+> [!critico] Actas de restitución
+> La recepción provisoria exige actas de conformidad de los entes por la restitución de veredas y pavimentos.
+`},
+
+{ id: "servicios", title: "Servicios domiciliarios",
+summary: "La derivación desde la red hasta el nicho del usuario, y los puntos de venteo para habilitar.",
+sector: "F",
+md: `
+## Servicio integral de polietileno (ETG Red 2.1)
+
+- Provisto e instalado por el contratista, **sin perforar**, según plano tipo **BAG-GT-PT-R001/04** y <<NAG-140>>.
+- Solo donde el propietario **ya tiene el nicho construido** y con aprobación de la inspección.
+- Termina con **tapón roscado** firmemente amurado al gabinete.
+- La toma es una te en carga con fresa: el contratista provee la **llave de operación de la fresa**.
+- Diámetro nominal 25 mm, con croquis conforme a obra y copia digital.
+- La reconstrucción de contrapisos y veredas se paga en su ítem.
+
+## Puntos de venteo para habilitar (ETG Red 4.1)
+
+En cada extremo de línea y donde indique la inspección se instala un punto de venteo: un servicio integral completo hacia la calle o hasta un nicho existente. En radios cerrados se acuerdan con BAGSA.
+
+Secuencia de los servicios de sacrificio:
+1. Verificación de hermeticidad individual antes de perforar.
+2. Permanecen sin perforar hasta la prueba de hermeticidad final.
+3. Dos días antes de la habilitación se excavan y quedan señalizados.
+4. Tras habilitar con gas, BAGSA corta y coloca un casquete de 25 mm.
+5. El contratista tapa el pozo.
+
+> [!mechita] Ítem 4
+> Hasta 10 servicios domiciliarios a $350.000 (precio original). Sin avance al certificado N° 20: se ejecutan hacia el final, cuando hay nichos y red probada.
+
+> [!nota] Conexión con la instalación interna
+> El servicio llega al nicho; desde ahí empieza lo que regula <<NAG-138>> (regulador, medidor y válvulas) y la [instalación interna](#t-interna).
+`},
+
+{ id: "interna", title: "Instalación interna del usuario",
+summary: "El tramo que no construye la obra de red pero que define si el vecino efectivamente recibe gas.",
+sector: "G",
+md: `
+## Alcance
+
+La instalación interna va **desde el regulador y medidor hasta los artefactos**. No forma parte del contrato de red de Mechita, pero la obra solo cumple su objetivo cuando los usuarios se conectan.
+
+## Marco normativo
+
+- <<NAG-200>>: disposiciones y normas mínimas para la ejecución de instalaciones domiciliarias de gas.
+- <<NAG-138>>: variables de conexión y montaje del medidor, regulador y válvulas de la instalación domiciliaria.
+- Reglamentaciones de la prestadora del servicio (en la localidad, BAGSA como subdistribuidora).
+
+## Componentes
+
+| Componente | Función |
+|---|---|
+| Nicho o gabinete | Aloja regulador, medidor y llave de corte en línea municipal |
+| Regulador domiciliario | Baja de la presión de red a la presión de utilización |
+| Medidor | Registra el consumo para facturar |
+| Cañería interna | Lleva el gas a cada artefacto, con materiales aprobados |
+| Llaves de paso | Corte por artefacto |
+| Artefactos | Aprobados, con su ventilación y evacuación de gases |
+
+## Proceso típico
+
+1. Factibilidad del servicio en la prestadora.
+2. Proyecto y ejecución por un **instalador matriculado**.
+3. Inspección de la instalación y prueba de hermeticidad.
+4. Colocación de medidor y regulador.
+5. Habilitación del suministro.
+
+> [!nota] Verificar con la prestadora
+> Requisitos, formularios y secuencia de inspecciones varían según la prestadora y la versión vigente de <<NAG-200>>. Esta ficha da el mapa general; el procedimiento concreto lo fija quien presta el servicio.
+
+> [!critico] Ventilaciones
+> La mayoría de los rechazos de inspección no son por la cañería sino por ventilaciones y evacuación de gases de los artefactos.
+`}
+]});
+
+GUIA.chapters.push({
+id: "E", title: "Procesos transversales", topics: [
+
+{ id: "materiales", title: "Materiales: especificación, recepción y acopio",
+summary: "Qué normas definen cada material, qué certificados se exigen y cómo se controla lo que entra y sale de obra.",
+md: `
+## Reglas generales (ETG Obra en General, arts. 4 y 14)
+
+- Materiales **nuevos, sin uso**, de la calidad especificada y aprobados por la inspección antes de emplearse.
+- Ningún material entra a obra sin **certificado de calidad** del fabricante; todos con aprobación ENARGAS cuando corresponde.
+- **Inspección en fábrica**: la inspección puede presenciar ensayos y contrastar instrumental; el envío a obra requiere autorización. Cada ensayo genera un protocolo.
+- No se monta ningún equipo sin su protocolo de ensayo.
+- No se acopia material sin los ensayos previstos en las normas.
+- Sistema de control de entradas y salidas aprobado por la inspección; manipuleo solo con luz natural.
+- Válvulas, bridas y superficies maquinadas sobre soportes y cubiertas.
+
+## Acero: normas de referencia (ETG Estaciones 2.2)
+
+| Elemento | Norma de diseño | Material |
+|---|---|---|
+| Caño de línea | <<API 5L>> | X42 en el ramal de Mechita |
+| Caño de estaciones | <<ASTM A53>> Gr B o API 5L Gr B **sin costura** | Con cálculo de verificación |
+| Bridas WN, slip-on, ciegas | <<ASME B16.5>>, <<MSS SP-44>> | <<ASTM A105>> |
+| Accesorios para soldar a tope | <<ASME B16.9>>, <<MSS SP-75>> | <<ASTM A234>> WPB |
+| Accesorios para soldar a enchufe y roscados | <<ASME B16.11>> serie 3000 | ASTM A105 |
+| Codos de radio corto | <<ASME B16.28>> | ASTM A234 WPB |
+| Espárragos y tuercas cincados | — | <<ASTM A193>> B7 / <<ASTM A194>> 2H |
+| Juntas | <<ASME B16.21>> | Según pliego |
+| Válvulas esféricas | <<API 6D>>, <<ASME B16.34>>, a prueba de fuego <<API 607>> | Con certificado de calidad |
+
+Carbono equivalente máximo de accesorios: 0,40 para espesores ≤ 2" y 0,48 para mayores (CE = C + Mn/6 + (Cr+Mo+V)/5 + (Ni+Cu)/15).
+
+Soldabilidad: el fabricante certifica que el caño se suelda al aire libre hasta 0 °C sin precalentamiento, en vertical descendente con electrodo celulósico.
+
+## Polietileno
+
+<<NAG-140>> en sus siete partes: materia prima, tubos, accesorios, válvulas, compatibilidad entre componentes, instalación y evaluación de la conformidad. Transiciones PE–acero según <<NAG-132>>. Detalle de acopio en [red de distribución](#t-red).
+
+## Instrumentos
+
+Manómetros Bourdon en baño de glicerina, caja inoxidable, clase 1, dial de 4", trabajando entre 30 % y 90 % de la escala, con certificado de calibración y válvulas de bloqueo y purga separadas.
+
+> [!practica] Dossier de calidad
+> Por cada partida conviene archivar: remito, certificado de calidad con número de colada o lote, protocolo de ensayo, acta de recepción de la inspección y ubicación final en obra. El listado de Mechita lo pide como documento propio ("certificados de calidad de todos los materiales") para cada estación.
+`},
+
+{ id: "soldadura", title: "Soldadura de cañerías de acero",
+summary: "Procedimientos calificados, soldadores habilitados y las reglas de ejecución que hacen aceptable una unión.",
+md: `
+## Calificación
+
+| Qué | Cómo |
+|---|---|
+| Procedimiento ([[WPS]] / PQR) | Según <<API 1104>> (línea) y <<ASME IX>> (recipientes y piping de estaciones), aprobado por un ente certificador |
+| Soldadores | Pruebas de suficiencia ante el ente, credencial habilitante visible; práctica <<API RP 1107>> |
+| Registro | Planilla actualizada de soldadores con fecha, resultado y número asignado |
+| Aviso | La inspección presencia las pruebas: avisar con 2 semanas de anticipación |
+
+Cada soldador marca sus uniones con su número; si abandona la obra, su marca no se reutiliza. Una soldadura sin marca se corta y se rehace.
+
+## Preparación
+
+- Corte con biseladora aprobada; bisel de 35° en ramal (ETG Ramales 2.8.2) o 30° +5°/−0° con talón de 1,6 ± 0,8 mm en estaciones.
+- Biseles dañados con abolladuras de más de 1,6 mm se cortan y rebiselan.
+- Se cortan como cilindro laminaciones, fisuras, abolladuras y melladuras de más del 12 % del espesor.
+- Limpieza interior y exterior; pulido de la junta.
+
+## Ejecución
+
+- **Presentador** (alineador) hasta completar al menos el 50 % de la pasada de raíz, en cuatro segmentos simétricos.
+- Prohibido calentar el caño para forzar alineación; martilleo mínimo y nunca después de empezar a soldar.
+- No se puntea para soldar después.
+- Al terminar la jornada, toda soldadura empezada debe tener al menos la mitad del espesor.
+- Escoria removida entre pasadas; dos pasadas no arrancan en el mismo punto.
+- Sobremonta ≤ 1,6 mm; cara ~3,2 mm más ancha que la garganta inicial.
+- Precalentamiento según WPS, controlado con tizas térmicas.
+- No se suelda con humedad excesiva, baja temperatura o viento fuerte; decide la inspección.
+- Masa con abrazadera, nunca soldada al caño.
+
+## Quemaduras de arco
+
+Se cortan como cilindro, o con autorización se amolan. Se verifica la remoción de la entalla metalúrgica con **persulfato de amonio al 20 %** (mancha marrón = sigue) y el espesor remanente por ultrasonido: **≥ 87,5 %** del nominal.
+
+## Control
+
+- **Ensayo destructivo**: la inspección puede cortar una soldadura por soldador; probetas según <<API 1104>>. Se aparta al soldador ante fisuras, falta de penetración o falla de más de una probeta.
+- **END**: ver [ensayos no destructivos](#t-end).
+- **Reparación**: con procedimiento aprobado, nueva inspección y **una sola reparación** por unión.
+
+## Documentos
+
+[[WPS]], registros de calificación API 1104 y ASME IX, **[[Welding map]]** con numeración irrepetible y simbología <<AWS A3.0>>, **[[PDUS]]** (planilla de uniones soldadas).
+
+> [!critico] Puntos críticos
+> Soldador que suelda fuera del procedimiento para el que calificó. Welding map que no coincide con el conforme a obra. Más de una reparación en la misma unión.
+`},
+
+{ id: "end", title: "Ensayos no destructivos: RX, tintas, partículas, UT",
+summary: "Qué ensayo corresponde a cada tipo de unión, cuánto se ensaya y qué se entrega.",
+md: `
+## Mapa rápido
+
+| Ensayo | Detecta | Dónde se exige |
+|---|---|---|
+| Visual | Defectos superficiales, geometría | 100 % de las soldaduras |
+| Radiografía (RX) o gammagrafía | Porosidad, escoria, falta de fusión o penetración, fisuras internas | Ramal ≥ 25 % + cruces 100 %; estaciones S300/S600 100 %, S150 20 % |
+| [[Tintas penetrantes]] | Discontinuidades abiertas a la superficie | Soldaduras que **no son a tope** (filete, enchufe, monturas) |
+| Partículas magnéticas | Discontinuidades superficiales y subsuperficiales en ferromagnéticos | Según procedimiento de piping y recipientes |
+| Ultrasonido (UT) | Espesores, laminaciones | Antes del hot tap; espesor remanente tras quemaduras de arco |
+
+## Radiografía
+
+- Criterio de <<NAG-100>> sección 243; mínimo **25 %** de las uniones del ramal y lo que indique la inspección (ETG Ramales 1.1).
+- **100 %** en: cruces especiales, conjuntos prefabricados y toda soldadura final que no pueda someterse a prueba hidráulica.
+- Estaciones: **100 %** en series 300 y 600 (tintas donde sea imposible radiografiar) y **20 %** en serie 150 (ETG Estaciones 11).
+- Aceptabilidad según <<API 1104>>.
+- Radiólogo **Nivel II** como mínimo según IRAM/CNEA e <<ISO 9712>>; operador Nivel I para ajustes.
+- Entregables: procedimiento aprobado, empresa habilitada, placas identificadas, informe del radiólogo por placa y mapa de soldaduras radiografiadas.
+- Un soldador puede marcar una soldadura propia de la que duda para que se radiografíe sin sanción.
+
+## Tintas penetrantes
+
+Procedimiento según <<ASTM E165>>, aprobado por la inspección. Secuencia general:
+
+1. **Limpieza** de la superficie y secado.
+2. **Aplicación del penetrante** (rojo visible o fluorescente) y tiempo de penetración fijado por el procedimiento.
+3. **Remoción del exceso** sin lavar el penetrante de las discontinuidades.
+4. **Revelador**: capa fina que extrae el penetrante y marca las indicaciones.
+5. **Inspección** con la iluminación adecuada y evaluación según criterio de aceptación.
+6. **Limpieza final** e informe.
+
+## Partículas magnéticas
+
+Según <<ASTM E709>>. Se magnetiza la pieza y se aplican partículas que se acumulan donde una discontinuidad interrumpe el campo. En Mechita hay procedimientos para piping y para recipientes a presión.
+
+## Ensayos destructivos
+
+Probetas extraídas de soldaduras de producción o calificación (rotura con entalla, doblado, tracción) según <<API 1104>>.
+
+> [!practica] Plan de inspección y ensayos
+> El listado de Mechita incluye **PIE** (planes de inspección y ensayos) por equipo y por tramo: definen qué se inspecciona, con qué método, con qué criterio y quién firma cada punto. Son el puente entre el pliego y el registro de calidad.
+`},
+
+{ id: "revestimiento", title: "Revestimiento anticorrosivo y pintura",
+summary: "La primera barrera contra la corrosión: tricapa de fábrica, parcheo de juntas, reparaciones, configuraciones irregulares y pintura de instalaciones aéreas.",
+md: `
+## Cañería enterrada
+
+| Elemento | Especificación |
+|---|---|
+| Revestimiento integral | <<NAG-108>> grupo G, subgrupo G4 (polietileno extruido tricapa), espesor mínimo del sistema 1,8 mm |
+| Preparación | Granallado <<SSPC SP10>> / NACE N° 2 (casi blanco) |
+| Alternativa en estaciones | Tricapa según <<CAN/CSA Z245.21>>, mismo espesor |
+| Uniones soldadas | Mantas o tubos termocontraíbles <<NAG-108>> grupo H, subgrupo H1, sobre imprimación epoxi compatible |
+| Prohibido | Cintas de aplicación manual en frío |
+
+## Reparación del revestimiento de fábrica
+
+Retirar material suelto, alisar bordes sin filos ni rebabas y aplicar manta o parche termocontraíble H1 con **solape mínimo de 50 mm** sobre revestimiento sano.
+
+## Configuraciones irregulares
+
+Válvulas, bridas y tees, según <<NAG-100>> sección 455 b1: termocontraíble H1 o **resinas poliuretánicas** hasta 1.200 µm (<<NAG-108>> grupo E, subgrupo E3).
+
+## Controles
+
+- Visual: 100 %.
+- **[[Detector de fallas]]** de revestimiento: 100 % de la cañería, antes de bajar a zanja, con tensión de ensayo calculada para no dañar el parcheo; ese cálculo integra el proyecto de protección catódica.
+- Adherencia: a pedido de la inspección.
+
+## Instalaciones aéreas (ETG Estaciones 15.1)
+
+| Paso | Especificación |
+|---|---|
+| Preparación | Arenado comercial hasta Sa 2½ (SIS 05 59 00); si no es posible, limpieza manual o mecánica (SSPC SP2 / SP3) |
+| Fondo | Epoxi autoimprimante de secado rápido, 250 µm |
+| Terminación | Esmalte poliuretánico, 80 µm (sin rodillo) |
+| Condiciones | Temperatura > 5 °C; superficie 3 °C sobre el punto de rocío; humedad < 85 % |
+| Cuidados | No pintar juntas, tubos ni arandelas de bridas aislantes |
+
+Colores y números de identificación de equipos y líneas los entrega la inspección.
+
+> [!critico] Puntos críticos
+> Bajar cañería sin pasar el detector de fallas. Parches sin solape suficiente. Pintar juntas aislantes y anular la aislación.
+`},
+
+{ id: "pc", title: "Protección catódica",
+summary: "Teoría básica, cómo se proyecta, qué se instala y qué mediciones prueban que la cañería está protegida.",
+md: `
+## La idea
+
+La corrosión de un caño enterrado es una pila: zonas del metal actúan como **ánodo** (se disuelven) y otras como **cátodo**. La protección catódica fuerza a toda la cañería a comportarse como cátodo inyectándole corriente desde un ánodo externo que se sacrifica.
+
+| Sistema | Fuente de corriente | Uso típico |
+|---|---|---|
+| Ánodos galvánicos | Metal más activo que el acero (magnesio AZ63, <<IRAM 689>>) | Ramales chicos, caños camisa, estaciones |
+| Corriente impresa | Rectificador + dispersores | Grandes longitudes o suelos poco agresivos con alta demanda |
+
+El revestimiento hace casi todo el trabajo; la protección catódica cubre sus fallas. Por eso ambos se proyectan juntos.
+
+## Proyecto (ETG Ramales 2.15)
+
+- Ajustado a <<NAG-100>>, <<NAG-108>>, especificaciones de la distribuidora y <<NACE RP0169>>.
+- **Resistividad** por método de Wenner y **pH** cada 250 m, a 1 y 2 m de profundidad.
+- Puntos singulares: cruces con líneas de energía, rutas, vías.
+- **Interferencias de CA**: paralelismo a 50 m o menos de líneas de media o alta tensión, o cruces con ángulo ≤ 75°, exigen estudio según <<NACE RP0177>>. La mitigación nunca conecta la cañería a la puesta a tierra de torres o subestaciones.
+- Plazo: toda cañería protegida dentro de **60 días** de enterrada; si no, protección temporal con ánodos de 1,35 kg hasta −1 V respecto de Cu/CuSO4.
+
+## Componentes
+
+| Componente | Requisito |
+|---|---|
+| [[Junta monolítica]] | En entradas y salidas de estaciones, acometidas aéreas, válvulas de bloqueo aéreas y conexiones con ramales existentes |
+| Protector de junta | Vía de chispa (tipo OBO 480/481) con CMP de 4 puntos |
+| [[CMP]] | En mojones kilométricos; tapa con círculo negro si conecta ánodos; bornes identificados |
+| Conductores | <<IRAM 2214>> tipo A, unipolares de 7 hilos, en zanja de 1 m con arena y ladrillos |
+| Conexión al caño | Soldadura cuproaluminotérmica de 15 g (una hasta 10 mm², dos o más de 10 a 50 mm²) |
+| Puesta a tierra de superficie | Jabalinas, ≤ 5 Ω |
+
+**Colores de conductores**: 6 mm² negro (tomas de potencial); 10 mm² negro o blanco (cruces y juntas); 50 mm² negro (catódico) y rojo (anódico); 25 mm² verde y amarillo (puesta a tierra).
+
+## Ensayos y mediciones
+
+| Ensayo | Criterio |
+|---|---|
+| [[PAE]] (prueba de aislamiento eléctrico) | Cañería tapada; densidad de corriente **< 10 µA/m²**; según ETPA 265 (AP) o 259 (MP) de ex Gas del Estado |
+| Verificación de juntas aislantes | Chequeador de juntas o ensayo ON-OFF |
+| Corriente drenada y PAT | En ánodos, dispersores, interconexiones, descargadores |
+| Relevamiento de potenciales | Estático de CC y CA, ON-OFF a lo largo de todo el conducto, final con CA mitigada; electrodo Cu/CuSO4 |
+| Puesta en marcha | Lecturas en todas las CMP; inicio del historial; control cada 2 meses en garantía |
+
+## Señalización
+
+Dos indicadores en cada cruce especial y cambio de dirección; en cruces con líneas de alta tensión, mojones cada 10 m desde 50 m antes hasta 50 m después.
+
+> [!critico] Puntos críticos
+> Juntas aislantes cortocircuitadas por soportes o pintura. Caño camisa en contacto con el conductor. CMP inaccesibles o sin identificación de bornes. Dejar pasar los 60 días sin protección.
+`},
+
+{ id: "electrica", title: "Electricidad, instrumentación y control",
+summary: "Lo que hace falta para que una estación sea segura en área clasificada y avise cuando algo se sale de rango.",
+md: `
+## Instalación eléctrica (ETG Estaciones 13)
+
+- Proyecto firmado por profesional con incumbencia.
+- Suministro monofásico 220 V / 50 Hz; potencia calculada con **50 % de reserva**. Si no hay baja tensión, puesto de transformación con trámites a nombre del comitente.
+- Pilar de acometida en línea de edificación y pilar de tablero y control (plano tipo BAG-GT-PT-P009/06) con diferencial, termomagnéticas y tomacorrientes.
+- **Clasificación de áreas** según <<NAG-148>> 2.3: en áreas clasificadas, luminarias, columnas y cajas antiexplosivas (APE).
+- Iluminación según Ley 19.587, con memoria de cálculo y curvas; en la EMED, el sistema que exige TGS.
+
+## Puesta a tierra
+
+- **≤ 5 Ω**, normas <<IRAM 2309>> y serie 2281.
+- Cada equipo con su jabalina; sistema **dinámico** con conductor desnudo de 25 mm² y sistema **estático** con conductor aislado de igual sección, independientes.
+- Jabalinas seccionales hasta 9 m.
+- Medición de todas las PAT con instrumento calibrado; BAGSA audita y aprueba si sus valores están dentro de ± 15 %.
+
+## Control de proceso (ETG Estaciones 14)
+
+Unidad de supervisión y reporte remoto (Alarmcom) en gabinete IP65:
+
+| Elemento | Detalle |
+|---|---|
+| Entradas | 16 digitales aisladas, 8 analógicas |
+| Comunicación | RS-232, RS-485, Ethernet; batería de respaldo |
+| Alertas | SMS y voz a dos números, correo a dos direcciones; reintento hasta confirmación; reporte periódico; aviso de corte de energía |
+| Sensores | PT-100 en el baño del calentador; transmisores de presión HART 4-20 mA con display en entrada y salida de regulación |
+| Alarmas | Alta y baja presión de entrada; alta y baja presión de salida |
+| Seguridad intrínseca | Barrera en cada lazo 4-20 mA entre unidad y sensor |
+| Cableado | 2 × 1,5 mm² apantallado sin empalmes; PVC 2" en zanja de 0,80 × 0,40 m; tramo aéreo en cañería antiexplosiva |
+| Integración | Unidad correctora / RTU vinculada para datos online de caudal, volumen y presión |
+
+Los equipos en áreas clasificadas responden a lo que el pliego cita de <<NAG-155>> (ítem 3.1).
+
+## Documentos
+
+Clasificación de áreas peligrosas, layout de canalizaciones, iluminación y PAT, unifilares y tableros, memorias de PAT, iluminación y cables; hojas de datos de instrumentos, diagramas de conexionado, arquitectura de comunicaciones, listados de cables, instrumentos y señales.
+
+> [!mechita] La eléctrica viene atrás
+> En el certificado N° 20 la componente eléctrica está al 40 % en la EMED y en la ERP 70/25, frente a más del 90 % de la mecánica. Es el patrón habitual: se termina cuando la mecánica ya está montada.
+`},
+
+{ id: "pruebas", title: "Pruebas de resistencia y hermeticidad",
+summary: "Qué prueba corresponde a cada tramo, a qué presión, cuánto dura y qué registros se entregan.",
+md: `
+## Cuadro comparativo
+
+| Tramo | Medio | Resistencia | Hermeticidad | Base |
+|---|---|---|---|---|
+| Ramal / interconexión (acero) | Agua con análisis de laboratorio | 1,5 × MAPO, **8 h** | 90 % de la anterior, **24 h** | <<NAG-124>>, ETG Ramales 2.17 |
+| Estaciones, P > 4 bar | Agua | 1,5 × presión máxima, ≥ 8 h | 90 %, 24 h | ETG Estaciones 10 |
+| Estaciones, P < 4 bar | Aire o nitrógeno con tren de regulación | — | 6 bar, ≥ 2 h, solución jabonosa | ETG Estaciones 10 |
+| Red de PE, por tramos | Aire o gas inerte | — | 6 bar; tramos de hasta 1.000 m (DN ≤ 90) o 500 m | ETG Red 3.12.1, <<NAG-140>> |
+| Red de PE, final | Aire o gas inerte | — | 6 bar; 2 h de estabilización + 6, 24 o 48 h según longitud | ETG Red 3.12.2 |
+| Accesorio prefabricado instalado después | Según caso | ≥ 1,5 × MAPO antes de instalar | — | ETG Ramales 2.17.2 |
+
+## Prueba hidráulica de acero, paso a paso
+
+1. **Procedimiento aprobado** con equipo, medio, perfil de elevación, volumen de la línea, presión, duración y efecto de la temperatura.
+2. **Aislar** el tramo: casquetes soldados o bridas ciegas; no probar contra válvulas cerradas.
+3. **Llenado** con agua analizada, con [[Scraper]] o esferas delante para expulsar el aire.
+4. **Presurización**: la presión de prueba se alcanza en el **punto más alto**; en el más bajo no se supera la máxima admisible del caño ni de los componentes.
+5. **Resistencia** 8 h sin variación, con manómetro registrador y **balanza de peso muerto**; recorrido de la traza buscando fugas.
+6. **Hermeticidad** 24 h al 90 %.
+7. **Vaciado** según procedimiento de disposición del agua, **barrido y secado** con aire deshidratado. No se usa metanol.
+
+En estaciones se retiran reguladores y válvulas de seguridad (se reemplazan por carretes) y las juntas usadas en la prueba se cambian después.
+
+## Reglas comunes
+
+- Nunca oxígeno ni gas inflamable para probar o buscar pérdidas.
+- Registros continuos de presión y temperatura entregados a la inspección.
+- Los cruces se prueban a la misma presión que los tramos adyacentes.
+- Tramos ya probados y secos que quedan sin conectar: extremos cerrados con tapones de goma.
+
+> [!mechita] Ítem 11
+> Gasoducto de interconexión: global, sin avance. Ramal B-C: 18.974,30 m probados (97,30 %). Red de distribución: 10.000 m (48,43 %).
+
+> [!critico] Puntos críticos
+> No corregir las lecturas por temperatura y declarar una fuga inexistente (o no ver una real). Probar sin peso muerto calibrado. Dejar agua en la línea.
+`},
+
+{ id: "habilitacion", title: "Habilitación y puesta en gas",
+summary: "Cómo se reemplaza el aire de una cañería nueva por gas natural de forma controlada y se lleva a presión de operación.",
+md: `
+## Preparación (ETG Ramales 2.19)
+
+- **Memoria de habilitación**: metodología de purgado y presurización, recursos, notificaciones a autoridades y vecinos, plan de emergencias y cronograma.
+- **Reunión previa** contratista–inspección para repasar tareas y riesgos.
+- Esquema unifilar del ramal con las válvulas a operar (parte del procedimiento de habilitación del proyecto).
+- El contratista aporta mano de obra, materiales y equipos (incluido el **nitrógeno**) y colabora con BAGSA, que opera el servicio (ETG Red 4).
+
+## Purgado con gas
+
+1. Una válvula controla la admisión desde la cañería en servicio.
+2. En el punto de descarga se instalan una **válvula de venteo (VV)** y un **dispositivo de tubo de ventilación ([[DTV]])**.
+3. Se abre la VV.
+4. Se abre **lentamente** la válvula de conexión: el gas entra y empuja el aire sin turbulencia.
+5. Se sostiene un ingreso constante y moderadamente rápido hasta expulsar todo el aire.
+6. Se mide en el venteo con **explosímetro**: con **100 % de gas constante** el purgado está concluido.
+7. Se cierra la VV, se abre totalmente la válvula de conexión, se retira el DTV y se sella la VV.
+
+## Presurización
+
+Comienza al verificar 100 % de gas en el venteo. Se sube **paulatinamente**, verificando fugas, hasta la presión de operación.
+
+## En la red
+
+- Puntos de venteo en cada extremo de línea y en radios cerrados acordados con BAGSA ([servicios](#t-servicios)).
+- Los servicios de sacrificio se excavan dos días antes y se perforan para habilitar; luego BAGSA coloca casquete de 25 mm.
+- Antes de habilitar comercialmente, el gas debe llegar **odorizado** desde la ERP.
+
+## Abandono de cañerías
+
+Si la obra reemplaza cañerías en operación, después de habilitar y antes de abandonar se extraen muestras de 1,50 m con una soldadura en el centro, rotuladas con ramal y progresiva (ETG Ramales 2.20).
+
+> [!critico] Puntos críticos
+> Abrir rápido la válvula de admisión y generar mezcla explosiva por turbulencia. Dar por terminado el purgado sin lectura estable de 100 % gas. Presurizar de golpe.
+`}
+]});
+
+GUIA.normas = {
+"NAG-100": ["Normas argentinas mínimas de seguridad para el transporte y distribución de gas natural y otros gases por cañerías.", "Diseño, materiales, soldadura, END (sec. 243), clases de trazado, válvulas de línea (sec. 179), control de corrosión (sec. 455), pruebas y operación. Base de todo el proyecto en acero.", ["presiones","calculos","ramal","end","pc","cruces"]],
+"NAG-108": ["Revestimientos anticorrosivos para cañerías y accesorios.", "Grupo G subgrupo G4 (polietileno extruido tricapa), grupo H subgrupo H1 (termocontraíbles para juntas y reparaciones), grupo E subgrupo E3 (poliuretanos para piezas irregulares).", ["revestimiento","ramal","cruces"]],
+"NAG-124": ["Pruebas de resistencia y hermeticidad de cañerías de acero (también citada como GE-N1-124).", "Procedimiento de prueba hidráulica: perfil de elevación, volumen, presión, duración y corrección por temperatura.", ["pruebas","ramal"]],
+"NAG-132": ["Accesorios de transición.", "Vinculación entre cañerías de polietileno y de acero.", ["materiales"]],
+"NAG-138": ["Variables de conexión y montaje del medidor, regulador y válvulas de una instalación domiciliaria.", "Frontera entre el servicio y la instalación interna.", ["servicios","interna"]],
+"NAG-140": ["Sistemas de cañerías de polietileno para gas (partes 1 a 7).", "Materia prima, tubos, accesorios, válvulas, compatibilidad de componentes, requisitos mínimos de instalación (tablas 9 y 10 de plazos y tapadas) y evaluación de la conformidad. Uniones por fusión (apartados 14, 17 y 18) y pruebas (apartado 20).", ["red","servicios","materiales","pruebas"]],
+"NAG-148": ["Condiciones de seguridad para plantas de regulación de presión (también citada como GE-N1-148).", "Distancias de seguridad y clasificación de áreas (punto 2.3) en estaciones.", ["erp-alta","erp-baja","electrica"]],
+"NAG-153": ["Protección ambiental en el transporte y la distribución de gas.", "Los procedimientos ambientales del contratista deben concordar con los de BAGSA. Fuera de alcance de esta guía.", ["cadena"]],
+"NAG-155": ["Citada por el pliego para equipos e instalaciones eléctricas en áreas clasificadas (ítem 3.1).", "Aplica a sensores, conductores y dispositivos del control de proceso.", ["electrica"]],
+"NAG-165": ["Norma mínima de seguridad para obras y trabajos.", "Excavaciones, taludes y distancias en zanjas. Fuera de alcance de esta guía.", ["cadena"]],
+"NAG-200": ["Disposiciones y normas mínimas para instalaciones domiciliarias de gas.", "Rige la instalación interna: materiales, ventilaciones, artefactos, pruebas.", ["interna","presiones"]],
+"NAG-201": ["Instalaciones industriales de gas.", "El pliego la cita para el sistema de combustión del calentador.", ["erp-alta"]],
+"API 5L": ["Especificación de caños para conducción (line pipe).", "Grados de acero (X42 en el ramal de Mechita), dimensiones, ensayos de fabricación.", ["materiales","ramal"]],
+"API 6D": ["Especificación de válvulas para cañerías (esféricas, esclusas, tapón, retención).", "Válvulas de bloqueo de estaciones y de línea.", ["materiales"]],
+"API 607": ["Ensayo de fuego para válvulas de asiento blando de cuarto de vuelta.", "Requisito de válvulas a prueba de fuego.", ["materiales"]],
+"API 1104": ["Soldadura de cañerías e instalaciones relacionadas.", "Calificación de procedimientos y soldadores, ensayos destructivos y criterios de aceptación radiográfica. Incluye lineamientos para soldadura en servicio.", ["soldadura","end","hottap"]],
+"API RP 1107": ["Prácticas recomendadas de soldadura de mantenimiento de cañerías.", "Citada para la calificación de soldadores en estaciones.", ["soldadura"]],
+"API 12K": ["Especificación de calentadores indirectos.", "Diseño del calentador de la ERP de alta.", ["erp-alta"]],
+"API RP 2201": ["Prácticas seguras de hot tapping.", "Referencia general de práctica; no figura en el pliego de Mechita.", ["hottap"]],
+"ASME B16.5": ["Bridas y accesorios bridados.", "Bridas WN, slip-on y ciegas series 150, 300 y 600 (hasta 24\").", ["materiales"]],
+"ASME B16.9": ["Accesorios de acero forjado para soldar a tope.", "Tees, codos de radio largo, reducciones, casquetes.", ["materiales"]],
+"ASME B16.11": ["Accesorios forjados para soldar a enchufe y roscados.", "Serie 3000 en estaciones.", ["materiales"]],
+"ASME B16.21": ["Juntas planas no metálicas para bridas.", "", ["materiales"]],
+"ASME B16.28": ["Codos de radio corto para soldar a tope.", "", ["materiales"]],
+"ASME B16.34": ["Válvulas bridadas, roscadas y para soldar.", "Junto con API 6D para clases 150, 300 y 600.", ["materiales"]],
+"ASME IX": ["Calificación de soldadura (sección IX del código ASME).", "Procedimientos y soldadores de piping de estaciones y recipientes.", ["soldadura"]],
+"ASME VIII": ["Recipientes a presión (sección VIII, división 1).", "Filtros FM y serpentín del calentador.", ["emed","erp-alta"]],
+"ASTM A53": ["Caño de acero al carbono, con y sin costura.", "Gr B SCH80 en la interconexión de Mechita.", ["materiales","interconexion"]],
+"ASTM A105": ["Forjados de acero al carbono para piping.", "Bridas y accesorios forjados.", ["materiales"]],
+"ASTM A193": ["Bulonería de acero aleado e inoxidable.", "Espárragos grado B7.", ["materiales"]],
+"ASTM A194": ["Tuercas para bulones de alta presión y temperatura.", "Grado 2H.", ["materiales"]],
+"ASTM A234": ["Accesorios de acero al carbono y aleado forjado.", "Grado WPB para soldar a tope.", ["materiales"]],
+"ASTM E165": ["Práctica de inspección por líquidos penetrantes.", "Procedimiento de tintas penetrantes para soldaduras que no son a tope.", ["end"]],
+"ASTM E709": ["Guía de inspección por partículas magnéticas.", "", ["end"]],
+"MSS SP-44": ["Bridas para cañerías de acero.", "Diámetros de 22\" y mayores de 24\".", ["materiales"]],
+"MSS SP-75": ["Accesorios de alta resistencia para soldar a tope.", "", ["materiales"]],
+"AGA 7": ["Medición de gas con medidores de turbina (Reporte 7).", "Norma básica de medición de la EMED.", ["emed"]],
+"DIN 3380": ["Reguladores de presión de gas.", "Clase de regulación RG 2,5 y presión de cierre SD 10.", ["calculos","erp-alta"]],
+"DIN 3381": ["Dispositivos de seguridad para estaciones de regulación.", "Grupo de disparo AG 10 para la VSB.", ["calculos","erp-alta"]],
+"DIN 30670": ["Revestimiento de polietileno para caños de acero.", "Citada para caños camisa.", ["cruces"]],
+"CAN/CSA Z245.21": ["Revestimiento externo de polietileno para cañerías.", "Alternativa de tricapa en estaciones (con Z245.20).", ["revestimiento"]],
+"SSPC SP10": ["Limpieza por chorro abrasivo a metal casi blanco (equivale a NACE N° 2).", "Preparación previa al revestimiento tricapa.", ["revestimiento","ramal"]],
+"NACE RP0169": ["Control de corrosión externa de sistemas metálicos enterrados o sumergidos.", "Base de criterios de protección catódica.", ["pc"]],
+"NACE RP0177": ["Mitigación de efectos de corriente alterna y descargas atmosféricas en estructuras metálicas.", "Estudio de interferencias con líneas de media y alta tensión.", ["pc"]],
+"IRAM 689": ["Ánodos de magnesio para protección catódica.", "Aleación AZ63; 4 kg en caños camisa.", ["pc","cruces"]],
+"IRAM 2214": ["Cables para protección catódica (tipo A).", "Unipolares de 7 hilos; secciones de 4 a 50 mm².", ["pc","cruces"]],
+"IRAM 2309": ["Jabalinas de puesta a tierra.", "Junto con la serie IRAM 2281 de puesta a tierra.", ["electrica"]],
+"ISO 9712": ["Calificación y certificación de personal de ensayos no destructivos.", "Radiólogo nivel II como mínimo (junto con IRAM/CNEA).", ["end"]],
+"AWS A3.0": ["Términos y simbología de soldadura.", "Nomenclatura del mapa de soldaduras.", ["soldadura"]]
+};
+
+GUIA.glosario = {
+"ENARGAS": "Ente Nacional Regulador del Gas. Fija las normas técnicas NAG y controla a transportistas y distribuidoras.",
+"Transportista": "Empresa que opera los gasoductos troncales (TGS o TGN). En Mechita, TGS: suelda y perfora el hot tap y fija requisitos de la EMED.",
+"DLR": "Distribuidora Licenciataria de la Región. Aprueba la ingeniería y participa en la inspección técnica y la habilitación.",
+"Subdistribuidora": "Prestadora que distribuye gas en localidades dentro del área de una licenciataria. BAGSA lo es: comitente de la obra y luego operadora del servicio.",
+"Inspección de obra": "Personal del comitente que controla, aprueba, ordena ensayos, mide y firma actas en representación de BAGSA.",
+"Representante técnico": "Profesional matriculado del contratista que firma y sella toda la documentación y responde técnicamente por la obra.",
+"Orden de servicio": "Comunicación escrita de la inspección al contratista, asentada en libro foliado y rubricado.",
+"Nota de pedido": "Comunicación escrita del contratista a la inspección, asentada en libro foliado y rubricado.",
+"Acta de medición": "Documento mensual firmado por inspector y jefe de obra con las cantidades ejecutadas por ítem; base del certificado.",
+"Anticipo financiero": "Adelanto de fondos al inicio del contrato que se recupera descontando un porcentaje de cada certificado (30 % en Mechita).",
+"Fondo de reparo": "Retención (5 %) de cada certificado como garantía de correcta ejecución, que se devuelve con la recepción definitiva. Puede sustituirse por póliza.",
+"Póliza de caución": "Seguro que reemplaza una garantía en efectivo, como el fondo de reparo. En Mechita evita el descuento del 5 %.",
+"Demasías": "Cantidades ejecutadas por encima del cómputo del contrato. Su reconocimiento sigue el régimen contractual de modificaciones.",
+"MAPO": "Máxima Presión Admisible de Operación. Define espesores, presiones de prueba y series de bridas y válvulas.",
+"SDR": "Standard Dimension Ratio: diámetro exterior dividido espesor de pared. SDR 11 significa un espesor de 1/11 del diámetro.",
+"Clase de trazado": "Clasificación de 1 a 4 de cada tramo de cañería de acero según la densidad de edificación alrededor. Define el factor de diseño.",
+"Progresiva": "Distancia acumulada a lo largo de la traza desde su origen. Ubica cualquier elemento del ramal.",
+"Tapada": "Distancia desde el lomo de la cañería hasta el nivel del terreno terminado.",
+"Pista": "Franja de terreno a lo largo de la traza que se limpia y nivela para trabajar.",
+"Hot tap": "Conexión ejecutada sobre una cañería en servicio sin interrumpir el flujo: se suelda un accesorio, se monta una válvula y se perfora a través de ella.",
+"Te tipo Williamson": "Accesorio de derivación para conexión en carga que no requiere dejar válvula en la derivación.",
+"Válvula de sacrificio": "Válvula montada sobre el accesorio del hot tap a través de la cual se perfora la cañería.",
+"EMED": "Estación de medición (de separación y medición): punto de transferencia de custodia entre transportista y distribuidora.",
+"ERP": "Estación reductora de presión. En Mechita hay dos: 70/25 y 25/1,5 kg/cm².",
+"Tanque de choque": "Recipiente a la entrada de la estación que frena el flujo y retiene líquidos y sólidos gruesos.",
+"Separador de polvo y líquidos": "Equipo con etapa de cartuchos filtrantes y etapa de chicanas que condensa niebla y separa por gravedad.",
+"Filtro FM": "Filtro de elementos reemplazables que retiene partículas de 5 µm o más antes de regulación y medición; tiene manómetro diferencial.",
+"Unidad correctora": "Equipo electrónico que convierte el volumen medido a condiciones base corrigiendo por presión, temperatura y compresibilidad.",
+"Calentador indirecto": "Equipo donde el gas pasa por un serpentín sumergido en agua caliente; compensa el enfriamiento por expansión en la regulación.",
+"Efecto Joule-Thomson": "Enfriamiento del gas al expandirse en una reducción de presión; del orden de medio grado por bar de caída en gas natural.",
+"Monitora": "Reguladora en serie con la activa, seteada apenas por encima; toma el control si la activa falla abierta. Ante rotura de diafragma, cierra.",
+"VSB": "Válvula de seguridad por bloqueo (slam-shut): corta el flujo si la presión controlada alcanza el valor de disparo; se repone a mano.",
+"Válvula de alivio": "Descarga a la atmósfera un caudal pequeño (10 % en el pliego) para absorber sobrepresiones menores.",
+"Odorización": "Agregado de un compuesto de olor intenso al gas, naturalmente inodoro, para detectar fugas.",
+"Tricapa": "Revestimiento de fábrica de epoxi, adhesivo y polietileno extruido (NAG-108 G4).",
+"Manta termocontraíble": "Revestimiento que se contrae con calor sobre la soldadura de campo para darle continuidad al revestimiento.",
+"Detector de fallas": "Equipo de alta tensión (holiday detector) que recorre el revestimiento y chispea donde hay un poro o falla.",
+"CMP": "Caja de medición de potencial: punto accesible con bornes para medir el potencial caño-suelo y conectar ánodos o puentes.",
+"Junta monolítica": "Junta aislante soldable que corta la continuidad eléctrica entre tramos para que la protección catódica no se pierda hacia otras instalaciones.",
+"PAE": "Prueba de aislamiento eléctrico del revestimiento de una cañería tapada; aprueba con densidad de corriente menor a 10 µA/m².",
+"Caño camisa": "Caño de mayor diámetro que envuelve al conductor en un cruce para protegerlo de cargas y permitir su reemplazo.",
+"Gunitado": "Recubrimiento de hormigón proyectado que da peso y protección mecánica a la cañería en cruces de agua.",
+"Electrofusión": "Unión de PE con accesorios que tienen una resistencia incorporada; el equipo aplica energía y funde ambas superficies.",
+"Termofusión a tope": "Unión de PE calentando los extremos con una placa y presionándolos entre sí con máquina de alineación.",
+"Radio de bloqueo": "Sector de la red que puede aislarse cerrando un conjunto de válvulas.",
+"WPS": "Especificación del procedimiento de soldadura: parámetros calificados (material, proceso, electrodo, posiciones, precalentamiento). Se respalda con su registro de calificación (PQR).",
+"Welding map": "Plano con la ubicación y numeración única de cada soldadura de la instalación, vinculado a los registros de END.",
+"PDUS": "Planilla de uniones soldadas: registro por unión con soldador, fecha, END aplicados y resultado.",
+"Tintas penetrantes": "Ensayo no destructivo para discontinuidades abiertas a la superficie: penetrante, remoción del exceso y revelador.",
+"Scraper": "Elemento (chancho, esfera o pig) que se hace pasar por el interior de la cañería para limpiarla, desplazar aire o inspeccionarla.",
+"DTV": "Dispositivo de tubo de ventilación: venteo provisorio por donde se expulsa el aire durante el purgado con gas."
+};
+
+GUIA.mechita = {
+ficha: [
+["Obra", "Suministro de gas natural a la localidad de Mechita, partidos de Bragado y Alberti, Provincia de Buenos Aires"],
+["Comitente", "BAGSA S.A."],
+["Contratista", "VTS Construcciones S.R.L."],
+["Fecha de contrato", "30/12/2024"],
+["Plazo", "570 días"],
+["Monto de contrato", "$4.993.791.121,00 (con IVA)"],
+["Monto redeterminado (VII)", "$6.478.858.678,94"],
+["Último certificado relevado", "N° 20, septiembre 2026 (emitido 8/10/2026)"],
+["Avance acumulado", "92,10 % del contrato original"]
+],
+items: [
+["1a","Cañería PE DN 50","ml",12160,9.05,90.72,"red"],
+["1b","Cañería PE DN 63","ml",4260,3.38,111.02,"red"],
+["1c","Cañería PE DN 90","ml",2160,2.14,92.62,"red"],
+["1d","Cañería PE DN 125","ml",1100,1.42,92.76,"red"],
+["1e","Cañería PE DN 180","ml",970,1.68,87.56,"red"],
+["2a","Contrapiso con alisado","ml",2000,0.50,0,"veredas"],
+["2b","Vereda de mosaico","ml",2000,0.79,0,"veredas"],
+["3a","Válvula esférica DN 90","N°",1,0.02,100,"red"],
+["3b","Válvula esférica DN 125","N°",1,0.02,100,"red"],
+["4","Servicios domiciliarios DN 25","N°",10,0.09,0,"servicios"],
+["5a","Cruce de ruta (red)","N°",1,0.11,0,"cruces"],
+["5b","Cruce de vía (ramal)","N°",1,0.22,95,"cruces"],
+["5c","Cruces de curso de agua (ramal)","N°",3,0.48,96.67,"cruces"],
+["5d","Cruce de ruta (ramal)","N°",1,0.14,95,"cruces"],
+["6","Gasoducto de interconexión A-B","Gl",1,6.45,80,"interconexion"],
+["7","Ramal de alimentación B-C","m",19500,46.10,99.01,"ramal"],
+["8","EMED TGS","Gl",1,8.68,85.97,"emed"],
+["9","ERP 70/25 y odorización","Gl",1,6.82,87.24,"erp-alta"],
+["10","ERP 25/1,5 en recinto techado","Gl",1,4.47,93.70,"erp-baja"],
+["11a","Prueba gasoducto de interconexión","Gl",1,0.08,0,"pruebas"],
+["11b","Prueba ramal B-C","m",19500,0.82,97.30,"pruebas"],
+["11c","Prueba red de distribución","m",20650,0.13,48.43,"pruebas"],
+["12","Provisión de materiales y equipos","Gl",1,1.17,10,"materiales"],
+["13","Cartel de obra 6 × 4 m","N°",2,2.58,100,"contrato"],
+["14a","Oficina para la inspección","Gl",1,0.05,96,"contrato"],
+["14b","Movilidad para la inspección","Gl",1,2.48,100,"contrato"],
+["14c","Elementos para la inspección","Gl",1,0.04,60,"contrato"],
+["15","Planos conforme a obra","Gl",1,0.09,0,"cao"]
+]
+};
+
+GUIA.chapters.push({
+id: "F", title: "Referencia", topics: [
+{ id: "mechita", title: "Caso Mechita: ficha y avance", summary: "La obra real que usa esta guía como ejemplo: alcance, ítems, pesos y avance al certificado N° 20.", special: "mechita",
+md: `
+## Alcance según la memoria descriptiva
+
+- Gasoducto de interconexión de 2", 50 m, acero ASTM A53 Gr B SCH80, con dos hot taps de DN 2" sobre Neuba II (30") y Neuba III Loop (36") de TGS.
+- EMED TGS de 70 kg/cm² y 2.500 m³/h (apta MAPO futura 77,4).
+- ERP y odorización 70/25 kg/cm², 2.500 m³/h (apta MAPO futura 77,4).
+- Ramal de alimentación tramo B-C: 19.500 m de Ø3", API 5L X42, espesor 3,96 mm.
+- ERP y odorización 25/1,5 kg/cm², 1.500 m³/h (apta MAPO futura 35).
+- Red de PE de 20.650 m, presión de diseño 1,5 bar, DN 50 a 180 mm, con ~2.000 m de contrapisos y ~2.000 m de veredas de mosaico.
+- Hasta 10 servicios domiciliarios.
+- Todos los materiales, mano de obra y equipos a cargo del contratista. Plazo: 570 días desde la firma del contrato.
+
+## Lectura del avance
+
+El ramal pesa casi la mitad del contrato y está prácticamente terminado; lo que queda está en las estaciones (sobre todo la parte eléctrica), las veredas, los servicios, las pruebas pendientes y el conforme a obra. Es la forma típica del final de una obra de gas: los ítems de cierre pesan poco en plata pero condicionan la habilitación y la recepción.
+`},
+{ id: "normas", title: "Catálogo de normas", summary: "Todas las normas citadas en la guía, con su alcance y los temas donde aparecen.", special: "normas", md: "" },
+{ id: "glosario", title: "Glosario", summary: "Los términos de obra que aparecen subrayados en la guía.", special: "glosario", md: "" }
+]});
+
+</script>
+<script>
+(function(){
+"use strict";
+var G = window.GUIA;
+var $ = function(s,r){return (r||document).querySelector(s)};
+var esc = function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")};
+var norm = function(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")};
+var slug = function(s){return norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")};
+
+/* ---------- index ---------- */
+var TOPICS = [], BYID = {};
+G.chapters.forEach(function(ch){ ch.topics.forEach(function(t){ t.ch = ch; TOPICS.push(t); BYID[t.id] = t; }); });
+
+/* chain of sectors (synoptic order) */
+var CHAIN = [
+  {id:"hottap", s:"Hot tap", p:"p70"},
+  {id:"interconexion", s:"Interconexión", p:"p70"},
+  {id:"emed", s:"EMED", p:"p70"},
+  {id:"erp-alta", s:"ERP 70/25", p:"p70"},
+  {id:"ramal", s:"Ramal", p:"p25"},
+  {id:"cruces", s:"Cruces", p:"p25"},
+  {id:"erp-baja", s:"ERP 25/1,5", p:"p25"},
+  {id:"red", s:"Red PE", p:"p15"},
+  {id:"servicios", s:"Servicio", p:"p15"},
+  {id:"interna", s:"Interna", p:"p0"}
+];
+var CHAINIDX = {}; CHAIN.forEach(function(c,i){CHAINIDX[c.id]=i});
+
+/* glossary occurrences + normas per topic */
+var GL_IN = {}, NORMS_IN = {};
+TOPICS.forEach(function(t){
+  var re = /\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g, m;
+  while((m = re.exec(t.md))){ (GL_IN[m[1]] = GL_IN[m[1]] || []); if(GL_IN[m[1]].indexOf(t.id)<0) GL_IN[m[1]].push(t.id); }
+  var rn = /<<([^>]+)>>/g, n, list = [];
+  while((n = rn.exec(t.md))){ if(list.indexOf(n[1])<0) list.push(n[1]); }
+  NORMS_IN[t.id] = list;
+});
+Object.keys(G.glosario).forEach(function(k){
+  var re = new RegExp("(^|[^a-z0-9])" + norm(k).replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + "([^a-z0-9]|$)");
+  var arr = GL_IN[k] = GL_IN[k] || [];
+  TOPICS.forEach(function(t){ if(arr.length < 10 && t.md && arr.indexOf(t.id) < 0 && re.test(norm(t.md.replace(/\[\[[^\]]*\]\]/g," ")))) arr.push(t.id); });
+});
+
+/* ---------- markdown ---------- */
+function inline(s){
+  s = esc(s);
+  s = s.replace(/&lt;&lt;(.+?)&gt;&gt;/g, function(_,k){
+    var known = G.normas[k];
+    return '<button type="button" class="norma'+(known?'':' x')+'" data-n="'+k+'">'+k+'</button>';
+  });
+  s = s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, function(_,k,t){
+    return '<button type="button" class="term" data-g="'+k+'">'+(t||k)+'</button>';
+  });
+  s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function(_,t,u){
+    return '<a href="'+u+'">'+t+'</a>';
+  });
+  return s;
+}
+var CALL_TITLES = {nota:"Nota", critico:"Puntos críticos", practica:"En la práctica", mechita:"Caso Mechita"};
+var CALL_ICONS = {
+  nota:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
+  critico:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>',
+  practica:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l4 4-9 9H5v-4z"/><path d="M12 8l4 4"/></svg>',
+  mechita:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'
+};
+function renderMD(src, tid){
+  var L = src.replace(/\r/g,"").split("\n"), out = [], i = 0;
+  var isBlockStart = function(l){ return /^#{2,4}\s/.test(l) || /^>/.test(l) || /^\s*([-*]|\d+\.)\s+/.test(l) || /^\|/.test(l); };
+  while(i < L.length){
+    var l = L[i];
+    if(!l.trim()){ i++; continue; }
+    var h = l.match(/^(#{2,4})\s+(.*)$/);
+    if(h){
+      var lv = h[1].length, id = (tid?tid+"-":"")+slug(h[2]);
+      out.push("<h"+lv+' id="'+id+'">'+inline(h[2])+"</h"+lv+">"); i++; continue;
+    }
+    if(/^>/.test(l)){
+      var q = [];
+      while(i < L.length && /^>/.test(L[i])){ q.push(L[i].replace(/^>\s?/,"")); i++; }
+      var cm = q[0].match(/^\[!(\w+)\]\s*(.*)$/), type = "nota", title = "";
+      if(cm){ type = cm[1]; title = cm[2]; q.shift(); }
+      var tt = title || CALL_TITLES[type] || "Nota";
+      out.push('<aside class="call '+type+'"><div class="ct">'+(CALL_ICONS[type]||CALL_ICONS.nota)+inline(tt)+'</div>'+renderMD(q.join("\n"))+'</aside>');
+      continue;
+    }
+    if(/^\|/.test(l) && L[i+1] && /^\|[\s:\-|]+\|\s*$/.test(L[i+1])){
+      var row = function(r){ return r.trim().replace(/^\||\|$/g,"").split("|").map(function(c){return c.trim()}); };
+      var head = row(l); i += 2; var body = [];
+      while(i < L.length && /^\|/.test(L[i])){ body.push(row(L[i])); i++; }
+      out.push('<div class="tbl"><table><thead><tr>'+head.map(function(c){return "<th>"+inline(c)+"</th>"}).join("")+"</tr></thead><tbody>"+
+        body.map(function(r){return "<tr>"+r.map(function(c){return "<td>"+inline(c)+"</td>"}).join("")+"</tr>"}).join("")+"</tbody></table></div>");
+      continue;
+    }
+    var lm = l.match(/^(\s*)([-*]|\d+\.)\s+(.*)$/);
+    if(lm){
+      var items = [];
+      while(i < L.length){
+        var m2 = L[i].match(/^(\s*)([-*]|\d+\.)\s+(.*)$/);
+        if(m2){ items.push({ind:m2[1].length, ord:/\d/.test(m2[2]), txt:m2[3]}); i++; }
+        else if(L[i].trim() && /^\s{2,}/.test(L[i]) && items.length){ items[items.length-1].txt += " " + L[i].trim(); i++; }
+        else break;
+      }
+      out.push(buildList(items, 0, items.length)); continue;
+    }
+    var p = [l]; i++;
+    while(i < L.length && L[i].trim() && !isBlockStart(L[i])){ p.push(L[i]); i++; }
+    out.push("<p>"+inline(p.join(" "))+"</p>");
+  }
+  return out.join("\n");
+}
+function buildList(items, a, b){
+  var base = items[a].ind, tag = items[a].ord ? "ol" : "ul", html = "<"+tag+">", k = a;
+  while(k < b){
+    var it = items[k], j = k+1;
+    while(j < b && items[j].ind > base) j++;
+    html += "<li>"+inline(it.txt) + (j > k+1 ? buildList(items, k+1, j) : "") + "</li>";
+    k = j;
+  }
+  return html + "</"+tag+">";
+}
+
+/* ---------- markdown export ---------- */
+function plainMD(md){
+  return md
+    .replace(/<<(.+?)>>/g,"$1")
+    .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g,"$2")
+    .replace(/\[\[([^\]]+)\]\]/g,"$1")
+    .replace(/\[([^\]]+)\]\(#t-[^)]+\)/g,"$1")
+    .replace(/^> \[!(\w+)\]\s*(.*)$/gm, function(_,t,ti){ return "> **"+(CALL_TITLES[t]||"Nota")+(ti && ti!==CALL_TITLES[t] ? ": "+ti : "")+"**"; })
+    .replace(/^(#{2,4})\s/gm, "#$1 ");
+}
+function topicMD(t){
+  var s = "## " + t.title + "\n\n*" + t.summary + "*\n\n";
+  if(t.special === "normas") s += normasMD();
+  else if(t.special === "glosario") s += glosarioMD();
+  else {
+    if(t.special === "mechita") s += mechitaMD();
+    s += plainMD(t.md.trim()) + "\n";
+  }
+  return s;
+}
+function normasMD(){
+  var s = "| Norma | Título | Aplicación en la obra |\n|---|---|---|\n";
+  Object.keys(G.normas).forEach(function(k){ var n = G.normas[k]; s += "| "+k+" | "+n[0]+" | "+(n[1]||"—")+" |\n"; });
+  return s + "\n";
+}
+function glosarioMD(){
+  return Object.keys(G.glosario).sort(function(a,b){return a.localeCompare(b,"es")}).map(function(k){ return "- **"+k+"**: "+G.glosario[k]; }).join("\n") + "\n\n";
+}
+function mechitaMD(){
+  var s = G.mechita.ficha.map(function(f){return "- **"+f[0]+"**: "+f[1]}).join("\n") + "\n\n";
+  s += "| Ítem | Descripción | Unidad | Cantidad | Peso en contrato | Avance acumulado (cert. 20) |\n|---|---|---|---|---|---|\n";
+  G.mechita.items.forEach(function(r){ s += "| "+r[0]+" | "+r[1]+" | "+r[2]+" | "+r[3].toLocaleString("es-AR")+" | "+r[4].toLocaleString("es-AR",{minimumFractionDigits:2})+" % | "+r[5].toLocaleString("es-AR",{minimumFractionDigits:2})+" % |\n"; });
+  return s + "\n";
+}
+function fullMD(){
+  var s = "# Guía de obra de gas natural – downstream (BAGSA)\n\n" +
+    "Guía de consulta sobre las etapas, sectores, marco normativo y práctica de una obra completa de suministro de gas natural a una localidad, desde la conexión al gasoducto troncal hasta la instalación interna. Usa como caso de referencia la obra de Mechita (partidos de Bragado y Alberti, Provincia de Buenos Aires) y los pliegos de BAGSA. Fuera de alcance: seguridad e higiene y gestión ambiental.\n\n";
+  G.chapters.forEach(function(ch){
+    s += "\n# " + ch.id + ". " + ch.title + "\n\n";
+    ch.topics.forEach(function(t){ s += topicMD(t) + "\n"; });
+  });
+  return s;
+}
+
+/* ---------- nav ---------- */
+function buildNav(){
+  var h = '<a class="home" href="#inicio" data-r="inicio">Inicio y esquema general</a>';
+  G.chapters.forEach(function(ch){
+    h += '<details data-ch="'+ch.id+'"><summary><span class="let">'+ch.id+'</span>'+esc(ch.title)+'<span class="car">›</span></summary><ul>';
+    ch.topics.forEach(function(t){ h += '<li><a href="#t-'+t.id+'" data-r="'+t.id+'">'+esc(t.title)+'</a></li>'; });
+    h += "</ul></details>";
+  });
+  h += '<p class="foot">Basada en los pliegos de la obra Mechita (BAGSA). Las normas se citan en su edición vigente.</p>';
+  $("#side").innerHTML = h;
+}
+function markNav(r){
+  document.querySelectorAll("#side [data-r]").forEach(function(a){ a.classList.toggle("on", a.getAttribute("data-r") === r); });
+  var t = BYID[r];
+  if(t){
+    document.querySelectorAll("#side details").forEach(function(d){ d.open = d.getAttribute("data-ch") === t.ch.id; });
+    var on = document.querySelector("#side a.on");
+    if(on){ var sd = $("#side"), rb = on.getBoundingClientRect(), sb = sd.getBoundingClientRect(); if(rb.top < sb.top || rb.bottom > sb.bottom) sd.scrollTop += rb.top - sb.top - 80; }
+  }
+}
+
+/* ---------- synoptic ---------- */
+function synoptic(){
+  var y0 = 250; // pipe baseline
+  var PY = {"70":44, "25":86, "1.5":134, "0.02":172}; var py = function(p){ return PY[String(p)]; };
+  var seg = function(x1,x2,col,w){ return '<line x1="'+x1+'" y1="'+y0+'" x2="'+x2+'" y2="'+y0+'" stroke="var(--'+col+')" stroke-width="'+w+'" stroke-linecap="round"/>'; };
+  var box = function(x,label,sub,id,shape){
+    var g = '<g class="node" tabindex="0" role="link" data-go="'+id+'" aria-label="'+esc(label+" – "+sub)+'">';
+    if(shape === "circle") g += '<circle class="nb" cx="'+x+'" cy="'+y0+'" r="15" fill="var(--surface)" stroke="var(--navy)" stroke-width="2"/>';
+    else if(shape === "house") g += '<path class="nb" d="M'+(x-17)+' '+(y0+14)+'v-17l17-14 17 14v17z" fill="var(--surface)" stroke="var(--navy)" stroke-width="2" stroke-linejoin="round"/>';
+    else g += '<rect class="nb" x="'+(x-30)+'" y="'+(y0-20)+'" width="60" height="40" rx="7" fill="var(--surface)" stroke="var(--navy)" stroke-width="2"/>';
+    g += '<text class="nl" x="'+x+'" y="'+(y0+44)+'" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">'+label+'</text>';
+    g += '<text x="'+x+'" y="'+(y0+62)+'" text-anchor="middle" font-size="13" fill="var(--muted)">'+sub+'</text>';
+    return g + "</g>";
+  };
+  var X = {tr:42, ht:120, em:215, ea:310, cr:586, eb:760, red:880, sv:975, in:1048};
+  var s = '<svg viewBox="0 0 1100 345" role="img" aria-label="Esquema de la cadena de gas con perfil de presiones">';
+  /* pressure grid */
+  [[70,"70 kg/cm²"],[25,"25 kg/cm²"],[1.5,"1,5 bar"],[0.02,"≈20 mbar"]].forEach(function(p){
+    var y = py(p[0]);
+    s += '<line x1="70" x2="1080" y1="'+y+'" y2="'+y+'" stroke="var(--line)" stroke-dasharray="3 5"/>';
+    s += '<text x="64" y="'+(y+4)+'" text-anchor="end" font-size="12.5" fill="var(--muted)">'+p[1]+'</text>';
+  });
+  s += '<text x="74" y="22" font-size="13" fill="var(--muted)">Presión de operación (escalones, sin escala)</text>';
+  /* step profile */
+  var steps = [[74,X.ea,70,"p70"],[X.ea,X.eb,25,"p25"],[X.eb,X.sv,1.5,"p15"],[X.sv,1075,0.02,"p0"]];
+  var d = "";
+  steps.forEach(function(st,k){ var y = py(st[2]); d += (k? "L"+st[0]+" "+y : "M"+st[0]+" "+y) + " L"+st[1]+" "+y; });
+  s += '<path d="'+d+'" fill="none" stroke="var(--navy)" stroke-width="2.5" stroke-linejoin="round"/>';
+  steps.forEach(function(st){ var y = py(st[2]); s += '<line x1="'+st[0]+'" x2="'+st[1]+'" y1="'+y+'" y2="'+y+'" stroke="var(--'+st[3]+')" stroke-width="7" opacity=".28"/>'; });
+  /* drop markers */
+  [[X.ea,"−45"],[X.eb,"−23,5"],[X.sv,"regulador"]].forEach(function(m){
+    s += '<line x1="'+m[0]+'" x2="'+m[0]+'" y1="34" y2="'+(y0-24)+'" stroke="var(--line)" />';
+  });
+  /* troncal */
+  s += '<g class="node" tabindex="0" role="link" data-go="hottap" aria-label="Gasoductos troncales TGS">';
+  s += '<rect class="nb" x="'+(X.tr-16)+'" y="'+(y0-46)+'" width="13" height="92" rx="6" fill="var(--p70)" stroke="var(--p70)"/>';
+  s += '<rect class="nb" x="'+(X.tr+3)+'" y="'+(y0-46)+'" width="15" height="92" rx="7" fill="var(--p70)" stroke="var(--p70)"/>';
+  s += '<text class="nl" x="'+X.tr+'" y="'+(y0+64)+'" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">TGS</text>';
+  s += '<text x="'+X.tr+'" y="'+(y0+82)+'" text-anchor="middle" font-size="13" fill="var(--muted)">30" / 36"</text></g>';
+  /* pipes */
+  s += seg(X.tr+18, X.ea, "p70", 9);
+  s += seg(X.ea, X.eb, "p25", 8);
+  s += seg(X.eb, X.sv, "p15", 6);
+  s += seg(X.sv, X.in-18, "p0", 4);
+  /* red mesh */
+  var rx = X.red;
+  s += '<g opacity=".9" stroke="var(--p15)" stroke-width="3" fill="none"><path d="M'+(rx-50)+' '+(y0-28)+'h100M'+(rx-50)+' '+(y0+28)+'h100M'+(rx-30)+' '+(y0-28)+'v56M'+(rx+30)+' '+(y0-28)+'v56M'+(rx-50)+' '+(y0-28)+'v56"/></g>';
+  /* cruces ticks on ramal */
+  var ticks = [472,532,590,645,700];
+  ticks.forEach(function(x,k){ s += '<line x1="'+x+'" x2="'+x+'" y1="'+(y0-11)+'" y2="'+(y0+11)+'" stroke="'+(k===0||k===4?"var(--ink)":"var(--p15)")+'" stroke-width="'+(k===0||k===4?3:2.5)+'"/>'; });
+  /* letters A B C */
+  [[X.ht,"A"],[(X.em+X.ea)/2,"B"],[X.eb,"C"]].forEach(function(a){
+    s += '<circle cx="'+a[0]+'" cy="'+(y0-62)+'" r="10" fill="var(--cyan)"/><text x="'+a[0]+'" y="'+(y0-57.5)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">'+a[1]+'</text>';
+  });
+  /* nodes */
+  s += box(X.ht,"Hot tap","2 × DN 2\"","hottap","circle");
+  s += '<g class="node" tabindex="0" role="link" data-go="interconexion" aria-label="Interconexión A-B"><rect x="'+(X.ht+18)+'" y="'+(y0-10)+'" width="'+(X.em-X.ht-50)+'" height="20" fill="transparent"/><text class="nl" x="'+(X.ht+33)+'" y="'+(y0-16)+'" text-anchor="middle" font-size="12.5" fill="var(--muted)">50 m, 2"</text></g>';
+  s += box(X.em,"EMED","Medición","emed");
+  s += box(X.ea,"ERP 70/25","Odorización","erp-alta");
+  s += '<g class="node" tabindex="0" role="link" data-go="ramal" aria-label="Ramal de alimentación B-C"><rect x="'+(X.ea+32)+'" y="'+(y0-12)+'" width="'+(X.eb-X.ea-64)+'" height="24" fill="transparent"/>'+
+       '<text class="nl" x="'+(405)+'" y="'+(y0+44)+'" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">Ramal B-C</text>'+
+       '<text x="'+(405)+'" y="'+(y0+62)+'" text-anchor="middle" font-size="13" fill="var(--muted)">19,5 km Ø3" X42</text></g>';
+  s += '<g class="node" tabindex="0" role="link" data-go="cruces" aria-label="Cruces especiales"><rect x="455" y="'+(y0-16)+'" width="265" height="32" fill="transparent"/>'+
+       '<text class="nl" x="'+X.cr+'" y="'+(y0+44)+'" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">Cruces</text>'+
+       '<text x="'+X.cr+'" y="'+(y0+62)+'" text-anchor="middle" font-size="13" fill="var(--muted)">vía, 3 agua, ruta</text></g>';
+  s += box(X.eb,"ERP 25/1,5","Recinto techado","erp-baja");
+  s += '<g class="node" tabindex="0" role="link" data-go="red" aria-label="Red de distribución de polietileno"><rect class="nb" x="'+(rx-56)+'" y="'+(y0-34)+'" width="112" height="68" rx="8" fill="transparent" stroke="transparent"/>'+
+       '<text class="nl" x="'+rx+'" y="'+(y0+52)+'" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">Red PE</text>'+
+       '<text x="'+rx+'" y="'+(y0+70)+'" text-anchor="middle" font-size="13" fill="var(--muted)">20,65 km SDR 11</text></g>';
+  s += box(X.sv,"Servicio","DN 25","servicios","circle");
+  s += box(X.in,"Interna","NAG-200","interna","house");
+  s += "</svg>";
+  return s;
+}
+var TIPS = {
+  hottap:["Hot tap","Derivación en carga sobre Neuba II (30\") y Neuba III Loop (36\") de TGS. TGS suelda y perfora; el contratista prepara y completa."],
+  interconexion:["Gasoducto de interconexión A-B","50 m de acero ASTM A53 Gr B SCH80, 2\". Ítem 6: 80 % al cert. 20."],
+  emed:["EMED","Separación y medición fiscal. 70 kg/cm², 2.500 m³/h. Ítem 8: 85,97 %."],
+  "erp-alta":["ERP 70/25","Calentador, ramas activa/monitora/VSB, odorización. Ítem 9: 87,24 %."],
+  ramal:["Ramal B-C","19.500 m Ø3\" API 5L X42, tricapa, PC. 46,1 % del contrato; 99,01 % ejecutado."],
+  cruces:["Cruces especiales","Vía, tres cursos de agua y ruta en el ramal; ruta en la red. Caño camisa con ánodo."],
+  "erp-baja":["ERP 25/1,5","Entrada al pueblo, 1.500 m³/h, recinto techado. Ítem 10: 93,70 %."],
+  red:["Red de polietileno","20.650 m SDR 11, DN 50 a 180, 1,5 bar. Electrofusión ≤ 125 mm."],
+  servicios:["Servicios domiciliarios","Servicio integral PE DN 25 sin perforar hasta el nicho. Hasta 10 en el contrato."],
+  interna:["Instalación interna","Regulador, medidor y cañería del usuario según NAG-200. Fuera del contrato de red."]
+};
+
+/* ---------- views ---------- */
+function viewHome(){
+  var steps = [
+    ["Licitación","Pliego, oferta, datos garantizados","pliego"],
+    ["Contrato e inicio","Libros, cartel, condiciones de inicio","contrato"],
+    ["Ingeniería","Proyecto constructivo y aprobación","proyecto"],
+    ["Permisos","Vialidad, FFCC, Hidráulica, propietarios","permisos"],
+    ["Materiales","Certificados, inspección, acopio","materiales"],
+    ["Construcción","Por sector, en el sentido del gas","ramal"],
+    ["Ensayos y pruebas","END, PAE, resistencia y hermeticidad","pruebas"],
+    ["Habilitación","Purgado, presurización, odorización","habilitacion"],
+    ["Recepción provisoria","Conforme a obra, manuales, capacitación","cao"],
+    ["Garantía y definitiva","Seguimiento de PC, cierre","recepcion"]
+  ];
+  var h = '<section class="hero"><h1>Del troncal al artefacto</h1>'+
+    '<p class="lead">Mapa de una obra completa de gas natural para abastecer una localidad: qué se construye, con qué normas, cómo se controla y cómo se certifica. Tocá cualquier tramo del esquema para abrir su ficha.</p>'+
+    '<div class="syn-wrap" id="syn">'+synoptic()+'<div class="tip" id="tip"></div>'+
+    '<div class="syn-legend"><span><i style="background:var(--p70)"></i>Alta presión 70 kg/cm²</span><span><i style="background:var(--p25)"></i>Ramal 25 kg/cm²</span><span><i style="background:var(--p15)"></i>Red 1,5 bar</span><span><i style="background:var(--p0)"></i>Usuario</span><span>A, B, C: puntos del pliego (tramos A-B y B-C)</span></div></div><p class="syn-hint">Deslizá el esquema hacia los costados para ver toda la cadena.</p></section>';
+  h += '<h2 class="sect-h">Etapas, en orden</h2><div class="steps">';
+  steps.forEach(function(st,k){ h += '<a class="step" href="#t-'+st[2]+'"><span class="n">'+(k+1)+'</span><b>'+st[0]+'</b><span>'+st[1]+'</span></a>'; });
+  h += "</div>";
+  h += '<h2 class="sect-h">Índice completo</h2><div class="idx">';
+  G.chapters.forEach(function(ch){
+    h += "<section><h3>"+ch.id+". "+esc(ch.title)+"</h3>";
+    ch.topics.forEach(function(t){ h += '<a href="#t-'+t.id+'">'+esc(t.title)+'</a>'; });
+    h += "</section>";
+  });
+  h += "</div>";
+  h += '<h2 class="sect-h">Cómo usar la guía</h2><div class="howto">'+
+    '<div><b>Términos y normas</b><p>Las palabras con subrayado punteado abren su definición. Los códigos en recuadro (como <button type="button" class="norma" data-n="NAG-100">NAG-100</button>) abren la ficha de la norma.</p></div>'+
+    '<div><b>Búsqueda</b><p>Buscá por palabra en toda la guía: tintas, PAE, monitora, fondo de reparo. Enter abre el primer resultado.</p></div>'+
+    '<div><b>Para NotebookLM</b><p>Descargá la guía completa en Markdown o copiá un tema suelto. Cargalo como fuente junto con los pliegos.</p></div></div>';
+  return h;
+}
+function chainStrip(id){
+  if(!(id in CHAINIDX)) return "";
+  return '<div class="chain" aria-label="Ubicación en la cadena">'+CHAIN.map(function(c){
+    var on = c.id === id;
+    return '<a href="#t-'+c.id+'"'+(on?' class="on" aria-current="true" style="background:var(--'+c.p+')"':"")+'>'+c.s+'</a>';
+  }).join("")+"</div>";
+}
+function viewTopic(t){
+  var idx = TOPICS.indexOf(t), prev = TOPICS[idx-1], next = TOPICS[idx+1];
+  var body = "";
+  if(t.special === "normas") body = viewNormas();
+  else if(t.special === "glosario") body = viewGlosario();
+  else { if(t.special === "mechita") body = viewMechita(); body += renderMD(t.md, t.id); }
+  var h = '<div class="topic"><article>'+
+    '<div class="crumb"><a href="#inicio">Inicio</a> › '+t.ch.id+'. '+esc(t.ch.title)+'</div>'+
+    '<h1>'+esc(t.title)+'</h1><p class="lead">'+esc(t.summary)+'</p>'+ chainStrip(t.id) +
+    '<div class="tools"><button type="button" class="tbtn" data-act="copy">Copiar tema en Markdown</button><button type="button" class="tbtn" data-act="print">Imprimir</button></div>'+
+    '<div class="md">'+body+'</div>'+
+    '<div class="pager">'+(prev?'<a href="#t-'+prev.id+'"><small>Anterior</small>'+esc(prev.title)+'</a>':'<span></span>')+
+    (next?'<a class="nx" href="#t-'+next.id+'"><small>Siguiente</small>'+esc(next.title)+'</a>':'')+'</div>'+
+    '</article><aside class="rail" id="rail"></aside></div>';
+  return h;
+}
+function fillRail(t){
+  var rail = $("#rail"); if(!rail) return;
+  var hs = document.querySelectorAll(".md h2"), h = "";
+  if(hs.length > 1){
+    h += '<h4>En esta página</h4><div class="toc">';
+    hs.forEach(function(e){ h += '<a href="#" data-scroll="'+e.id+'">'+esc(e.textContent)+'</a>'; });
+    h += '</div><div style="height:22px"></div>';
+  }
+  var ns = NORMS_IN[t.id] || [];
+  if(ns.length){
+    h += '<h4>Normas citadas</h4><div class="nlist">'+ns.map(function(k){ return '<button type="button" class="norma'+(G.normas[k]?'':' x')+'" data-n="'+k+'">'+esc(k)+'</button>'; }).join("")+'</div>';
+  }
+  rail.innerHTML = h;
+}
+function fmt(n,d){ return n.toLocaleString("es-AR",{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
+function viewMechita(){
+  var M = G.mechita, h = '<div class="tbl"><table><tbody>'+M.ficha.map(function(f){return "<tr><th style=\"white-space:normal\">"+esc(f[0])+"</th><td>"+esc(f[1])+"</td></tr>"}).join("")+"</tbody></table></div>";
+  h += '<h2 id="mechita-avance">Avance por ítem al certificado N° 20</h2><p>Ordenado por peso en el contrato. La barra muestra el avance acumulado del ítem; tocá una fila para ir a su tema.</p>';
+  var rows = M.items.slice().sort(function(a,b){return b[4]-a[4]});
+  h += '<div class="bars"><div class="bar-h"><span>Ítem</span><span>Descripción</span><span>Avance</span><span style="text-align:right">%</span></div>';
+  rows.forEach(function(r){
+    var w = Math.min(r[5],100);
+    h += '<a class="bar" href="#t-'+r[6]+'"><span class="it">'+r[0]+'</span><span>'+esc(r[1])+' <span class="w hide-sm">('+fmt(r[4],2)+' % del contrato)</span></span>'+
+      '<span class="tr" role="img" aria-label="'+fmt(r[5],2)+' %"><i class="'+(r[5]>100?"over":"")+'" style="width:'+w+'%"></i></span><span class="pc">'+fmt(r[5],2)+'</span></a>';
+  });
+  h += "</div>";
+  return h;
+}
+function viewNormas(){
+  var h = '<input class="filter" id="nf" type="search" placeholder="Filtrar normas: NAG, API, soldadura…" aria-label="Filtrar normas">';
+  h += '<div class="tbl"><table id="nt"><thead><tr><th>Norma</th><th>Título y aplicación</th><th>Temas</th></tr></thead><tbody>';
+  Object.keys(G.normas).forEach(function(k){
+    var n = G.normas[k];
+    h += '<tr data-f="'+esc(norm(k+" "+n[0]+" "+n[1]))+'"><td><button type="button" class="norma" data-n="'+k+'">'+esc(k)+'</button></td><td><strong>'+esc(n[0])+'</strong>'+(n[1]?"<br>"+esc(n[1]):"")+'</td><td>'+
+      (n[2]||[]).filter(function(id){return BYID[id]}).map(function(id){return '<a href="#t-'+id+'">'+esc(BYID[id].title)+'</a>'}).join("<br>")+'</td></tr>';
+  });
+  return h + "</tbody></table></div>";
+}
+function viewGlosario(){
+  var keys = Object.keys(G.glosario).sort(function(a,b){return a.localeCompare(b,"es")});
+  var letters = []; keys.forEach(function(k){ var c = norm(k)[0].toUpperCase(); if(letters.indexOf(c)<0) letters.push(c); });
+  var h = '<input class="filter" id="gf" type="search" placeholder="Filtrar términos" aria-label="Filtrar glosario">';
+  h += '<div class="letters">'+letters.map(function(c){return '<a href="#" data-scroll="gl-'+c+'">'+c+'</a>'}).join("")+'</div><dl class="gl" id="gl">';
+  var last = "";
+  keys.forEach(function(k){
+    var c = norm(k)[0].toUpperCase(), anchor = c !== last ? ' id="gl-'+c+'"' : ""; last = c;
+    var ins = (GL_IN[k]||[]).map(function(id){return '<a href="#t-'+id+'">'+esc(BYID[id].title)+'</a>'}).join(", ");
+    h += '<div data-f="'+esc(norm(k+" "+G.glosario[k]))+'"><dt'+anchor+'>'+esc(k)+'</dt><dd>'+esc(G.glosario[k])+(ins?'<div class="in">Aparece en: '+ins+'</div>':"")+'</dd></div>';
+  });
+  return h + "</dl>";
+}
+function wre(w){ return new RegExp("(^|[^a-z0-9])" + w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"), "g"); }
+function viewSearch(q){
+  var nq = norm(q).trim(), words = nq.split(/\s+/).filter(Boolean);
+  var res = [];
+  TOPICS.forEach(function(t){
+    var text = t.title+" "+t.summary+" "+plainMD(t.md);
+    if(t.special === "glosario") text += " " + Object.keys(G.glosario).map(function(k){return k+" "+G.glosario[k]}).join(" ");
+    if(t.special === "normas") text += " " + Object.keys(G.normas).map(function(k){return k+" "+G.normas[k].join(" ")}).join(" ");
+    var nt = norm(text), score = 0;
+    for(var w=0; w<words.length; w++){ var c = (nt.match(wre(words[w])) || []).length; if(!c){ score = 0; break; } score += c + (wre(words[w]).test(norm(t.title)) ? 20 : 0); }
+    if(score){
+      var raw = text.replace(/\|?\s*-{3,}\s*/g," ").replace(/[#>*|\[\]]/g," ").replace(/\s+/g," ");
+      var nraw = norm(raw), mm = wre(words[0]).exec(nraw), pos = mm ? mm.index + mm[1].length : 0, a = Math.max(0,pos-80);
+      var snip = (a?"…":"") + raw.substr(a, 220) + "…";
+      var sh = esc(snip);
+      words.forEach(function(w){
+        var ns = norm(sh), out = "", i = 0, j, re = wre(w), m3;
+        while((m3 = re.exec(ns))){ j = m3.index + m3[1].length; out += sh.slice(i,j) + "<mark>" + sh.slice(j, j+w.length) + "</mark>"; i = j + w.length; }
+        sh = out + sh.slice(i);
+      });
+      res.push({t:t, s:score, sn:sh});
+    }
+  });
+  res.sort(function(a,b){return b.s-a.s});
+  var h = '<h1 style="font-size:30px;color:var(--ink);margin:0 0 4px">Resultados para “'+esc(q)+'”</h1><p class="lead" style="color:var(--muted)">'+(res.length? res.length+" tema"+(res.length>1?"s":"")+" con coincidencias." : "Ningún tema contiene esa búsqueda. Probá con una sola palabra o con el código de la norma (por ejemplo, NAG-140).")+'</p><div class="res">';
+  res.forEach(function(r){ h += '<a href="#t-'+r.t.id+'"><small>'+r.t.ch.id+'. '+esc(r.t.ch.title)+'</small><b>'+esc(r.t.title)+'</b><p>'+r.sn+'</p></a>'; });
+  return {html: h + "</div>", first: res[0]};
+}
+
+/* ---------- router ---------- */
+var view = $("#view"), lastRoute = null, searchFirst = null;
+function route(){
+  var hsh = decodeURIComponent(location.hash.replace(/^#/,""));
+  var r = "inicio";
+  if(hsh.indexOf("t-") === 0 && BYID[hsh.slice(2)]) r = hsh.slice(2);
+  if(r === "inicio"){ view.innerHTML = viewHome(); bindSyn(); document.title = "Guía de obra de gas – BAGSA"; }
+  else { var t = BYID[r]; view.innerHTML = viewTopic(t); fillRail(t); document.title = t.title + " – Guía de obra de gas"; bindFilters(); }
+  markNav(r); lastRoute = r;
+  document.body.classList.remove("nav-open"); $("#menuBtn").setAttribute("aria-expanded","false");
+  window.scrollTo(0,0); $("#main").focus({preventScroll:true});
+}
+window.addEventListener("hashchange", function(){ $("#q").value = ""; route(); });
+
+/* ---------- interactions ---------- */
+function bindSyn(){
+  var wrap = $("#syn"), tip = $("#tip"); if(!wrap) return;
+  wrap.querySelectorAll(".node").forEach(function(n){
+    var id = n.getAttribute("data-go");
+    var show = function(){
+      var d = TIPS[id]; if(!d) return;
+      tip.innerHTML = "<b>"+esc(d[0])+"</b>"+esc(d[1]);
+      var r = n.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+      var x = r.left - w.left + wrap.scrollLeft + r.width/2 - 130;
+      x = Math.max(8, Math.min(x, wrap.scrollWidth - 270));
+      tip.style.left = x + "px"; tip.style.top = Math.max(6, r.top - w.top - 96) + "px";
+      tip.classList.add("on");
+    };
+    var hide = function(){ tip.classList.remove("on"); };
+    n.addEventListener("mouseenter", show); n.addEventListener("focus", show);
+    n.addEventListener("mouseleave", hide); n.addEventListener("blur", hide);
+    n.addEventListener("click", function(){ location.hash = "t-" + id; });
+    n.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); location.hash = "t-" + id; } });
+  });
+}
+function bindFilters(){
+  var f = function(inp, sel){
+    var el = $(inp); if(!el) return;
+    el.addEventListener("input", function(){ var v = norm(el.value).trim(); document.querySelectorAll(sel).forEach(function(r){ r.style.display = !v || r.getAttribute("data-f").indexOf(v) >= 0 ? "" : "none"; }); });
+  };
+  f("#nf", "#nt tbody tr"); f("#gf", "#gl > div");
+}
+var dlg = $("#dlg");
+function openNorma(k){
+  var n = G.normas[k]; if(!n) return;
+  $("#dlgK").textContent = "Norma"; $("#dlgT").textContent = k;
+  var rel = (n[2]||[]).filter(function(id){return BYID[id]});
+  NORMS_IN && Object.keys(NORMS_IN).forEach(function(id){ if(NORMS_IN[id].indexOf(k)>=0 && rel.indexOf(id)<0) rel.push(id); });
+  $("#dlgB").innerHTML = "<p><strong>"+esc(n[0])+"</strong></p>"+(n[1]?"<p>"+esc(n[1])+"</p>":"")+
+    (rel.length?'<div class="rel">Se cita en: '+rel.map(function(id){return '<a href="#t-'+id+'">'+esc(BYID[id].title)+'</a>'}).join("")+"</div>":"");
+  dlg.showModal();
+}
+function openTerm(k){
+  var d = G.glosario[k]; if(!d) return;
+  $("#dlgK").textContent = "Glosario"; $("#dlgT").textContent = k;
+  var rel = GL_IN[k] || [];
+  $("#dlgB").innerHTML = "<p>"+esc(d)+"</p>"+(rel.length?'<div class="rel">Aparece en: '+rel.map(function(id){return '<a href="#t-'+id+'">'+esc(BYID[id].title)+'</a>'}).join("")+"</div>":"");
+  dlg.showModal();
+}
+$("#dlgX").addEventListener("click", function(){ dlg.close(); });
+dlg.addEventListener("click", function(e){ if(e.target === dlg) dlg.close(); if(e.target.closest("a")) dlg.close(); });
+
+document.addEventListener("click", function(e){
+  var ln = e.target.closest('a[href^="#"]');
+  if(ln && ln.getAttribute("href") === (location.hash || "#inicio") && !e.target.closest("[data-scroll]")){ e.preventDefault(); $("#q").value = ""; route(); return; }
+  var b = e.target.closest("[data-n]"); if(b){ e.preventDefault(); openNorma(b.getAttribute("data-n")); return; }
+  var g = e.target.closest("[data-g]"); if(g){ e.preventDefault(); openTerm(g.getAttribute("data-g")); return; }
+  var sc = e.target.closest("[data-scroll]"); if(sc){ e.preventDefault(); var el = document.getElementById(sc.getAttribute("data-scroll")); if(el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"}); return; }
+  var act = e.target.closest("[data-act]");
+  if(act){
+    var a = act.getAttribute("data-act");
+    if(a === "print") window.print();
+    if(a === "copy"){ var t = BYID[lastRoute]; if(t) copyText(topicMD(t)); }
+  }
+});
+function toast(msg){ var t = $("#toast"); t.textContent = msg; t.classList.add("on"); setTimeout(function(){ t.classList.remove("on"); }, 2200); }
+function copyText(s){
+  var done = function(){ toast("Tema copiado en Markdown"); };
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(s).then(done, fallback); } else fallback();
+  function fallback(){ var ta = document.createElement("textarea"); ta.value = s; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); done(); }catch(err){ toast("No se pudo copiar: seleccioná el texto a mano"); } ta.remove(); }
+}
+$("#dlBtn").addEventListener("click", function(){
+  var blob = new Blob([fullMD()], {type:"text/markdown;charset=utf-8"});
+  var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "Guia_Obra_Gas_BAGSA.md";
+  document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast("Descargando Guia_Obra_Gas_BAGSA.md");
+});
+$("#menuBtn").addEventListener("click", function(){ var o = document.body.classList.toggle("nav-open"); this.setAttribute("aria-expanded", o ? "true" : "false"); });
+
+var qt;
+$("#q").addEventListener("input", function(){
+  var v = this.value; clearTimeout(qt);
+  qt = setTimeout(function(){
+    if(v.trim().length < 2){ if(lastRoute) route(); return; }
+    var r = viewSearch(v); view.innerHTML = r.html; searchFirst = r.first; markNav(null);
+  }, 160);
+});
+$("#q").addEventListener("keydown", function(e){
+  if(e.key === "Enter" && searchFirst){ location.hash = "t-" + searchFirst.t.id; }
+  if(e.key === "Escape"){ this.value = ""; route(); }
+});
+
+window.GUIA_API = { fullMD: fullMD, renderMD: renderMD };
+buildNav(); route();
+})();
+</script>
+</body>
+</html>
