@@ -752,12 +752,12 @@ function render(d){
         </div>
       </div>
       <div class="panel">
-        <h3>Avance mensual</h3>
-        <p class="nota">Porcentaje certificado cada mes contra el previsto en el plan para ese mes.</p>
-        <div class="chart ancho" id="g-mensual"></div>
+        <h3>Certificación mensual</h3>
+        <p class="nota">Monto de cada certificado a precios de contrato, más la diferencia por redeterminación.</p>
+        <div class="chart ancho" id="g-cert-mensual"></div>
         <div class="leyenda">
-          <span><i class="box" style="background:${C.navy}"></i>Real certificado</span>
-          ${(d.curva.plan || []).length ? `<span><i class="box" style="background:${C.plan}"></i>Plan de trabajo</span>` : ""}
+          <span><i class="box" style="background:${C.navy}"></i>A precios de contrato</span>
+          <span><i class="box" style="background:${C.teal}"></i>Diferencia por redeterminación</span>
         </div>
       </div>
     </details></section>
@@ -801,7 +801,7 @@ function render(d){
   lineaObra(d);
   tablaComprobantes(d);
   curva(d);
-  mensualPlan(d);
+  mensual(d);
   itemsTabla(d);
   iniciarVistas(d);
 }
@@ -1358,7 +1358,7 @@ function mensual(d){
     el(s, "text", {x:x0+w/2, y:H-22, "text-anchor":"middle", "font-size":12, fill:C.text}, x.n);
     el(s, "text", {x:x0+w/2, y:H-6, "text-anchor":"middle", "font-size":11, fill:C.muted}, fmtMes(x.mes+"-01"));
   });
-  document.getElementById("g-mensual").appendChild(s);
+  document.getElementById("g-cert-mensual").appendChild(s);
 }
 
 /* ---------------- dónde está el saldo ---------------- */
