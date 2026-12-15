@@ -73,6 +73,13 @@
   .card.soon h3{color:#6f8494;}
   .card .badge-soon{position:absolute;right:16px;top:18px;z-index:1;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#6f8494;border:1px solid var(--border);background:#fff;border-radius:999px;padding:2px 10px;}
 
+  .carga-links{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid var(--border);position:relative;z-index:1;}
+  .carga-links a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 12px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;text-decoration:none;color:var(--text);transition:border-color .15s,background .15s;}
+  .carga-links a:hover{border-color:var(--oc);background:var(--tint);}
+  .carga-links b{color:var(--navy);font-size:14px;}
+  .carga-links span{font-size:12px;color:var(--text-muted);}
+  .carga-links em{font-style:normal;font-size:13px;font-weight:700;color:var(--oc);white-space:nowrap;}
+  @media (max-width:600px){.carga-links a{grid-template-columns:1fr auto;} .carga-links span{grid-column:1 / -1;grid-row:2;}}
   .dot{width:9px;height:9px;border-radius:50%;background:#c9d4dc;flex:none;}
   .dot.ok{background:#2e9e62;} .dot.atrasado{background:#d64545;}
   .header-right .dot{box-shadow:none;background:#9fb2c1;} .header-right .dot.ok{background:#2e9e62;} .header-right .dot.atrasado{background:#d64545;}
@@ -147,6 +154,21 @@
       <div class="foot"><div class="info"><span class="metric">Mapa interactivo</span><span class="est">Se edita a mano</span></div><span class="go">Abrir visor →</span></div>
     </a>
 
+    <a class="card light" href="Guia_Obra_Gas_BAGSA.html" data-key="guia">
+      <div class="top"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5"/><path d="M9 8h7M9 12h5"/></svg></span><h3>Guía de Obra</h3></div>
+      <p>Del troncal al artefacto: etapas, sectores, normas y práctica de una obra completa de gas, con el caso Mechita.</p>
+      <div class="foot"><div class="info"><span class="metric">Guía de consulta</span><span class="est">Normas, glosario y descarga para NotebookLM</span></div><span class="go">Abrir guía →</span></div>
+    </a>
+
+    <div class="card mid" data-key="carga">
+      <div class="top"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg></span><h3>Carga de datos</h3></div>
+      <p>Formularios para cargar y modificar datos sin tocar el Excel a mano: expedientes de extensiones y certificados de obra.</p>
+      <div class="carga-links">
+        <a href="Panel_Extensiones.html"><b>Extensiones</b><span>Desde el panel: «✎ Cargar datos». Solo desde la carpeta de SharePoint.</span><em>Abrir →</em></a>
+        <a href="http://localhost:5050"><b>Certificados</b><span>Certificador: solo en tu PC, con iniciar.bat abierto.</span><em>Abrir →</em></a>
+      </div>
+    </div>
+
     <div class="card soon" data-key="redes">
       <span class="badge-soon">Próximamente</span>
       <div class="top"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8M18 8l-5 8"/></svg></span><h3>Redes y Croquis</h3></div>
@@ -154,11 +176,12 @@
       <div class="foot"><div class="info"><span class="est">En preparación</span></div></div>
     </div>
 
-    <a class="card light" href="Guia_Obra_Gas_BAGSA.html" data-key="guia">
-      <div class="top"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5"/><path d="M9 8h7M9 12h5"/></svg></span><h3>Guía de Obra</h3></div>
-      <p>Del troncal al artefacto: etapas, sectores, normas y práctica de una obra completa de gas, con el caso Mechita.</p>
-      <div class="foot"><div class="info"><span class="metric">Guía de consulta</span><span class="est">Normas, glosario y descarga para NotebookLM</span></div><span class="go">Abrir guía →</span></div>
-    </a>
+    <div class="card soon" data-key="activos">
+      <span class="badge-soon">Próximamente</span>
+      <div class="top"><span class="ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 005.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><h3>Gestión de activos</h3></div>
+      <p>Plantas reguladoras, redes y estaciones: uso, consumos, mantenimientos y servicios de cada activo.</p>
+      <div class="foot"><div class="info"><span class="est">En preparación</span></div></div>
+    </div>
 
   </div>
 
