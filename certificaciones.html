@@ -1927,13 +1927,14 @@ function leerJS(nombre, ms){
     sc.onerror = () => { clearTimeout(t); sc.remove(); res(null); };
     sc.src = ruta + "?t=" + Date.now(); document.head.appendChild(sc);
   });
-  return probar("data/" + base).then(d => d || probar(base));
+  return probar("_sistema/data/" + base).then(d => d || probar("data/" + base)).then(d => d || probar(base));
 }
 async function traerJSON(nombre, alActualizar){
   let emb = (window.__DATOS__ && window.__DATOS__[nombre]) || null, fe = "archivo del panel";
   if(!emb && LOCAL){ emb = await leerJS(nombre, 4000); fe = "carpeta"; }
   const fuera = async () => {
     const rutas = [["data/" + nombre, "carpeta"], [nombre, "carpeta"]];
+    if(LOCAL) rutas.unshift(["_sistema/data/" + nombre, "carpeta"]);   // en OBRAS BAGSA los datos viven en _sistema/data
     if(LOCAL || emb) rutas.push([JSON_WEB + nombre, "web"]);   // publicado en GitHub no hace falta mirar la web: es la misma carpeta
     const r = await Promise.all(rutas.map(([u]) => leerJSON(u, emb ? 6000 : 4000)));
     const c = r.map((d, i) => d && {d, f:rutas[i][1]}).filter(Boolean);
@@ -2039,9 +2040,10 @@ function renderIndice(d){
       <div class="paneles-grid" id="ix-paneles"></div>
       <dialog class="ix-dlg ancho" id="dlg-todas"><button type="button" class="cerrar" data-cerrar>Cerrar</button>
         <h3 class="f-tit" id="dlg-todas-tit">Todas las obras</h3>
-        <p class="f-nota" style="margin:2px 0 12px">Las obras de la planilla de seguimiento que no tienen panel. «Ver en el calendario» filtra el calendario y los indicadores por esa obra.</p>
+        <p class="f-nota" style="margin:2px 0 12px">Las obras de la planilla de seguimiento que no tienen panel. «Certificados y ajustes» muestra sus comprobantes; «Ver en el calendario» filtra el calendario y los indicadores por esa obra.</p>
         <div class="obras-grid" id="ix-obras"></div>
       </dialog>
+      <dialog class="ix-dlg ancho" id="dlg-obra-comp"></dialog>
     </section>
     <details class="panel ix-desp" id="indicadores">
       <summary><h2>Indicadores y proyección de pagos</h2><span class="resumen" id="ix-kpis-res"></span></summary>
@@ -2131,12 +2133,14 @@ function renderIndice(d){
   gid("ix-rev").onclick = e => { const b = e.target.closest("[data-id]"); if(b){ gid("dlg-datos").close(); abrirFichaIx(b.dataset.id); } };
   gid("mover").onclick = e => { const b = e.target.closest("[data-id]"); if(b) abrirFichaIx(b.dataset.id); };
   gid("ix-obras").onclick = e => {
+    const cp = e.target.closest("[data-comp]");
+    if(cp){ abrirCompObra(cp.dataset.comp); return; }
     const f = e.target.closest("[data-filtrar]");
     if(f){ IX.obra = IX.obra === f.dataset.filtrar ? "" : f.dataset.filtrar; gid("ix-obra").value = IX.obra; pintarIx();
       gid("dlg-todas").close(); if(IX.obra) gid("calendario").scrollIntoView({behavior:"smooth"}); }
   };
   gid("ix-paneles").addEventListener("click", e => { if(e.target.closest("#btn-todas")) gid("dlg-todas").showModal(); });
-  for(const id of ["dlg-todas", "dlg-como", "dlg-datos"]){ const dl = gid(id); dl.addEventListener("click", e => { if(e.target === dl || e.target.closest("[data-cerrar]")) dl.close(); }); }
+  for(const id of ["dlg-todas", "dlg-como", "dlg-datos", "dlg-obra-comp"]){ const dl = gid(id); dl.addEventListener("click", e => { if(e.target === dl || e.target.closest("[data-cerrar]")) dl.close(); }); }
   document.querySelectorAll("[data-abrir]").forEach(b => b.addEventListener("click", () => gid(b.dataset.abrir).showModal()));
   document.querySelector('nav.secciones a[href="#datos"]').addEventListener("click", e => { e.preventDefault(); gid("dlg-datos").showModal(); });
   gid("ix-activos").onclick = e => {
@@ -2152,6 +2156,7 @@ function renderIndice(d){
   }
   gid("dlg-dia").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if(b){ gid("dlg-dia").close(); abrirFichaIx(b.dataset.id); } });
   gid("dlg-ficha").addEventListener("click", e => { const b = e.target.closest("[data-ir-id]"); if(b) abrirFichaIx(b.dataset.irId); });
+  gid("dlg-obra-comp").addEventListener("click", e => { const t = e.target.closest("tr[data-id]"); if(t) abrirFichaIx(t.dataset.id); });
   pintarIx();
 }
 
@@ -2519,10 +2524,33 @@ function pintarObras(){
       </div>
       <div class="oc-pie"><span>${n} comprobantes</span><span>Último pago: ${ult ? fmtDate(ult) : "—"}</span>${rev ? `<span class="tag">${rev} para revisar</span>` : ""}</div>
       <div class="oc-acc">
+        <button type="button" class="btn prim" data-comp="${esc(o.key)}">Certificados y ajustes</button>
         <button type="button" class="btn" data-filtrar="${esc(o.key)}">${IX.obra === o.key ? "Quitar filtro" : "Ver en el calendario"}</button>
         ${o.panel ? `<a class="btn prim" href="${esc(urlPanelIx(o))}">Abrir panel</a>` : '<span class="sin">Sin panel todavía</span>'}
       </div>
     </article>`).join("");
+}
+
+/* ---------------- certificados y ajustes de una obra sin panel (sale de la TABLA MASTER) ---------------- */
+function abrirCompObra(key){
+  const o = IX.d.obras.find(x => x.key === key); if(!o) return;
+  const TIPO = {certificado:"Certificado", ajuste:"Ajuste", anticipo:"Anticipo"};
+  const iso = f => f ? ymd(f) : "";
+  const cs = IX.C.filter(c => c.obraKey === key)
+    .sort((a, b) => (iso(fechaCert(b)) || "9").localeCompare(iso(fechaCert(a)) || "9") || (b.n || 0) - (a.n || 0));
+  const pag = cs.filter(c => c.pagado).reduce((t, c) => t + (c.monto || 0), 0);
+  const tot = cs.reduce((t, c) => t + (c.monto || 0), 0);
+  const estado = c => c.pagado ? fmtDate(c.fechas.pago)
+    : c.antiguo ? '<span class="ctl dif">Para revisar</span>' : `<span class="ctl dif">Pendiente · ${esc(c.estadoTxt)}</span>`;
+  gid("dlg-obra-comp").innerHTML = `<button type="button" class="cerrar" data-cerrar>Cerrar</button>
+    <h3 class="f-tit">${esc(o.nombre)} · Certificados y ajustes</h3>
+    <p class="f-nota" style="margin:2px 0 12px">${esc(o.empresas.join(", "))}. Sale de la planilla de seguimiento: cada comprobante con su monto a pagar y la fecha en que se pagó. Tocá uno para ver su circuito de cobro.</p>
+    <div class="tabla-wrap"><table class="tabla-res"><thead><tr><th>Comprobante</th><th>Tipo</th><th>Fecha de certificación</th><th class="n">Monto a pagar</th><th>Fecha de pago</th></tr></thead><tbody>${
+      cs.length ? cs.map(c => `<tr${c.pagado ? "" : ' class="pend"'} data-id="${c.id}" style="cursor:pointer"><td><b>${esc(c.label)}</b></td><td>${TIPO[c.tipo] || "Otro"}</td>
+        <td>${fmtDate(fechaCert(c))}</td><td class="n">${fmtPesos(c.monto)}</td><td>${estado(c)}</td></tr>`).join("")
+      : '<tr><td colspan="5" class="muted">No hay comprobantes de esta obra en el seguimiento.</td></tr>'}
+      <tr class="tot"><td colspan="3">Total · pagado ${fmtPesos(pag)} · pendiente ${fmtPesos(tot - pag)}</td><td class="n"><b>${fmtPesos(tot)}</b></td><td></td></tr></tbody></table></div>`;
+  gid("dlg-obra-comp").showModal();
 }
 
 /* ---------------- ficha de un comprobante ---------------- */
