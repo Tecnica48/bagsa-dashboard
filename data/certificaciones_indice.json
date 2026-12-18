@@ -1,6 +1,6 @@
 {
- "generatedAt": "09/12/2026",
- "generatedTime": "13:54",
+ "generatedAt": "18/12/2026",
+ "generatedTime": "10:11",
  "reglas": {
   "antiguoDias": 120,
   "demoraFactor": 1.5
@@ -7915,6 +7915,48 @@
    "factura": "FA A 00002-00000764 por $ 100.872.676,50 IVA incluido. –",
    "poliza": "Póliza de seguro de caución de TUTELAR n.º 183.143 en garantía de sustitución de fondo de reparo. –",
    "obs": "16-11 se envio la documentacion del personal a rrhh bagsa/ 17-11 observacion pero se devolvio el mail a rrhh bagsa(ractificar/rectificar comentarios)/18-11 se reenvia comentarios con documentacíon a la contratista, responde contratista y lo tiene rrhh bagsa mismo día/ 18-11 Validacion del Personal por rrhh Bagsa."
+  },
+  {
+   "id": 371,
+   "obraKey": "ANCHORENA",
+   "obra": "Anchorena",
+   "empresa": "VTS CONSTRUCCIONES S.R.L.",
+   "tema": "Certificado Nº 2 con redet I",
+   "label": "Cert. 2",
+   "tipo": "certificado",
+   "n": 2,
+   "redet": 1,
+   "pct": null,
+   "monto": 41798587.43,
+   "acta": "2026-12-10",
+   "envio": "2026-12-11",
+   "entrada": "2026-12-16",
+   "tesoreria": "2026-12-16",
+   "pago": null,
+   "factura": "FA 0002-00000768 por $ 41.798.587,43 IVA incluido. –",
+   "poliza": "Póliza de seguro de caución de TUTELAR n.º 187.134 en garantía de sustitución de fondo de reparo. –",
+   "obs": "no lleva validacion de personal, no se certifico items que refiere a personal."
+  },
+  {
+   "id": 372,
+   "obraKey": "MECHITA",
+   "obra": "Mechita",
+   "empresa": "VTS CONSTRUCCIONES S.R.L.",
+   "tema": "Certificado Nº 22 con redet VII",
+   "label": "Cert. 22",
+   "tipo": "certificado",
+   "n": 22,
+   "redet": 7,
+   "pct": null,
+   "monto": 62741944.4,
+   "acta": "2026-12-10",
+   "envio": "2026-12-14",
+   "entrada": null,
+   "tesoreria": null,
+   "pago": null,
+   "factura": "FA A 00002-00000767 por $ 62.741.944,40 IVA incluido. –",
+   "poliza": "Póliza de seguro de caución de TUTELAR n.º 187.129 en garantía de sustitución de fondo de reparo. –",
+   "obs": null
   }
  ],
  "avisos": [
@@ -8048,6 +8090,18 @@
   }
  ],
  "pendientes": [
+  {
+   "obraKey": "ANCHORENA",
+   "obra": "Anchorena",
+   "empresa": "VTS CONSTRUCCIONES S.R.L",
+   "tipo": "ajuste",
+   "redet": 2,
+   "label": "Ajuste II",
+   "tema": "AJUSTE II por Redet. II (cálculo hecho)",
+   "monto": 17488136.8,
+   "fechaCaratula": null,
+   "idSeguimiento": null
+  },
   {
    "obraKey": "CHASCOMUS",
    "obra": "Chascomús",
