@@ -1,6 +1,6 @@
 {
  "generatedAt": "18/12/2026",
- "generatedTime": "10:11",
+ "generatedTime": "12:51",
  "obra": {
   "clave": "chascomus",
   "nombre": "Chascomus",
@@ -13,6 +13,7 @@
   "fechaContrato": "2026-07-29",
   "anticipoPct": 0.3,
   "montoVigente": 970000000.02,
+  "montoActualizado": 970000000.02,
   "redetVigente": 0
  },
  "kpis": {
@@ -179,15 +180,15 @@
    ],
    "mesOferta": "2026-04-01",
    "avanceFisico": 0.1427,
-   "plazoEjecutado": "120 días"
+   "plazoEjecutado": "días"
   },
   "dolar": {
    "incrementoObra": 0.1097,
-   "variacion": 1.066667,
+   "variacion": 0.0,
    "desde": "2026-07-29",
-   "hasta": "2026-11-10",
+   "hasta": null,
    "valorDesde": 1500.0,
-   "valorHasta": 1600.0
+   "valorHasta": 0.0
   },
   "incrementoResumen": 106409128.63,
   "montoTotalResumen": 1076409128.66
