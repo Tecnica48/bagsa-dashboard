@@ -1,6 +1,6 @@
 {
- "generatedAt": "16/12/2026",
- "generatedTime": "15:09",
+ "generatedAt": "18/12/2026",
+ "generatedTime": "10:06",
  "obra": {
   "clave": "mechita",
   "nombre": "Mechita",
@@ -31,7 +31,7 @@
   "cuadro": [
    {
     "clave": "abonadoDescAnticipos",
-    "acumulado": 4298027388.52,
+    "acumulado": 4371900157.38,
     "faltante": null
    },
    {
@@ -46,13 +46,13 @@
    },
    {
     "clave": "abonadoConAF",
-    "acumulado": 5909353146.64,
+    "acumulado": 5983225915.5,
     "faltante": 0.0
    },
    {
     "clave": "abonadoMasSaldo",
     "acumulado": null,
-    "faltante": 5983898114.13
+    "faltante": 5983225915.5
    },
    {
     "clave": "montoVigente",
@@ -62,7 +62,7 @@
    {
     "clave": "difAbonadoVsMonto",
     "acumulado": null,
-    "faltante": 162628719.24
+    "faltante": 163300917.88
    },
    {
     "clave": "pctObra",
@@ -92,7 +92,7 @@
     "dif": 1037955134.18,
     "anticipo": 1778274778.37,
     "fondo": 296379129.73,
-    "neto": 4027521411.36
+    "neto": 4101394180.21
    },
    "ajustes": {
     "ajuste": 386437110.24,
@@ -326,11 +326,11 @@
    "economica": [
     {
      "item": "ABONADO A LA FECHA PRECIOS ULTIMA REDETERMINACION APROBADA ( INCLUYE AJUSTES) , DESCONTADO ANTICIPOS",
-     "valor": 4298027388.522629
+     "valor": 4371900157.381022
     },
     {
      "item": "ABONADO A LA FECHA PRECIOS ULTIMA REDETERMINACION APROBADA ( INCLUYE AJUSTES), INCLUIDO ANTICIPOS FINANCIEROS",
-     "valor": 5909353146.644323
+     "valor": 5983225915.502717
     },
     {
      "item": "SALDO DE OBRA A PRECIOS DE LA ULTIMA REDETERMINACION APROBADA",
@@ -338,11 +338,11 @@
     },
     {
      "item": "MONTO TOTAL DE OBRA COMO SUMA DE CONTRATO MAS REDETERMINACIONES PAGADAS EN CADA TRAMO (REAL)",
-     "valor": 5909353146.644323
+     "valor": 5983225915.502717
     },
     {
      "item": "PORCENTAJE DE AVANCE FINANCIERO A PRECIOS DE CONTRATO",
-     "valor": 0.98546
+     "valor": 0.985399
     },
     {
      "item": "MONTO DE CONTRATO ACTUALIZADO A PRECIOS DE LA ULTIMA REDETERMINACION APROBADA",
@@ -363,7 +363,7 @@
    ],
    "mesOferta": "2024-11-01",
    "usuarios": 796.0,
-   "avanceFisico": 0.979228,
+   "avanceFisico": null,
    "plazoEjecutado": "720 dias"
   },
   "dolar": {
