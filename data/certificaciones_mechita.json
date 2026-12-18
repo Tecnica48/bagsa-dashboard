@@ -1,6 +1,6 @@
 {
  "generatedAt": "18/12/2026",
- "generatedTime": "10:11",
+ "generatedTime": "12:51",
  "obra": {
   "clave": "mechita",
   "nombre": "Mechita",
@@ -13,17 +13,18 @@
   "fechaContrato": "2024-12-30",
   "anticipoPct": 0.3,
   "montoVigente": 6146526833.38,
+  "montoActualizado": 7517305684.22,
   "redetVigente": 7
  },
  "kpis": {
-  "pctAvance": 0.956966,
-  "ultimoCert": 22,
-  "ultimoCertFecha": "2026-12-11",
-  "certificadoPreciosVigentes": 6314019704.79,
-  "certificadoPreciosContrato": 4889627460.38,
-  "netoCertificado": 5909353146.65,
+  "pctAvance": 0.94099,
+  "ultimoCert": 21,
+  "ultimoCertFecha": "2026-11-10",
+  "certificadoPreciosVigentes": 6050407777.32,
+  "certificadoPreciosContrato": 4699107341.91,
+  "netoCertificado": 5846611202.25,
   "pagado": 5745738525.74,
-  "porCobrar": 163614620.91,
+  "porCobrar": 100872676.51,
   "anticipoDescontado": 1942119547.41,
   "anticipoAprobado": 1943657603.68
  },
@@ -31,28 +32,28 @@
   "cuadro": [
    {
     "clave": "abonadoDescAnticipos",
-    "acumulado": 4371900157.38,
+    "acumulado": 4235285444.13,
     "faltante": null
    },
    {
     "clave": "certContrato",
-    "acumulado": 4889627460.38,
-    "faltante": 104163660.62
+    "acumulado": 4699107341.91,
+    "faltante": 294683779.09
    },
    {
     "clave": "certVigente",
-    "acumulado": 6314019704.79,
-    "faltante": 164838974.15
+    "acumulado": 6050407777.32,
+    "faltante": 428450901.61
    },
    {
     "clave": "abonadoConAF",
-    "acumulado": 5983225915.5,
-    "faltante": 0.0
+    "acumulado": 5846611202.25,
+    "faltante": 131760759.64
    },
    {
     "clave": "abonadoMasSaldo",
     "acumulado": null,
-    "faltante": 5983225915.5
+    "faltante": 5978371961.89
    },
    {
     "clave": "montoVigente",
@@ -62,12 +63,12 @@
    {
     "clave": "difAbonadoVsMonto",
     "acumulado": null,
-    "faltante": 163300917.88
+    "faltante": 168154871.49
    },
    {
     "clave": "pctObra",
-    "acumulado": 0.9791,
-    "faltante": 0.0209
+    "acumulado": 0.941,
+    "faltante": 0.059
    },
    {
     "clave": "anticipoDescontado",
@@ -87,12 +88,12 @@
   ],
   "totalesColumnas": {
    "certificados": {
-    "base": 4889627460.38,
-    "conRedet": 5927582594.55,
-    "dif": 1037955134.18,
-    "anticipo": 1778274778.37,
-    "fondo": 296379129.73,
-    "neto": 4101394180.21
+    "base": 4699107341.91,
+    "conRedet": 5663970667.09,
+    "dif": 964863325.18,
+    "anticipo": 1699191200.13,
+    "fondo": 283198533.35,
+    "neto": 3964779466.96
    },
    "ajustes": {
     "ajuste": 386437110.24,
@@ -300,49 +301,49 @@
    "infraInstalada": [
     {
      "item": "CAÑERIA DE POLIETILENO INSTALADA (m)",
-     "valor": 19801.26
+     "valor": 19648.26
     },
     {
      "item": "CAÑERIAS DE ACERO Ø2\" INSTALADA (m)",
-     "valor": 1.0
+     "valor": 0.9
     },
     {
      "item": "CAÑERIAS DE ACERO Ø3\" INSTALADA (m)",
-     "valor": 19384.39875
+     "valor": 19306.87875
     },
     {
      "item": "EMED TGS % DE AVANCE",
-     "valor": 1.0
+     "valor": 0.929715
     },
     {
      "item": "ERP 70/25 % DE AVANCE",
-     "valor": 1.0
+     "valor": 0.965975
     },
     {
      "item": "ERP 25/1,5 % DE AVANCE",
-     "valor": 1.0
+     "valor": 0.9545
     }
    ],
    "economica": [
     {
      "item": "ABONADO A LA FECHA PRECIOS ULTIMA REDETERMINACION APROBADA ( INCLUYE AJUSTES) , DESCONTADO ANTICIPOS",
-     "valor": 4371900157.381022
+     "valor": 4235285444.126956
     },
     {
      "item": "ABONADO A LA FECHA PRECIOS ULTIMA REDETERMINACION APROBADA ( INCLUYE AJUSTES), INCLUIDO ANTICIPOS FINANCIEROS",
-     "valor": 5983225915.502717
+     "valor": 5846611202.248651
     },
     {
      "item": "SALDO DE OBRA A PRECIOS DE LA ULTIMA REDETERMINACION APROBADA",
-     "valor": 0.0
+     "valor": 131760759.643383
     },
     {
      "item": "MONTO TOTAL DE OBRA COMO SUMA DE CONTRATO MAS REDETERMINACIONES PAGADAS EN CADA TRAMO (REAL)",
-     "valor": 5983225915.502717
+     "valor": 5978371961.892033
     },
     {
      "item": "PORCENTAJE DE AVANCE FINANCIERO A PRECIOS DE CONTRATO",
-     "valor": 0.985399
+     "valor": 0.958693
     },
     {
      "item": "MONTO DE CONTRATO ACTUALIZADO A PRECIOS DE LA ULTIMA REDETERMINACION APROBADA",
@@ -363,16 +364,16 @@
    ],
    "mesOferta": "2024-11-01",
    "usuarios": 796.0,
-   "avanceFisico": 0.979141,
-   "plazoEjecutado": "720 dias"
+   "avanceFisico": 0.94099,
+   "plazoEjecutado": "609 dias"
   },
   "dolar": {
    "incrementoObra": 0.230834,
-   "variacion": 1.572447,
+   "variacion": 1.43943,
    "desde": "2024-12-30",
-   "hasta": "2026-12-11",
+   "hasta": "2026-08-01",
    "valorDesde": 1052.5,
-   "valorHasta": 1655.0
+   "valorHasta": 1515.0
   },
   "incrementoResumen": 1152735712.38,
   "montoTotalResumen": 6146526833.38
@@ -692,21 +693,6 @@
    "acumConRedet": 5663970667.09,
    "pct": 0.019981,
    "pctAcum": 0.94099
-  },
-  {
-   "n": 22,
-   "redet": 7,
-   "fecha": "2026-12-11",
-   "mes": "2026-11",
-   "base": 79781585.97,
-   "conRedet": 118202777.71,
-   "difRedet": 38421191.74,
-   "anticipoDesc": 35460833.31,
-   "polizaCaucion": 5910138.89,
-   "neto": 62741944.4,
-   "acumConRedet": 5782173444.79,
-   "pct": 0.015976,
-   "pctAcum": 0.956966
   }
  ],
  "anticipos": [
@@ -1080,12 +1066,6 @@
     "mes": "2026-10",
     "pct": 0.019981,
     "pctAcum": 0.94099
-   },
-   {
-    "n": 22,
-    "mes": "2026-11",
-    "pct": 0.015976,
-    "pctAcum": 0.956966
    }
   ],
   "plan": [
@@ -1198,12 +1178,12 @@
    "precioVigente": 47400.72,
    "totalVigente": 576392755.2,
    "peso": 0.090496,
-   "pctAcum": 0.919745,
-   "cantAcum": 11184.1,
-   "saldoCant": 975.9,
-   "noSeEjecutaCant": 975.9,
-   "saldoMonto": 46258362.65,
-   "noSeEjecutaMonto": 46258362.65
+   "pctAcum": 0.907163,
+   "cantAcum": 11031.1,
+   "saldoCant": 1128.9,
+   "noSeEjecutaCant": 928.9,
+   "saldoMonto": 53510672.81,
+   "noSeEjecutaMonto": 44030528.81
   },
   {
    "codigo": "1b",
@@ -1283,12 +1263,12 @@
    "precioVigente": 15446.59,
    "totalVigente": 30893180.0,
    "peso": 0.004961,
-   "pctAcum": 0.4,
-   "cantAcum": 800.0,
-   "saldoCant": 1200.0,
-   "noSeEjecutaCant": 1200.0,
-   "saldoMonto": 18535908.0,
-   "noSeEjecutaMonto": 18535908.0
+   "pctAcum": 0.0,
+   "cantAcum": 0.0,
+   "saldoCant": 2000.0,
+   "noSeEjecutaCant": 1350.0,
+   "saldoMonto": 30893180.0,
+   "noSeEjecutaMonto": 20852896.5
   },
   {
    "codigo": "2b",
@@ -1300,12 +1280,12 @@
    "precioVigente": 24714.55,
    "totalVigente": 49429100.0,
    "peso": 0.007938,
-   "pctAcum": 0.325,
-   "cantAcum": 650.0,
-   "saldoCant": 1350.0,
-   "noSeEjecutaCant": 1350.0,
-   "saldoMonto": 33364642.5,
-   "noSeEjecutaMonto": 33364642.5
+   "pctAcum": 0.0,
+   "cantAcum": 0.0,
+   "saldoCant": 2000.0,
+   "noSeEjecutaCant": 1200.0,
+   "saldoMonto": 49429100.0,
+   "noSeEjecutaMonto": 29657460.0
   },
   {
    "codigo": "3a",
@@ -1351,12 +1331,12 @@
    "precioVigente": 542989.27,
    "totalVigente": 5429892.7,
    "peso": 0.000868,
-   "pctAcum": 0.3,
-   "cantAcum": 3.0,
-   "saldoCant": 7.0,
-   "noSeEjecutaCant": 7.0,
-   "saldoMonto": 3800924.89,
-   "noSeEjecutaMonto": 3800924.89
+   "pctAcum": 0.0,
+   "cantAcum": 0.0,
+   "saldoCant": 10.0,
+   "noSeEjecutaCant": 0.0,
+   "saldoMonto": 5429892.7,
+   "noSeEjecutaMonto": 0.0
   },
   {
    "codigo": "5a",
@@ -1385,11 +1365,11 @@
    "precioVigente": 12395070.9,
    "totalVigente": 12395070.9,
    "peso": 0.002208,
-   "pctAcum": 1.0,
-   "cantAcum": 1.0,
-   "saldoCant": 0.0,
+   "pctAcum": 0.95,
+   "cantAcum": 0.95,
+   "saldoCant": 0.05,
    "noSeEjecutaCant": 0.0,
-   "saldoMonto": 0.0,
+   "saldoMonto": 619753.54,
    "noSeEjecutaMonto": 0.0
   },
   {
@@ -1402,11 +1382,11 @@
    "precioVigente": 9201361.74,
    "totalVigente": 27604085.22,
    "peso": 0.004763,
-   "pctAcum": 1.0,
-   "cantAcum": 3.0,
-   "saldoCant": -0.0,
+   "pctAcum": 0.966667,
+   "cantAcum": 2.9,
+   "saldoCant": 0.1,
    "noSeEjecutaCant": 0.0,
-   "saldoMonto": -0.0,
+   "saldoMonto": 920136.17,
    "noSeEjecutaMonto": 0.0
   },
   {
@@ -1419,11 +1399,11 @@
    "precioVigente": 8194962.79,
    "totalVigente": 8194962.79,
    "peso": 0.001414,
-   "pctAcum": 1.0,
-   "cantAcum": 1.0,
-   "saldoCant": 0.0,
+   "pctAcum": 0.95,
+   "cantAcum": 0.95,
+   "saldoCant": 0.05,
    "noSeEjecutaCant": 0.0,
-   "saldoMonto": 0.0,
+   "saldoMonto": 409748.14,
    "noSeEjecutaMonto": 0.0
   },
   {
@@ -1436,11 +1416,11 @@
    "precioVigente": 389256561.93,
    "totalVigente": 389256561.93,
    "peso": 0.064499,
-   "pctAcum": 1.0,
-   "cantAcum": 1.0,
-   "saldoCant": 0.0,
+   "pctAcum": 0.9,
+   "cantAcum": 0.9,
+   "saldoCant": 0.1,
    "noSeEjecutaCant": 0.0,
-   "saldoMonto": 0.0,
+   "saldoMonto": 38925656.19,
    "noSeEjecutaMonto": 0.0
   },
   {
@@ -1453,12 +1433,12 @@
    "precioVigente": 144393.22,
    "totalVigente": 2815667790.0,
    "peso": 0.461003,
-   "pctAcum": 0.994072,
-   "cantAcum": 19384.39875,
-   "saldoCant": 115.60125,
-   "noSeEjecutaCant": 115.60125,
-   "saldoMonto": 16692036.72,
-   "noSeEjecutaMonto": 16692036.72
+   "pctAcum": 0.990096,
+   "cantAcum": 19306.87875,
+   "saldoCant": 193.12125,
+   "noSeEjecutaCant": 193.12125,
+   "saldoMonto": 27885399.14,
+   "noSeEjecutaMonto": 27885399.14
   },
   {
    "codigo": "8",
@@ -1470,11 +1450,11 @@
    "precioVigente": 489655037.45,
    "totalVigente": 489655037.45,
    "peso": 0.086825,
-   "pctAcum": 1.0,
-   "cantAcum": 1.0,
-   "saldoCant": 0.0,
+   "pctAcum": 0.929715,
+   "cantAcum": 0.929715,
+   "saldoCant": 0.070285,
    "noSeEjecutaCant": 0.0,
-   "saldoMonto": 0.0,
+   "saldoMonto": 34415404.31,
    "noSeEjecutaMonto": 0.0
   },
   {
@@ -1487,11 +1467,11 @@
    "precioVigente": 391587813.54,
    "totalVigente": 391587813.54,
    "peso": 0.06822,
-   "pctAcum": 1.0,
-   "cantAcum": 1.0,
-   "saldoCant": 0.0,
+   "pctAcum": 0.965975,
+   "cantAcum": 0.965975,
+   "saldoCant": 0.034025,
    "noSeEjecutaCant": 0.0,
-   "saldoMonto": 0.0,
+   "saldoMonto": 13323775.36,
    "noSeEjecutaMonto": 0.0
   },
   {
@@ -1504,11 +1484,11 @@
    "precioVigente": 274036855.82,
    "totalVigente": 274036855.82,
    "peso": 0.044653,
-   "pctAcum": 1.0,
-   "cantAcum": 1.0,
-   "saldoCant": 0.0,
+   "pctAcum": 0.9545,
+   "cantAcum": 0.9545,
+   "saldoCant": 0.0455,
    "noSeEjecutaCant": 0.0,
-   "saldoMonto": 0.0,
+   "saldoMonto": 12468676.94,
    "noSeEjecutaMonto": 0.0
   },
   {
@@ -1521,11 +1501,11 @@
    "precioVigente": 5332680.91,
    "totalVigente": 5332680.91,
    "peso": 0.000769,
-   "pctAcum": 1.0,
-   "cantAcum": 1.0,
-   "saldoCant": 0.0,
+   "pctAcum": 0.0,
+   "cantAcum": 0.0,
+   "saldoCant": 1.0,
    "noSeEjecutaCant": 0.0,
-   "saldoMonto": 0.0,
+   "saldoMonto": 5332680.91,
    "noSeEjecutaMonto": 0.0
   },
   {
@@ -1538,12 +1518,12 @@
    "precioVigente": 2924.38,
    "totalVigente": 57025410.0,
    "peso": 0.008224,
-   "pctAcum": 0.994072,
-   "cantAcum": 19384.4,
-   "saldoCant": 115.6,
-   "noSeEjecutaCant": 115.6,
-   "saldoMonto": 338058.33,
-   "noSeEjecutaMonto": 338058.33
+   "pctAcum": 0.973041,
+   "cantAcum": 18974.3,
+   "saldoCant": 525.7,
+   "noSeEjecutaCant": 193.0,
+   "saldoMonto": 1537346.57,
+   "noSeEjecutaMonto": 564405.34
   },
   {
    "codigo": "11c",
@@ -1555,12 +1535,12 @@
    "precioVigente": 436.92,
    "totalVigente": 9022398.0,
    "peso": 0.001301,
-   "pctAcum": 0.95149,
-   "cantAcum": 19648.26,
-   "saldoCant": 1001.74,
-   "noSeEjecutaCant": 1001.74,
-   "saldoMonto": 437680.24,
-   "noSeEjecutaMonto": 437680.24
+   "pctAcum": 0.484262,
+   "cantAcum": 10000.0,
+   "saldoCant": 10650.0,
+   "noSeEjecutaCant": 819.04,
+   "saldoMonto": 4653198.0,
+   "noSeEjecutaMonto": 357854.96
   },
   {
    "codigo": "12",
@@ -1572,11 +1552,11 @@
    "precioVigente": 51192246.73,
    "totalVigente": 51192246.73,
    "peso": 0.011659,
-   "pctAcum": 1.0,
-   "cantAcum": 1.0,
-   "saldoCant": 0.0,
+   "pctAcum": 0.1,
+   "cantAcum": 0.1,
+   "saldoCant": 0.9,
    "noSeEjecutaCant": 0.0,
-   "saldoMonto": 0.0,
+   "saldoMonto": 46073022.06,
    "noSeEjecutaMonto": 0.0
   },
   {
@@ -1606,11 +1586,11 @@
    "precioVigente": 3026635.44,
    "totalVigente": 3026635.44,
    "peso": 0.000496,
-   "pctAcum": 1.0,
-   "cantAcum": 1.0,
-   "saldoCant": -0.0,
+   "pctAcum": 0.96,
+   "cantAcum": 0.96,
+   "saldoCant": 0.04,
    "noSeEjecutaCant": 0.0,
-   "saldoMonto": -0.0,
+   "saldoMonto": 121065.42,
    "noSeEjecutaMonto": 0.0
   },
   {
@@ -1640,11 +1620,11 @@
    "precioVigente": 1937355.72,
    "totalVigente": 1937355.72,
    "peso": 0.000447,
-   "pctAcum": 1.0,
-   "cantAcum": 1.0,
-   "saldoCant": 0.0,
+   "pctAcum": 0.6,
+   "cantAcum": 0.6,
+   "saldoCant": 0.4,
    "noSeEjecutaCant": 0.0,
-   "saldoMonto": 0.0,
+   "saldoMonto": 774942.29,
    "noSeEjecutaMonto": 0.0
   },
   {
@@ -1657,11 +1637,11 @@
    "precioVigente": 5644664.33,
    "totalVigente": 5644664.33,
    "peso": 0.000868,
-   "pctAcum": 1.0,
-   "cantAcum": 1.0,
-   "saldoCant": 0.0,
+   "pctAcum": 0.0,
+   "cantAcum": 0.0,
+   "saldoCant": 1.0,
    "noSeEjecutaCant": 0.0,
-   "saldoMonto": 0.0,
+   "saldoMonto": 5644664.33,
    "noSeEjecutaMonto": 0.0
   }
  ],
@@ -1673,12 +1653,12 @@
     {
      "nombre": "Civil",
      "peso": 0.15,
-     "avance": 0.9925,
+     "avance": 0.9625,
      "tareas": [
       {
        "tarea": "Plateas",
        "peso": 0.3,
-       "avance": 1.0
+       "avance": 0.9
       },
       {
        "tarea": "Caminos",
@@ -1695,17 +1675,17 @@
     {
      "nombre": "Mecánica",
      "peso": 0.7,
-     "avance": 0.995,
+     "avance": 0.9612,
      "tareas": []
     },
     {
      "nombre": "Eléctrica",
      "peso": 0.15,
-     "avance": 0.95,
+     "avance": 0.75,
      "tareas": []
     }
    ],
-   "total": 0.987875
+   "total": 0.929715
   },
   {
    "codigo": "9",
@@ -1714,7 +1694,7 @@
     {
      "nombre": "Civil",
      "peso": 0.15,
-     "avance": 0.9925,
+     "avance": 0.9815,
      "tareas": [
       {
        "tarea": "Plateas",
@@ -1724,7 +1704,7 @@
       {
        "tarea": "Caminos y muros",
        "peso": 0.55,
-       "avance": 1.0
+       "avance": 0.98
       },
       {
        "tarea": "Alambrados",
@@ -1736,17 +1716,17 @@
     {
      "nombre": "Mecánica",
      "peso": 0.7,
-     "avance": 1.0,
+     "avance": 0.9875,
      "tareas": []
     },
     {
      "nombre": "Eléctrica",
      "peso": 0.15,
-     "avance": 0.97,
+     "avance": 0.85,
      "tareas": []
     }
    ],
-   "total": 0.994375
+   "total": 0.965975
   },
   {
    "codigo": "10",
@@ -1755,7 +1735,7 @@
     {
      "nombre": "Civil",
      "peso": 0.25,
-     "avance": 1.0,
+     "avance": 0.98,
      "tareas": [
       {
        "tarea": "Plateas, veredas y bases",
@@ -1770,24 +1750,24 @@
       {
        "tarea": "Camaras",
        "peso": 0.2,
-       "avance": 1.0
+       "avance": 0.9
       }
      ]
     },
     {
      "nombre": "Mecánica",
      "peso": 0.6,
-     "avance": 1.0,
+     "avance": 0.97,
      "tareas": []
     },
     {
      "nombre": "Eléctrica",
      "peso": 0.15,
-     "avance": 1.0,
+     "avance": 0.85,
      "tareas": []
     }
    ],
-   "total": 1.0
+   "total": 0.9545
   }
  ],
  "tramites": [
@@ -2390,26 +2370,6 @@
    "factura": "FA A 00002-00000764 por $ 100.872.676,50 IVA incluido. –",
    "poliza": "Póliza de seguro de caución de TUTELAR n.º 183.143 en garantía de sustitución de fondo de reparo. –",
    "obs": "16-11 se envio la documentacion del personal a rrhh bagsa/ 17-11 observacion pero se devolvio el mail a rrhh bagsa(ractificar/rectificar comentarios)/18-11 se reenvia comentarios con documentacíon a la contratista, responde contratista y lo tiene rrhh bagsa mismo día/ 18-11 Validacion del Personal por rrhh Bagsa."
-  },
-  {
-   "nombre": "Certificado Nº 22",
-   "tipo": "certificado",
-   "n": 22,
-   "redet": 7,
-   "tema": "Certificado Nº 22 con redet VII",
-   "monto": 62741944.4,
-   "fechaCert": "2026-12-11",
-   "acta": "2026-12-10",
-   "envio": "2026-12-14",
-   "entrada": null,
-   "tesoreria": null,
-   "pago": null,
-   "estado": "Enviado al contratista",
-   "pagoEstimado": "2027-01-25",
-   "diasCertAPago": null,
-   "factura": "FA A 00002-00000767 por $ 62.741.944,40 IVA incluido. –",
-   "poliza": "Póliza de seguro de caución de TUTELAR n.º 187.129 en garantía de sustitución de fondo de reparo. –",
-   "obs": null
   }
  ],
  "otrosPagos": [
@@ -2457,17 +2417,17 @@
   }
  ],
  "proyeccion": {
-  "saldoPct": 0.043034,
-  "ritmoReciente": 0.01791,
+  "saldoPct": 0.05901,
+  "ritmoReciente": 0.023002,
   "ritmoRecienteCerts": [
+   19,
    20,
-   21,
-   22
+   21
   ],
-  "ultimoMes": "2026-11",
+  "ultimoMes": "2026-10",
   "finContractual": "2026-07-23",
-  "saldoObraConIva": 159712119.91,
-  "saldoObraAPagar": 0.0,
+  "saldoObraConIva": 423324047.38,
+  "saldoObraAPagar": 131760759.64,
   "diasMedianosAPago": {
    "acta": 44,
    "envio": 42,
