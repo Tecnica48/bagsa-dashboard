@@ -1,6 +1,6 @@
 {
  "generatedAt": "18/12/2026",
- "generatedTime": "10:11",
+ "generatedTime": "12:51",
  "obra": {
   "clave": "anchorena",
   "nombre": "Juan Anchorena-Urquiza",
@@ -13,17 +13,18 @@
   "fechaContrato": "2026-06-16",
   "anticipoPct": 0.3,
   "montoVigente": 3363397891.24,
-  "redetVigente": 1
+  "montoActualizado": 3363397891.24,
+  "redetVigente": 0
  },
  "kpis": {
-  "pctAvance": 0.173507,
-  "ultimoCert": 2,
-  "ultimoCertFecha": "2026-12-11",
-  "certificadoPreciosVigentes": 576572763.41,
-  "certificadoPreciosContrato": 520315748.77,
-  "netoCertificado": 1268107816.93,
+  "pctAvance": 0.155615,
+  "ultimoCert": 1,
+  "ultimoCertFecha": "2026-08-06",
+  "certificadoPreciosVigentes": 516860495.65,
+  "certificadoPreciosContrato": 466662086.43,
+  "netoCertificado": 1226309229.5,
   "pagado": 1226309229.5,
-  "porCobrar": 186311072.26,
+  "porCobrar": 144512484.83,
   "anticipoDescontado": 1009019367.37,
   "anticipoAprobado": 1009019367.37
  },
@@ -31,23 +32,23 @@
   "cuadro": [
    {
     "clave": "abonadoDescAnticipos",
-    "acumulado": 403600934.39,
+    "acumulado": 361802346.96,
     "faltante": null
    },
    {
     "clave": "certContrato",
-    "acumulado": 520315748.77,
-    "faltante": 2478503481.23
+    "acumulado": 466662086.43,
+    "faltante": 2532157143.57
    },
    {
     "clave": "certVigente",
-    "acumulado": 576572763.41,
-    "faltante": 2786825127.83
+    "acumulado": 516860495.65,
+    "faltante": 2846537395.59
    },
    {
     "clave": "abonadoConAF",
-    "acumulado": 1412620301.76,
-    "faltante": 1950777589.48
+    "acumulado": 1370821714.33,
+    "faltante": 1992576176.91
    },
    {
     "clave": "abonadoMasSaldo",
@@ -66,8 +67,8 @@
    },
    {
     "clave": "pctObra",
-    "acumulado": 0.1735,
-    "faltante": 0.8265
+    "acumulado": 0.1556,
+    "faltante": 0.8444
    },
    {
     "clave": "anticipoDescontado",
@@ -87,12 +88,12 @@
   ],
   "totalesColumnas": {
    "certificados": {
-    "base": 520315748.77,
-    "conRedet": 526374354.18,
-    "dif": 6058605.41,
-    "anticipo": 157912306.25,
-    "fondo": 26318717.71,
-    "neto": 368462047.93
+    "base": 466662086.43,
+    "conRedet": 466662086.43,
+    "dif": 0.0,
+    "anticipo": 139998625.93,
+    "fondo": 23333104.32,
+    "neto": 326663460.5
    },
    "ajustes": {
     "ajuste": 50198409.23,
@@ -124,27 +125,6 @@
     "respuesta": "10/09/2026 memo 164/26 para legales luego adm y finanzas",
     "fRespuesta": "2026-09-10",
     "montoUsado": 364578661.24
-   },
-   {
-    "n": 2,
-    "mesSalto": "2026-10-01",
-    "monto": 149273987.68,
-    "saldoObra": 0.844385,
-    "coefResumen": 0.8,
-    "variacion": 0.052444,
-    "aplicadoResumen": 119419190.14,
-    "entradaLegales": "2026-11-30",
-    "vencimiento": "2027-02-11",
-    "aprobacion": null,
-    "diasVsVencimiento": -46429.0,
-    "periodo": "Julio -26 a Octubre-26 (descarga índices oct-26)",
-    "montoTotal": 149273987.68,
-    "descTotal": 119419190.14,
-    "providencia": "30/11/2026 entra de legales para su análisis",
-    "fProvidencia": "2026-11-30",
-    "respuesta": "14/12/2026 memo 235/26 para legales luego adm y finanzas",
-    "fRespuesta": "2026-12-14",
-    "montoUsado": 149273987.68
    }
   ],
   "general": {
@@ -179,15 +159,15 @@
    "economica": [
     {
      "item": "ABONADO A LA FECHA PRECIOS ULTIMA REDETERMINACION APROBADA ( INCLUYE AJUSTES) , DESCONTADO ANTICIPOS",
-     "valor": 403600934.386025
+     "valor": 361802346.957798
     },
     {
      "item": "ABONADO A LA FECHA PRECIOS ULTIMA REDETERMINACION APROBADA ( INCLUYE AJUSTES), INCLUIDO ANTICIPOS FINANCIEROS",
-     "valor": 1412620301.758045
+     "valor": 1370821714.329818
     },
     {
      "item": "SALDO DE OBRA A PRECIOS DE LA ULTIMA REDETERMINACION APROBADA",
-     "valor": 1950777589.482023
+     "valor": 1992576176.910249
     },
     {
      "item": "MONTO TOTAL DE OBRA COMO SUMA DE CONTRATO MAS REDETERMINACIONES PAGADAS EN CADA TRAMO (REAL)",
@@ -195,7 +175,7 @@
     },
     {
      "item": "PORCENTAJE DE AVANCE FINANCIERO A PRECIOS DE CONTRATO",
-     "valor": 0.421455
+     "valor": 0.408931
     },
     {
      "item": "MONTO DE CONTRATO ACTUALIZADO A PRECIOS DE LA ULTIMA REDETERMINACION APROBADA",
@@ -215,19 +195,19 @@
     }
    ],
    "mesOferta": "2026-03-01",
-   "avanceFisico": 0.173507,
-   "plazoEjecutado": "180 días"
+   "avanceFisico": 0.155615,
+   "plazoEjecutado": "30 días"
   },
   "dolar": {
-   "incrementoObra": 0.161396,
-   "variacion": 1.118243,
+   "incrementoObra": 0.121574,
+   "variacion": 1.013514,
    "desde": "2026-06-16",
-   "hasta": "2026-12-11",
+   "hasta": "2026-07-01",
    "valorDesde": 1480.0,
-   "valorHasta": 1655.0
+   "valorHasta": 1500.0
   },
-  "incrementoResumen": 483997851.38,
-  "montoTotalResumen": 3482817081.38
+  "incrementoResumen": 364578661.24,
+  "montoTotalResumen": 3363397891.24
  },
  "certificados": [
   {
@@ -244,21 +224,6 @@
    "acumConRedet": 466662086.43,
    "pct": 0.155615,
    "pctAcum": 0.155615
-  },
-  {
-   "n": 2,
-   "redet": 1,
-   "fecha": "2026-12-11",
-   "mes": "2026-11",
-   "base": 53653662.34,
-   "conRedet": 59712267.75,
-   "difRedet": 6058605.41,
-   "anticipoDesc": 17913680.33,
-   "polizaCaucion": 2985613.39,
-   "neto": 41798587.43,
-   "acumConRedet": 526374354.18,
-   "pct": 0.017892,
-   "pctAcum": 0.173507
   }
  ],
  "anticipos": [
@@ -283,13 +248,6 @@
    "importe": 50198409.23,
    "anticipo": 15059522.77,
    "neto": 144512484.83
-  },
-  {
-   "n": 2,
-   "fecha": null,
-   "importe": 3658197.2,
-   "anticipo": 1097459.16,
-   "neto": 17488136.8
   }
  ],
  "redeterminaciones": [
@@ -298,13 +256,6 @@
    "mesSalto": "2026-06-16",
    "monto": 2998819230.0,
    "primerCert": 1,
-   "ajuste": null
-  },
-  {
-   "redet": 1,
-   "mesSalto": "2026-07-01",
-   "monto": 3363397891.24,
-   "primerCert": 2,
    "ajuste": null
   }
  ],
@@ -315,12 +266,6 @@
     "mes": "2026-07",
     "pct": 0.155615,
     "pctAcum": 0.155615
-   },
-   {
-    "n": 2,
-    "mes": "2026-11",
-    "pct": 0.017892,
-    "pctAcum": 0.173507
    }
   ],
   "plan": [
@@ -792,11 +737,11 @@
    "precioVigente": 8907235.77,
    "totalVigente": 8907235.77,
    "peso": 0.003329,
-   "pctAcum": 0.5,
-   "cantAcum": 0.5,
-   "saldoCant": 0.5,
+   "pctAcum": 0.0,
+   "cantAcum": 0.0,
+   "saldoCant": 1.0,
    "noSeEjecutaCant": 0.0,
-   "saldoMonto": 4453617.88,
+   "saldoMonto": 8907235.77,
    "noSeEjecutaMonto": 0.0
   },
   {
@@ -826,11 +771,11 @@
    "precioVigente": 72371290.63,
    "totalVigente": 72371290.63,
    "peso": 0.027045,
-   "pctAcum": 0.6,
-   "cantAcum": 0.6,
-   "saldoCant": 0.4,
+   "pctAcum": 0.0,
+   "cantAcum": 0.0,
+   "saldoCant": 1.0,
    "noSeEjecutaCant": 0.0,
-   "saldoMonto": 28948516.25,
+   "saldoMonto": 72371290.63,
    "noSeEjecutaMonto": 0.0
   },
   {
@@ -974,40 +919,19 @@
    "factura": "FA A 0002-00000763 por $ 144.512.484,84 IVA incluido. - (Por ajuste de obra ejecutada)",
    "poliza": "Póliza de seguro de caución de TUTELAR n.º 180.828 en garantía de sustitución de fondo de reparo",
    "obs": null
-  },
-  {
-   "nombre": "Certificado Nº 2",
-   "tipo": "certificado",
-   "n": 2,
-   "redet": 1,
-   "tema": "Certificado Nº 2 con redet I",
-   "monto": 41798587.43,
-   "fechaCert": "2026-12-11",
-   "acta": "2026-12-10",
-   "envio": "2026-12-11",
-   "entrada": "2026-12-16",
-   "tesoreria": "2026-12-16",
-   "pago": null,
-   "estado": "En Tesorería",
-   "pagoEstimado": "2027-01-07",
-   "diasCertAPago": null,
-   "factura": "FA 0002-00000768 por $ 41.798.587,43 IVA incluido. –",
-   "poliza": "Póliza de seguro de caución de TUTELAR n.º 187.134 en garantía de sustitución de fondo de reparo. –",
-   "obs": "no lleva validacion de personal, no se certifico items que refiere a personal."
   }
  ],
  "otrosPagos": [],
  "proyeccion": {
-  "saldoPct": 0.826493,
-  "ritmoReciente": 0.086753,
+  "saldoPct": 0.844385,
+  "ritmoReciente": 0.155615,
   "ritmoRecienteCerts": [
-   1,
-   2
+   1
   ],
-  "ultimoMes": "2026-11",
+  "ultimoMes": "2026-07",
   "finContractual": "2027-10-09",
-  "saldoObraConIva": 2786825127.83,
-  "saldoObraAPagar": 1950777589.48,
+  "saldoObraConIva": 2846537395.59,
+  "saldoObraAPagar": 1992576176.91,
   "diasMedianosAPago": {
    "envio": 34,
    "entrada": 22,
@@ -1016,6 +940,7 @@
   }
  },
  "avisos": [
-  "TABLA MASTER fila 368: 'AJUSTE I por Redet. I' no figura en el Resumen Ajuste."
+  "TABLA MASTER fila 368: 'AJUSTE I por Redet. I' no figura en el Resumen Ajuste.",
+  "El monto actualizado de la última redeterminación en la TABLA MASTER no coincide con el 'monto de contrato más importes redeterminados' del Resumen General."
  ]
 }
